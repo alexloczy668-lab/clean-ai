@@ -59,13 +59,13 @@
     <section class="hero">
       <div class="container">
         <span class="eyebrow"><span class="pip"></span>100% on-device · no account needed</span>
-        <h1>Clean up your PC.<br /><span class="grad">Upload nothing.</span></h1>
+        <h1 data-split>Clean up your PC.<br /><span class="grad">Upload nothing.</span></h1>
         <p class="lede">
           Clean AI sorts messy folders, finds duplicate files and shows exactly what is eating
           your disk — without sending a single file name anywhere. Every change it makes has an Undo button.
         </p>
         <div class="hero-actions">
-          <a href="#" class="btn primary lg" data-link="download">Get it on Microsoft Store</a>
+          <a href="https://apps.microsoft.com/detail/9pffcdrs64fn?hl=en-US&gl=RS" class="btn primary lg" data-link="download" target="_blank" rel="noopener">Get it on Microsoft Store</a>
           <a href="pricing.html" class="btn lg">See pricing</a>
         </div>
         <p class="fineprint">Windows 10 &amp; 11 · Microsoft Store · cancel anytime · 14-day refund</p>
@@ -73,9 +73,9 @@
         <div class="shot">
           <div class="shot-bar">
             <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-            <span class="title">Clean AI — Dashboard</span>
+            <span class="title">Clean AI — 20-second tour</span>
           </div>
-          <img src="assets/dashboard.png" alt="Clean AI dashboard showing drive usage, reclaimable space, duplicates and junk counts" />
+          <video src="assets/demo.mp4" poster="assets/demo-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="20-second tour of the Clean AI app: scan, see what fills the disk, organize, find duplicates, clear junk, undo"></video>
         </div>
       </div>
     </section>
@@ -84,7 +84,7 @@
     <section class="proof">
       <div class="container proof-grid">
         <div><strong>0</strong><span>files uploaded</span></div>
-        <div><strong>0</strong><span>trackers or analytics</span></div>
+        <div><strong>0</strong><span>trackers in the app</span></div>
         <div><strong>100%</strong><span>of moves undoable</span></div>
         <div><strong>SHA-256</strong><span>verified duplicates</span></div>
       </div>
@@ -142,12 +142,64 @@
       </div>
     </section>
 
+    <!-- How we keep it local -->
+    <section class="section" id="local">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Privacy you can check</div>
+          <h2>How we keep it local</h2>
+          <p>Don't take our word for it. Here is exactly what goes online, and how to test it yourself.</p>
+        </div>
+        <div class="features">
+          <div class="feature">
+            <div class="f-icon">💻</div>
+            <h3>All the work runs on your PC</h3>
+            <p>Scanning, sorting, duplicate checks and the dashboard run on your own processor. There is no Clean AI cloud that sees your files.</p>
+          </div>
+          <div class="feature">
+            <div class="f-icon">🔑</div>
+            <h3>Only the key check goes online</h3>
+            <p>The app sends your licence key and an anonymous device ID (a one-way hash) when it starts and every few hours. No file names, no paths, no contents.</p>
+          </div>
+          <div class="feature">
+            <div class="f-icon">📴</div>
+            <h3>Test it: pull the plug</h3>
+            <p>Turn off Wi-Fi or block Clean AI in Windows Firewall. Scans, cleanup and Undo keep working for up to 7 days, because nothing needs the internet.</p>
+          </div>
+        </div>
+        <p class="billing-terms" style="text-align:center">Full details in the <a href="privacy.html">privacy policy</a>.</p>
+      </div>
+    </section>
+
+    <!-- Store vs key -->
+    <section class="section" id="store-key">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Two steps</div>
+          <h2>Microsoft Store or "Get key"?</h2>
+          <p>You need both. There is no free trial.</p>
+        </div>
+        <div class="features two-col">
+          <div class="feature">
+            <div class="f-icon">⬇️</div>
+            <h3>1. Install from the Microsoft Store</h3>
+            <p>The Store installs Clean AI and keeps it updated. Microsoft checks and signs the app.</p>
+          </div>
+          <a href="trial.html" class="feature">
+            <div class="f-icon">🔑</div>
+            <h3>2. Buy a key here</h3>
+            <p>€11 a month or €100 a year. The key is emailed right away. Paste it into the app and everything unlocks. 14-day refund.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- Final CTA -->
     <section class="cta-band">
       <div class="container">
         <h2>Take your disk back — <span class="grad">privately.</span></h2>
         <p>No uploads. Cancel anytime. 14-day refund.</p>
-        <a href="#" class="btn primary lg" data-link="download">Get it on Microsoft Store</a>
+        <a href="https://apps.microsoft.com/detail/9pffcdrs64fn?hl=en-US&gl=RS" class="btn primary lg" data-link="download" target="_blank" rel="noopener">Get it on Microsoft Store</a>
       </div>
     </section>
 
@@ -164,12 +216,13 @@
           <a href="terms.html">Terms</a>
           <a href="refund.html">Refunds</a>
           <a href="contact.html">Contact</a>
-          <a href="#" data-link="download">Microsoft Store</a>
+          <a href="https://apps.microsoft.com/detail/9pffcdrs64fn?hl=en-US&gl=RS" data-link="download" target="_blank" rel="noopener">Microsoft Store</a>
         </span>
       </div>
     </footer>
   </div>
-  <script src="app.js?v=20261118"></script>
+  <script src="app.js?v=20261129"></script>
+  <script src="split.js?v=1"></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b826fb64ef0f45b083a662ab82f3d5a7"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

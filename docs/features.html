@@ -36,33 +36,43 @@
           <h1 class="section-title">Everything a tidy drive needs</h1>
           <p>Six tools in one small app. All of it runs on your own hardware.</p>
         </div>
+        <div class="dock-wrap">
+          <div class="dock" data-dock role="toolbar" aria-label="Jump to a tool">
+            <button type="button" class="dock-item" data-target="organizer" aria-label="Organizer"><span aria-hidden="true">🗂️</span><span class="dock-label" role="tooltip">Organizer</span></button>
+            <button type="button" class="dock-item" data-target="duplicates" aria-label="Duplicates"><span aria-hidden="true">🔍</span><span class="dock-label" role="tooltip">Duplicates</span></button>
+            <button type="button" class="dock-item" data-target="junk" aria-label="Old &amp; junk"><span aria-hidden="true">🧹</span><span class="dock-label" role="tooltip">Old &amp; junk</span></button>
+            <button type="button" class="dock-item" data-target="dashboard" aria-label="Disk dashboard"><span aria-hidden="true">📊</span><span class="dock-label" role="tooltip">Disk dashboard</span></button>
+            <button type="button" class="dock-item" data-target="undo" aria-label="Activity log + Undo"><span aria-hidden="true">↩️</span><span class="dock-label" role="tooltip">Activity log + Undo</span></button>
+            <button type="button" class="dock-item" data-target="offline" aria-label="Works offline"><span aria-hidden="true">📴</span><span class="dock-label" role="tooltip">Works offline</span></button>
+          </div>
+        </div>
         <div class="features">
-          <div class="feature">
+          <div class="feature" id="organizer">
             <div class="f-icon">🗂️</div>
             <h3>Organizer</h3>
             <p>Sorts loose files into Photos, Videos, Music, Documents, Installers and Archives. Review mode by default; auto mode when you trust it.</p>
           </div>
-          <div class="feature">
+          <div class="feature" id="duplicates">
             <div class="f-icon">🔍</div>
             <h3>Duplicates</h3>
             <p>Checks size, then a quick hash, then a full SHA-256. Only byte-identical files are reported — even when the names are different.</p>
           </div>
-          <div class="feature">
+          <div class="feature" id="junk">
             <div class="f-icon">🧹</div>
             <h3>Old &amp; junk</h3>
             <p>Temp files, crash dumps, <code>Thumbs.db</code> and anything untouched for 6+ months. Suggestions only — you choose what goes.</p>
           </div>
-          <div class="feature">
+          <div class="feature" id="dashboard">
             <div class="f-icon">📊</div>
             <h3>Disk dashboard</h3>
             <p>Drive usage, a treemap of what is eating space, and your largest folders and files — so you know where the gigabytes went.</p>
           </div>
-          <div class="feature">
+          <div class="feature" id="undo">
             <div class="f-icon">↩️</div>
             <h3>Activity log + Undo</h3>
             <p>Every move, rename and removal is logged with old path, new path and time. Each row has its own Undo button, even after a restart.</p>
           </div>
-          <div class="feature">
+          <div class="feature" id="offline">
             <div class="f-icon">📴</div>
             <h3>Works offline for up to 7 days</h3>
             <p>No sign-in. Scanning and cleaning run on your PC with no internet. The licence is checked online when the app starts; after the last successful check it keeps working offline for up to 7 days, then needs a connection to continue.</p>
@@ -99,7 +109,8 @@
       </div>
     </footer>
   </div>
-  <script src="app.js?v=20261118"></script>
+  <script src="app.js?v=20261129"></script>
+  <script src="dock.js?v=1"></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b826fb64ef0f45b083a662ab82f3d5a7"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
