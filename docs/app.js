@@ -38,3 +38,28 @@ try {
     sessionStorage.removeItem(k);
   }
 } catch { /* storage blocked: nothing to clean */ }
+
+// Get key page: Copy button next to the free trial key.
+(function () {
+  const btn = document.getElementById('trial-copy');
+  const key = document.getElementById('trial-key');
+  if (!btn || !key) return;
+  btn.addEventListener('click', async () => {
+    const text = key.textContent.trim();
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch { /* fall back below */ }
+    if (!ok) {
+      // Older browsers: select the key so Ctrl+C works.
+      const range = document.createRange();
+      range.selectNodeContents(key);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      try { ok = document.execCommand('copy'); } catch { ok = false; }
+    }
+    btn.textContent = ok ? 'Copied ✓' : 'Press Ctrl+C';
+    btn.classList.toggle('done', ok);
+    clearTimeout(btn._t);
+    btn._t = setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 2000);
+  });
+})();
