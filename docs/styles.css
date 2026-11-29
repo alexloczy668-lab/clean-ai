@@ -452,8 +452,8 @@ code {
 .trial-then { margin-top: 24px; }
 .buy-more { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--border); }
 .buy-title { font-weight: 600; font-size: 14px; margin-bottom: 12px; }
-.buy-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-@media (max-width: 560px) { .buy-row { grid-template-columns: 1fr; } }
+/* One button per row: the yearly label is too long for half the card. */
+.buy-row { display: grid; grid-template-columns: 1fr; gap: 10px; }
 .steps { margin: 0 0 22px 18px; padding: 0; color: var(--text-dim); font-size: 14px; line-height: 1.7; }
 
 /* multi-page nav: current page */
