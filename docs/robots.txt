@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://alexloczy668-lab.github.io/clean-ai/sitemap.xml
+Sitemap: https://cleanaipc.com/sitemap.xml
