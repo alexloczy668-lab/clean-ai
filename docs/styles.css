@@ -644,3 +644,30 @@ html.lg .plan, html.lg .card, html.lg .dock {
 /* Christmas 2026 gift key on the Get key page. */
 .keyshow.xmas-key { border-color: rgba(255, 213, 77, 0.5); background: linear-gradient(160deg, rgba(224, 49, 59, 0.16), rgba(31, 143, 78, 0.16)); }
 .keyshow.xmas-key[hidden], .hint[hidden] { display: none; }
+
+/* Pricing page: three plan cards (Free trial / Monthly / Yearly). */
+.tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 36px; align-items: stretch; }
+.tier {
+  position: relative; display: flex; flex-direction: column;
+  padding: 34px 30px 30px; border-radius: 22px;
+  background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-strong);
+}
+.tier.featured { border-color: var(--accent-line); box-shadow: 0 30px 90px rgba(0, 0, 0, 0.45), 0 0 60px rgba(103, 232, 249, 0.08); }
+.tier-icon svg { width: 54px; height: 54px; fill: none; stroke: var(--text); stroke-width: 1.8; stroke-linejoin: round; }
+.tier.featured .tier-icon svg { stroke: var(--accent); }
+.tier h2 { font-family: var(--display); font-size: 34px; font-weight: 700; letter-spacing: -0.02em; margin: 26px 0 2px; }
+.tier-tag { color: var(--text-dim); font-size: 17px; margin: 0 0 22px; }
+.tier-price { font-family: var(--display); font-size: 30px; font-weight: 700; }
+.tier.featured .tier-price { color: var(--accent); }
+.tier-note { color: var(--text-dim); font-size: 13.5px; min-height: 42px; margin: 6px 0 26px; line-height: 1.5; }
+.tier hr { border: 0; border-top: 1px solid var(--border-strong); margin: 28px 0 22px; }
+.tier-plus { font-weight: 600; margin: 0 0 12px; }
+.tier .checks { margin: 0; }
+.tier .checks b { color: var(--text); }
+.tier-badge {
+  position: absolute; top: 22px; right: 22px;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 5px 10px; border-radius: 999px;
+  color: #4ade80; background: rgba(74, 222, 128, 0.1); border: 1px solid rgba(74, 222, 128, 0.35);
+}
+@media (max-width: 900px) { .tiers { grid-template-columns: 1fr; } }
