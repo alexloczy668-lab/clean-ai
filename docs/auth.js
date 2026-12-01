@@ -106,6 +106,29 @@
     box.hidden = true;
     gated.hidden = false;
     $('who-email').textContent = (user && user.email) || 'your account';
+    loadTrialKey();
+  }
+
+  // The trial key is not in the HTML: the server gives it only to a logged-in account.
+  async function loadTrialKey() {
+    const keyEl = $('trial-key');
+    const copy = $('trial-copy');
+    if (!keyEl) return;
+    keyEl.textContent = 'Loading…';
+    if (copy) copy.disabled = true;
+    try {
+      const s = await current();
+      if (!s) throw new Error('auth');
+      const res = await fetch(SUPA + '/functions/v1/trial-key', {
+        headers: { apikey: KEY, Authorization: 'Bearer ' + s.access_token },
+      });
+      const d = await res.json().catch(() => ({}));
+      if (!res.ok || !d.key) throw new Error('key');
+      keyEl.textContent = d.key;
+      if (copy) copy.disabled = false;
+    } catch {
+      keyEl.textContent = 'Couldn\'t load the key. Refresh the page.';
+    }
   }
   function showLogin() {
     gated.hidden = true;
