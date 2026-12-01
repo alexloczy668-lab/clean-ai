@@ -120,3 +120,34 @@ try {
     document.documentElement.classList.add('lg');
   } catch { /* no canvas: frosted glass only */ }
 })();
+
+// Liquid glass: SVG displacement filter that bends the backdrop at the edges.
+// Only Chromium supports url() inside backdrop-filter, so other browsers keep
+// the plain frosted glass from styles.css.
+(function () {
+  try {
+    const ua = navigator.userAgentData;
+    const chromium = !!(ua && ua.brands && ua.brands.some((b) => /Chromium/.test(b.brand)));
+    if (!chromium || !CSS.supports('backdrop-filter', 'url(#x)')) return;
+    if (matchMedia('(prefers-reduced-transparency: reduce)').matches) return;
+    const NS = 'http://www.w3.org/2000/svg';
+    // Displacement map: red = x shift, green = y shift. Neutral grey in the
+    // middle, pushed toward the edges so only the rim bends the light.
+    const map = 'data:image/svg+xml,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200">' +
+      '<defs><linearGradient id="r" x1="0" x2="1"><stop offset="0" stop-color="#000"/><stop offset=".18" stop-color="#808080"/><stop offset=".82" stop-color="#808080"/><stop offset="1" stop-color="#f00"/></linearGradient>' +
+      '<linearGradient id="g" y1="0" y2="1" x1="0" x2="0"><stop offset="0" stop-color="#000"/><stop offset=".18" stop-color="#808080"/><stop offset=".82" stop-color="#808080"/><stop offset="1" stop-color="#0f0"/></linearGradient></defs>' +
+      '<rect width="200" height="200" fill="url(#r)"/><rect width="200" height="200" fill="url(#g)" style="mix-blend-mode:screen"/></svg>');
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('width', '0'); svg.setAttribute('height', '0');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.style.position = 'absolute';
+    svg.innerHTML =
+      '<filter id="cg-lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
+      '<feImage href="' + map + '" preserveAspectRatio="none" result="map"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="map" scale="38" xChannelSelector="R" yChannelSelector="G"/>' +
+      '</filter>';
+    document.body.appendChild(svg);
+    document.documentElement.classList.add('lg');
+  } catch { /* plain frosted glass stays */ }
+})();
