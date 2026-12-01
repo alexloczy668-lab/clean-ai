@@ -582,3 +582,58 @@ a.feature:hover { text-decoration: none; }
 .who { font-size: 13px; color: var(--text-dim); margin-bottom: 18px; }
 .who strong { color: var(--text); font-weight: 600; word-break: break-all; }
 [hidden] { display: none !important; }
+
+/* ---------- Liquid glass (2026-12-01) ----------
+   Colour light behind the page so the glass has something to bend.
+   Every browser: frosted glass (blur + saturate + edge shine).
+   Chromium (html.lg, set by app.js): the backdrop is also bent at the edges
+   by the SVG filter #cg-lens that app.js adds to the page. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: -10%;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(28rem 22rem at 18% 30%, rgba(103, 232, 249, 0.16), transparent 70%),
+    radial-gradient(26rem 20rem at 85% 22%, rgba(99, 102, 241, 0.16), transparent 70%),
+    radial-gradient(30rem 24rem at 70% 85%, rgba(56, 189, 248, 0.12), transparent 70%),
+    radial-gradient(22rem 18rem at 10% 90%, rgba(167, 139, 250, 0.10), transparent 70%);
+  animation: cg-drift 28s ease-in-out infinite alternate;
+}
+@keyframes cg-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-3%, 2%, 0) scale(1.06); }
+}
+@media (prefers-reduced-motion: reduce) { body::after { animation: none; } }
+
+.nav, .plan, .card, .keyshow, .dock {
+  --glass-tint: rgba(20, 22, 26, 0.42);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015)), var(--glass-tint);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  backdrop-filter: blur(16px) saturate(170%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.03),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.025),
+    0 24px 60px rgba(0, 0, 0, 0.40);
+}
+.nav { --glass-tint: rgba(10, 10, 12, 0.55); box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.05); }
+.keyshow { --glass-tint: rgba(103, 232, 249, 0.07); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10); }
+.plan.featured {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 0 1px rgba(103, 232, 249, 0.10),
+    0 30px 90px rgba(0, 0, 0, 0.5),
+    0 0 60px rgba(103, 232, 249, 0.08);
+}
+/* Chromium only: bent edges like real glass. */
+html.lg .plan, html.lg .card, html.lg .dock {
+  -webkit-backdrop-filter: url(#cg-lens) blur(10px) saturate(170%);
+  backdrop-filter: url(#cg-lens) blur(10px) saturate(170%);
+}
+/* No see-through for people who asked for less transparency. */
+@media (prefers-reduced-transparency: reduce) {
+  .nav, .plan, .card, .keyshow, .dock { --glass-tint: rgba(18, 18, 18, 0.96); }
+}
+.cg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }

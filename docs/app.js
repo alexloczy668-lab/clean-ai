@@ -63,3 +63,60 @@ try {
     btn._t = setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 2000);
   });
 })();
+
+// Liquid glass: an SVG lens filter that bends the backdrop at the edges of
+// glass panels (styles.css, html.lg rules). Only Chromium can use an SVG filter
+// in backdrop-filter; other browsers keep the plain frosted glass.
+(function () {
+  const brands = (navigator.userAgentData && navigator.userAgentData.brands) || [];
+  if (!brands.some((b) => /Chromium/i.test(b.brand))) return;
+  if (matchMedia('(prefers-reduced-transparency: reduce)').matches) return;
+  try {
+    // Displacement map: neutral grey in the middle; near the edges the red/green
+    // channels push pixels toward the centre, like the rim of a thick lens.
+    const N = 128, BEVEL = 0.22, c = document.createElement('canvas');
+    c.width = c.height = N;
+    const ctx = c.getContext('2d'), img = ctx.createImageData(N, N);
+    for (let y = 0; y < N; y++) {
+      for (let x = 0; x < N; x++) {
+        const u = (x + 0.5) / N, v = (y + 0.5) / N;
+        const dx = Math.min(u, 1 - u), dy = Math.min(v, 1 - v);
+        const fx = dx < BEVEL ? Math.pow(1 - dx / BEVEL, 2) : 0;
+        const fy = dy < BEVEL ? Math.pow(1 - dy / BEVEL, 2) : 0;
+        const i = (y * N + x) * 4;
+        img.data[i] = 128 + Math.round((u < 0.5 ? 1 : -1) * fx * 127);
+        img.data[i + 1] = 128 + Math.round((v < 0.5 ? 1 : -1) * fy * 127);
+        img.data[i + 2] = 128;
+        img.data[i + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('width', '0');
+    svg.setAttribute('height', '0');
+    svg.setAttribute('class', 'cg-defs');
+    const filter = document.createElementNS(NS, 'filter');
+    filter.id = 'cg-lens';
+    filter.setAttribute('x', '0'); filter.setAttribute('y', '0');
+    filter.setAttribute('width', '100%'); filter.setAttribute('height', '100%');
+    filter.setAttribute('color-interpolation-filters', 'sRGB');
+    const fe = document.createElementNS(NS, 'feImage');
+    fe.setAttribute('href', c.toDataURL());
+    fe.setAttribute('x', '0'); fe.setAttribute('y', '0');
+    fe.setAttribute('width', '100%'); fe.setAttribute('height', '100%');
+    fe.setAttribute('preserveAspectRatio', 'none');
+    fe.setAttribute('result', 'map');
+    const disp = document.createElementNS(NS, 'feDisplacementMap');
+    disp.setAttribute('in', 'SourceGraphic');
+    disp.setAttribute('in2', 'map');
+    disp.setAttribute('scale', '48');
+    disp.setAttribute('xChannelSelector', 'R');
+    disp.setAttribute('yChannelSelector', 'G');
+    filter.append(fe, disp);
+    svg.append(filter);
+    document.body.append(svg);
+    document.documentElement.classList.add('lg');
+  } catch { /* no canvas: frosted glass only */ }
+})();
