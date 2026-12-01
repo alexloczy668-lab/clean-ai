@@ -11,6 +11,10 @@
   // Christmas look on every page (same as the app): winter night, snow,
   // fairy lights under the menu, snowy hills under the hero.
   document.documentElement.classList.add('xmas');
+  // During Christmas the 11-day trial is hidden: the Christmas month replaces it.
+  // Texts swap to their data-xmas version; [data-no-xmas] is hidden by xmas.css.
+  var swaps = document.querySelectorAll('[data-xmas]');
+  for (var q = 0; q < swaps.length; q++) swaps[q].innerHTML = swaps[q].getAttribute('data-xmas');
   var snow = document.createElement('div');
   snow.className = 'xm-snow';
   snow.setAttribute('aria-hidden', 'true');

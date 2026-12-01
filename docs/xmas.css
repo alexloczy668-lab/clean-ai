@@ -156,3 +156,6 @@ html.xmas .nav { background: rgba(8, 14, 34, 0.72); }
   .xm-snow { display: none; }
   .xm-bulb { animation: none; }
 }
+
+/* Christmas: hide the 11-day trial (the Christmas month replaces it). */
+html.xmas [data-no-xmas] { display: none !important; }
