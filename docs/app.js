@@ -1,7 +1,7 @@
 // Clean AI website — shared config (checkout, orders and download links).
 // Everything that changes when the store goes live is in this one object.
 const CLEAN_AI = {
-  // Dodo Payments LIVE checkout links (monthly EUR 11, yearly EUR 100).
+  // Dodo Payments LIVE checkout links (monthly EUR 10.99, yearly EUR 79.99).
   // Product ids go into the licence server secret DODO_PRODUCT_ID.
   checkoutUrl: 'https://checkout.dodopayments.com/buy/pdt_0Ns8NCt3BR5u9Qw1LdDUq?quantity=1',
   // If this is ever emptied, the Yearly button falls back to the MONTHLY checkout.
