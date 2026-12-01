@@ -637,3 +637,6 @@ html.lg .plan, html.lg .card, html.lg .dock {
   .nav, .plan, .card, .keyshow, .dock { --glass-tint: rgba(18, 18, 18, 0.96); }
 }
 .cg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.site-foot .foot-badge { display: inline-flex; line-height: 0; border-radius: 12px; }
+.site-foot .foot-badge img { width: 162px; height: auto; opacity: 0.85; transition: opacity 0.2s; }
+.site-foot .foot-badge:hover img { opacity: 1; }
