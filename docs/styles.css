@@ -640,3 +640,7 @@ html.lg .plan, html.lg .card, html.lg .dock {
 .site-foot .foot-badge { display: inline-flex; line-height: 0; border-radius: 12px; }
 .site-foot .foot-badge img { width: 162px; height: auto; opacity: 0.85; transition: opacity 0.2s; }
 .site-foot .foot-badge:hover img { opacity: 1; }
+
+/* Christmas 2026 gift key on the Get key page. */
+.keyshow.xmas-key { border-color: rgba(255, 213, 77, 0.5); background: linear-gradient(160deg, rgba(224, 49, 59, 0.16), rgba(31, 143, 78, 0.16)); }
+.keyshow.xmas-key[hidden], .hint[hidden] { display: none; }

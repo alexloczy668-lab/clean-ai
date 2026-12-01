@@ -126,6 +126,20 @@
       if (!res.ok || !d.key) throw new Error('key');
       keyEl.textContent = d.key;
       if (copy) copy.disabled = false;
+      // Christmas 2026: the gift key from the present on the home page.
+      const xbox = $('xmas');
+      if (xbox && d.xmasKey) {
+        $('xmas-key').textContent = d.xmasKey;
+        xbox.hidden = false;
+        $('xmas-hint').hidden = false;
+        $('xmas-copy').onclick = () => {
+          navigator.clipboard.writeText(d.xmasKey).then(() => {
+            $('xmas-copy').textContent = 'Copied';
+            setTimeout(() => { $('xmas-copy').textContent = 'Copy'; }, 1500);
+          });
+        };
+        if (location.hash === '#xmas') xbox.scrollIntoView({ block: 'center' });
+      }
     } catch {
       keyEl.textContent = 'Couldn\'t load the key. Refresh the page.';
     }
