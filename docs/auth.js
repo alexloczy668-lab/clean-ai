@@ -102,10 +102,29 @@
     say('');
   }
 
+  // Buy buttons on the pricing page link to trial.html?buy=monthly|yearly. The
+  // choice is kept in sessionStorage (it must survive a Google redirect); once
+  // the visitor is logged in they go straight on to the Dodo checkout.
+  // Pricing stays public, only paying needs an account.
+  const BUY = 'cleanai.buy';
+  function pendingBuy() { try { return sessionStorage.getItem(BUY); } catch { return null; } }
+  function goPay() {
+    const plan = pendingBuy();
+    if (!plan || typeof CLEAN_AI === 'undefined') return false;
+    const url = plan === 'yearly' ? (CLEAN_AI.checkoutYearlyUrl || CLEAN_AI.checkoutUrl) : CLEAN_AI.checkoutUrl;
+    if (!url) return false;
+    try { sessionStorage.removeItem(BUY); } catch { /* ignore */ }
+    const msg = $('pay-redirect');
+    if (msg) { msg.hidden = false; msg.textContent = 'Taking you to secure payment…'; }
+    location.href = url;
+    return true;
+  }
+
   function showGated(user) {
     box.hidden = true;
     gated.hidden = false;
     $('who-email').textContent = (user && user.email) || 'your account';
+    if (goPay()) return;
     loadTrialKey();
   }
 
@@ -223,6 +242,11 @@
   // ---------- start ----------
   (async () => {
     setMode('signup');
+    const wantBuy = new URLSearchParams(location.search).get('buy');
+    if (wantBuy === 'monthly' || wantBuy === 'yearly') {
+      try { sessionStorage.setItem(BUY, wantBuy); } catch { /* ignore */ }
+    }
+    if (pendingBuy()) say('To pay, first log in or create a free account. Then you go straight to payment.', 'ok');
     // Show "Continue with Google" only once Google is switched on in Supabase.
     const gBtn = $('auth-google');
     const orLine = document.querySelector('#auth-box .or');
