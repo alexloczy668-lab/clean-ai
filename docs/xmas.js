@@ -1,6 +1,6 @@
 // Christmas 2026 on the website: a little tree with a present under it and
 // Bucko next to it. Clicking the present opens it: 70% off the first month
-// (code XMAS70 at the Dodo checkout), with a button to the Get key page.
+// (code HAPPYCHRISTMAS at the Dodo checkout), with a button to the Get key page.
 // Shows from 1 Dec to 7 Jan only. Closing it hides it for this visit.
 (function () {
   'use strict';
@@ -15,18 +15,18 @@
   // Texts swap to their data-xmas version; [data-no-xmas] is hidden by xmas.css.
   var swaps = document.querySelectorAll('[data-xmas]');
   for (var q = 0; q < swaps.length; q++) swaps[q].innerHTML = swaps[q].getAttribute('data-xmas');
-  // Christmas-only blocks (the XMAS70 code box on the Get key page).
+  // Christmas-only blocks (the HAPPYCHRISTMAS code box on the Get key page).
   var only = document.querySelectorAll('[data-only-xmas]');
   for (var o = 0; o < only.length; o++) only[o].hidden = false;
-  var cp = document.getElementById('xmas70-copy');
+  var cp = document.getElementById('happychristmas-copy');
   if (cp) cp.addEventListener('click', function () {
-    navigator.clipboard.writeText('XMAS70').then(function () {
+    navigator.clipboard.writeText('HAPPYCHRISTMAS').then(function () {
       cp.textContent = 'Copied';
       setTimeout(function () { cp.textContent = 'Copy'; }, 1500);
     });
   });
-  var box70 = document.getElementById('xmas70');
-  if (box70 && location.hash === '#xmas70') box70.scrollIntoView({ block: 'center' });
+  var box70 = document.getElementById('happychristmas');
+  if (box70 && location.hash === '#happychristmas') box70.scrollIntoView({ block: 'center' });
   var snow = document.createElement('div');
   snow.className = 'xm-snow';
   snow.setAttribute('aria-hidden', 'true');
@@ -114,9 +114,9 @@
     '<div class="xg-confetti" aria-hidden="true"></div>' +
     '<p class="xg-kicker">🎄 Merry Christmas!</p>' +
     '<h2 id="xg-title">70% off your first month</h2>' +
-    '<p>Bucko’s present for you. Choose <b>Monthly</b> and enter code <b>XMAS70</b> at checkout. ' +
+    '<p>Bucko’s present for you. Choose <b>Monthly</b> and enter code <b>HAPPYCHRISTMAS</b> at checkout. ' +
     'Then €10.99 a month, cancel anytime. Until 7 January.</p>' +
-    '<div class="xg-actions"><a class="btn primary" href="trial.html#xmas70">Get 70% off</a>' +
+    '<div class="xg-actions"><a class="btn primary" href="trial.html#happychristmas">Get 70% off</a>' +
     '<button type="button" class="btn" id="xg-later">Maybe later</button></div></div>';
   document.body.appendChild(modal);
 
