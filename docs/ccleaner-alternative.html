@@ -12,18 +12,40 @@
   <meta property="og:description" content="Looking for a CCleaner alternative? Clean AI is a private Windows cleaner: duplicates, old junk and messy folders, 100% on your PC, and every change can be undone." />
   <meta property="og:image" content="https://cleanaipc.com/assets/dashboard.png" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://cleanaipc.com/assets/dashboard.png" />
+  <meta name="twitter:image:alt" content="The Clean AI dashboard showing disk usage, duplicates and junk on a Windows PC" />
   <link rel="canonical" href="https://cleanaipc.com/ccleaner-alternative.html" />
   <link rel="icon" type="image/png" href="assets/icon.png" />
-  <link rel="stylesheet" href="fonts.css" />
-  <link rel="stylesheet" href="styles.css?v=20261201i" />
+  <link rel="stylesheet" href="fonts.css?v=20261203a" />
+  <link rel="stylesheet" href="styles.css?v=20261203a" />
   <link rel="stylesheet" href="xmas.css?v=3" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Clean AI",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Windows 10, Windows 11",
+    "description": "A private CCleaner alternative for Windows. Finds duplicate files, clears old junk, organizes messy folders and shows disk usage. Everything runs locally and every change can be undone.",
+    "url": "https://cleanaipc.com/ccleaner-alternative.html",
+    "image": "https://cleanaipc.com/assets/dashboard.png",
+    "screenshot": "https://cleanaipc.com/assets/dashboard.png",
+    "installUrl": "https://apps.microsoft.com/detail/9pffcdrs64fn",
+    "featureList": ["Duplicate finder (SHA-256 verified)", "Old junk cleanup with quarantine", "Messy folder organizer", "Disk usage dashboard", "Undo for every change", "Works offline for up to 7 days"],
+    "offers": [
+      { "@type": "Offer", "price": "0", "priceCurrency": "EUR", "description": "11-day free trial, no card" },
+      { "@type": "Offer", "price": "10.99", "priceCurrency": "EUR", "description": "Monthly" },
+      { "@type": "Offer", "price": "79.99", "priceCurrency": "EUR", "description": "Yearly" }
+    ]
+  }
+  </script>
 </head>
 <body>
   <div class="site">
     <header class="nav">
       <div class="container">
         <a href="index.html" class="brand">
-          <img src="assets/icon.png" alt="" />
+          <img src="assets/icon.png" alt="Clean AI logo" width="28" height="28" />
           <span class="name">Clean<span>AI</span></span>
         </a>
         <nav class="nav-links">
@@ -32,7 +54,8 @@
           <a href="features.html" class="hide-sm">Features</a>
           <a href="pricing.html" class="hide-sm">Pricing</a>
           <a href="faq.html" class="hide-sm">FAQ</a>
-          <a href="pricing.html" class="cta">Get key</a>
+          <a href="ccleaner-alternative.html" class="hide-sm on" aria-current="page">CCleaner alternative</a>
+          <a href="trial.html" class="cta" aria-label="Start 11-day free trial, no card"><span class="cta-long">Start 11-day free trial, no card</span><span class="cta-short">Free trial</span></a>
         </nav>
       </div>
     </header>
@@ -44,7 +67,18 @@
           <h1 class="section-title">A private CCleaner alternative for Windows</h1>
           <p>Clean AI finds duplicate files, clears old junk and sorts messy folders. Everything runs on your PC, nothing is uploaded, and every change has an Undo button.</p>
         </div>
-        <div class="features">
+        <div class="hero-actions">
+          <a href="trial.html" class="btn primary lg">Start 11-day free trial, no card</a>
+          <a href="https://apps.microsoft.com/detail/9pffcdrs64fn?hl=en-US&gl=RS" data-link="download" target="_blank" rel="noopener" class="btn lg">Get it on Microsoft Store</a>
+        </div>
+        <div class="shot page-shot">
+          <div class="shot-bar">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="title">Clean AI dashboard</span>
+          </div>
+          <img src="assets/dashboard.png" width="1280" height="820" alt="The Clean AI dashboard: disk usage by folder, duplicate files, old junk and the activity log with Undo" />
+        </div>
+        <div class="features page-features">
           <div class="feature">
             <div class="f-icon">🔒</div>
             <h3>100% on your PC</h3>
@@ -79,11 +113,43 @@
       </div>
     </section>
 
+    <section class="section" id="compare">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Side by side</div>
+          <h2 class="section-title">Clean AI vs. CCleaner</h2>
+          <p>CCleaner is a big all-in-one toolbox. Clean AI is a smaller tool that only works on your files.</p>
+        </div>
+        <!-- TODO(verify before publishing): re-check the CCleaner column against ccleaner.com's current
+             feature list and editions. Keep it to features CCleaner itself documents; add no claims about
+             privacy, speed or safety of CCleaner. -->
+        <div class="compare-wrap">
+          <table class="compare">
+            <caption>Feature comparison. CCleaner features vary by edition; see ccleaner.com for the current list.</caption>
+            <thead>
+              <tr><th scope="col">Feature</th><th scope="col">Clean AI</th><th scope="col">CCleaner</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Clears old junk and temporary files</th><td class="yes">Yes, to a quarantine folder you empty yourself</td><td>Yes</td></tr>
+              <tr><th scope="row">Finds duplicate files</th><td class="yes">Yes, confirmed with SHA-256</td><td>Yes</td></tr>
+              <tr><th scope="row">Shows what is using your disk</th><td class="yes">Yes, dashboard</td><td>Yes</td></tr>
+              <tr><th scope="row">Sorts messy folders for you</th><td class="yes">Yes, you review the plan first</td><td>No</td></tr>
+              <tr><th scope="row">Undo for every change</th><td class="yes">Yes, activity log with Undo</td><td>Not documented</td></tr>
+              <tr><th scope="row">Cleans the registry</th><td>No, by design</td><td>Yes</td></tr>
+              <tr><th scope="row">Driver and software updater</th><td>No, by design</td><td>Yes, in paid editions</td></tr>
+              <tr><th scope="row">Price</th><td class="yes">11 days free, no card. Then €10.99 a month or €79.99 a year, every feature in both plans</td><td>Free edition and paid editions</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="compare-foot">Windows 10 and 11. Clean AI scans and sorts on your own PC; only the licence check goes online.</p>
+      </div>
+    </section>
+
     <section class="section">
       <div class="container">
         <div class="section-head">
           <div class="kicker">Questions</div>
-          <h2 class="section-title">Clean AI vs. CCleaner</h2>
+          <h2 class="section-title">Common questions</h2>
         </div>
         <div class="faq">
           <details>
@@ -114,9 +180,9 @@
       <div class="container">
         <h2>Clean up your PC. <span class="grad">Upload nothing.</span></h2>
         <p data-xmas="Christmas deal: 70% off your first month with code HAPPYCHRISTMAS. €10.99 a month or €79.99 a year. Cancel anytime, 14-day refund.">Free 11-day trial, no card. €10.99 a month or €79.99 a year. Cancel anytime, 14-day refund.</p>
-        <a href="https://apps.microsoft.com/detail/9pffcdrs64fn?hl=en-US&gl=RS" data-link="download" target="_blank" rel="noopener" class="btn primary lg">Get it on Microsoft Store</a>
+        <a href="trial.html" class="btn primary lg">Start 11-day free trial, no card</a>
         <div class="more-links">
-          <a href="pricing.html" class="btn">Get a free key</a>
+          <a href="https://apps.microsoft.com/detail/9pffcdrs64fn?hl=en-US&gl=RS" data-link="download" target="_blank" rel="noopener" class="btn">Get it on Microsoft Store</a>
         </div>
       </div>
     </section>
@@ -129,7 +195,7 @@
           <a href="how-it-works.html">How it works</a>
           <a href="features.html">Features</a>
           <a href="pricing.html">Pricing</a>
-          <a href="pricing.html">Get key</a>
+          <a href="trial.html">Get key</a>
           <a href="privacy.html">Privacy</a>
           <a href="terms.html">Terms</a>
           <a href="refund.html">Refunds</a>
@@ -140,8 +206,8 @@
       </div>
     </footer>
   </div>
-  <script src="app.js?v=20261201g"></script>
+  <script src="app.js?v=20261201g" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b826fb64ef0f45b083a662ab82f3d5a7"}'></script><!-- End Cloudflare Web Analytics -->
-  <script src="xmas.js?v=5"></script>
+  <script src="xmas.js?v=5" defer></script>
 </body>
 </html>

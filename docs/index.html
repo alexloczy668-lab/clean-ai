@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.indieappcircle.com; base-uri 'self'; form-action 'self'" />
   <title>Clean AI — private PC cleaner and file organizer for Windows</title>
-  <meta name="description" content="A private PC cleaner for Windows: find duplicate files, clear old junk, sort messy folders and see what is eating your disk. Your files never leave your PC; the app only checks your licence key and a hashed device ID." />
+  <meta name="description" content="Private PC cleaner for Windows. Find duplicates, clear junk, sort folders. 100% local, every change can be undone. Try it free for 11 days, no card." />
   <link rel="canonical" href="https://cleanaipc.com/" />
   <link rel="icon" type="image/png" href="assets/icon.png" />
   <script type="application/ld+json">
@@ -31,10 +31,14 @@
   <meta property="og:description" content="File organizer, duplicate finder and disk dashboard for Windows. 100% local. Every move can be undone." />
   <meta property="og:image" content="https://cleanaipc.com/assets/dashboard.png" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Clean AI — clean up your PC without uploading a single file" />
+  <meta name="twitter:description" content="File organizer, duplicate finder and disk dashboard for Windows. 100% local. Every move can be undone." />
+  <meta name="twitter:image" content="https://cleanaipc.com/assets/dashboard.png" />
+  <meta name="twitter:image:alt" content="The Clean AI dashboard showing disk usage, duplicates and junk on a Windows PC" />
 
   <!-- Fonts are self-hosted: this page makes no third-party requests. -->
-  <link rel="stylesheet" href="fonts.css" />
-  <link rel="stylesheet" href="styles.css?v=20261201k" />
+  <link rel="stylesheet" href="fonts.css?v=20261203a" />
+  <link rel="stylesheet" href="styles.css?v=20261203a" />
   <link rel="stylesheet" href="xmas.css?v=3" />
 </head>
 <body>
@@ -42,7 +46,7 @@
     <header class="nav">
       <div class="container">
         <a href="index.html" class="brand">
-          <img src="assets/icon.png" alt="" />
+          <img src="assets/icon.png" alt="Clean AI logo" width="28" height="28" />
           <span class="name">Clean<span>AI</span></span>
         </a>
         <nav class="nav-links">
@@ -51,35 +55,65 @@
           <a href="features.html" class="hide-sm">Features</a>
           <a href="pricing.html" class="hide-sm">Pricing</a>
           <a href="faq.html" class="hide-sm">FAQ</a>
-          <a href="pricing.html" class="cta">Get key</a>
+          <a href="ccleaner-alternative.html" class="hide-sm">CCleaner alternative</a>
+          <a href="trial.html" class="cta" aria-label="Start 11-day free trial, no card"><span class="cta-long">Start 11-day free trial, no card</span><span class="cta-short">Free trial</span></a>
         </nav>
       </div>
     </header>
 
     <!-- Hero -->
     <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <video autoplay muted loop playsinline preload="auto" poster="assets/hero-bg-poster.jpg?v=bg1" tabindex="-1">
+          <source src="assets/hero-bg.mp4?v=bg1" type="video/mp4" />
+        </video>
+      </div>
       <div class="container">
         <span class="eyebrow"><span class="pip"></span>100% on-device · your files never leave your PC</span>
         <h1 data-split>Clean up your PC.<br /><span class="grad">Upload nothing.</span></h1>
         <p class="lede">
           Clean AI sorts messy folders, finds duplicate files and shows exactly what is eating
-          your disk — without sending a single file name anywhere. Every change it makes has an Undo button.
+          your disk. Everything runs locally on your PC. Every change has Undo, and removed files go to a
+          quarantine folder first. Try it free for 11 days.
         </p>
         <div class="hero-actions">
-          <a href="https://apps.microsoft.com/detail/9pffcdrs64fn?hl=en-US&gl=RS" class="btn primary lg" data-link="download" target="_blank" rel="noopener">Get it on Microsoft Store</a>
-          <a href="pricing.html" class="btn lg">See pricing</a>
+          <a href="trial.html" class="btn primary lg">Start 11-day free trial, no card</a>
+          <a href="https://apps.microsoft.com/detail/9pffcdrs64fn?hl=en-US&gl=RS" class="btn lg" data-link="download" target="_blank" rel="noopener">Get it on Microsoft Store</a>
         </div>
-        <p class="fineprint">Windows 10 &amp; 11 · Microsoft Store · cancel anytime · 14-day refund</p>
+        <p class="fineprint">Windows 10 &amp; 11 · 11-day free trial, no card · cancel anytime · 14-day refund · <a href="pricing.html">See pricing</a></p>
 
         <div class="shot">
           <div class="shot-bar">
             <span class="dot"></span><span class="dot"></span><span class="dot"></span>
             <span class="title">Clean AI — 20-second tour</span>
           </div>
-          <video poster="assets/demo-poster.jpg?v=bucko1" controls autoplay muted loop playsinline preload="metadata" width="1280" height="720" aria-label="20-second tour of the Clean AI app: scan, see what fills the disk, organize, find duplicates, clear junk, undo">
+          <video poster="assets/demo-poster.jpg?v=bucko1" controls muted loop playsinline preload="none" width="1280" height="720" aria-label="20-second tour of the Clean AI app: scan, see what fills the disk, organize, find duplicates, clear junk, undo">
             <source src="assets/demo.mp4?v=bucko1" type="video/mp4" />
             <p class="video-fallback">The tour video could not play here. <a href="assets/demo.mp4">Download the 20-second tour (MP4, 0.7 MB)</a>.</p>
           </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social proof: real, checkable facts only. -->
+    <section class="social-proof" aria-label="Where to find Clean AI">
+      <!-- TODO(social proof): when real numbers exist, add them here. Only use data you can show:
+           - Microsoft Store star rating + number of ratings (copy from the Store listing)
+           - 1-3 real user reviews with permission (name/handle + link to the source)
+           - a user count (only a number from your own licence server, never a guess)
+           Do NOT add placeholder quotes, fake counts or fake stars. -->
+      <div class="container social-grid">
+        <a class="sp-item" href="https://apps.microsoft.com/detail/9pffcdrs64fn?hl=en-US&gl=RS" data-link="download" target="_blank" rel="noopener">
+          <strong>On the Microsoft Store</strong>
+          <span>Checked and signed by Microsoft, updated through the Store</span>
+        </a>
+        <div class="sp-item">
+          <strong>Tested by indie developers</strong>
+          <span>Listed on IndieAppCircle, a community that tests apps</span>
+        </div>
+        <div class="sp-item">
+          <strong>Free to try</strong>
+          <span>11-day trial, no card, and a 14-day refund on paid plans</span>
         </div>
       </div>
     </section>
@@ -189,7 +223,7 @@
             <h3>1. Install from the Microsoft Store</h3>
             <p>The Store installs Clean AI and keeps it updated. Microsoft checks and signs the app.</p>
           </div>
-          <a href="pricing.html" class="feature">
+          <a href="trial.html" class="feature">
             <div class="f-icon">🔑</div>
             <h3>2. Get a key here</h3>
             <p data-xmas="Christmas deal: 70% off your first month with code HAPPYCHRISTMAS. Then €10.99 a month or €79.99 a year, key emailed right away. 14-day refund.">Free trial key for 11 days, no card. Then €10.99 a month or €79.99 a year, key emailed right away. 14-day refund.</p>
@@ -203,7 +237,10 @@
       <div class="container">
         <h2>Take your disk back — <span class="grad">privately.</span></h2>
         <p>No uploads. Cancel anytime. 14-day refund.</p>
-        <a href="https://apps.microsoft.com/detail/9pffcdrs64fn?hl=en-US&gl=RS" class="btn primary lg" data-link="download" target="_blank" rel="noopener">Get it on Microsoft Store</a>
+        <a href="trial.html" class="btn primary lg">Start 11-day free trial, no card</a>
+        <div class="more-links">
+          <a href="https://apps.microsoft.com/detail/9pffcdrs64fn?hl=en-US&gl=RS" class="btn" data-link="download" target="_blank" rel="noopener">Get it on Microsoft Store</a>
+        </div>
       </div>
     </section>
 
@@ -215,7 +252,7 @@
           <a href="features.html">Features</a>
           <a href="pricing.html">Pricing</a>
           <a href="faq.html">FAQ</a>
-          <a href="pricing.html">Get key</a>
+          <a href="trial.html">Get key</a>
           <a href="privacy.html">Privacy</a>
           <a href="terms.html">Terms</a>
           <a href="refund.html">Refunds</a>
@@ -227,9 +264,9 @@
       </div>
     </footer>
   </div>
-  <script src="app.js?v=20261201g"></script>
-  <script src="split.js?v=1"></script>
-  <script src="xmas.js?v=5"></script>
+  <script src="app.js?v=20261201g" defer></script>
+  <script src="split.js?v=1" defer></script>
+  <script src="xmas.js?v=5" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b826fb64ef0f45b083a662ab82f3d5a7"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
