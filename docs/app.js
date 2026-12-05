@@ -21,7 +21,13 @@ document.querySelectorAll('[data-link]').forEach((a) => {
   const url = CLEAN_AI[a.dataset.link + 'Url'] || (a.dataset.link === 'checkoutYearly' ? CLEAN_AI.checkoutUrl : '');
   if (url) a.href = url;
   // The Store opens in a new tab so the Get key page stays open.
-  if (a.dataset.link === 'download') { a.target = '_blank'; a.rel = 'noopener'; }
+  if (a.dataset.link === 'download') {
+    // Count the click (Supabase fn go-store logs time + page, then 302s to the Store).
+    // Shown as "Store clicks" in the Clean AI Admin app.
+    const page = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '') || 'index';
+    a.href = 'https://txcxupmabzfajzewjqml.supabase.co/functions/v1/go-store?p=' + encodeURIComponent(page);
+    a.target = '_blank'; a.rel = 'noopener nofollow';
+  }
 });
 
 // The landing page used to hold every section; old links (the app's Renew button
