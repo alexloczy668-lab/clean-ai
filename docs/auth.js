@@ -120,8 +120,51 @@
     return true;
   }
 
+  // After every login: ask "How did you hear about Clean AI?" once. The answer is
+  // stored in the account (user_metadata.heard_from). No skip: an answer is required.
+  // List: select raw_user_meta_data->>'heard_from', count(*) from auth.users group by 1
+  const survey = $('survey');
   function showGated(user) {
     box.hidden = true;
+    const meta = (user && user.user_metadata) || {};
+    if (survey && !meta.heard_from) { askSurvey(user); return; }
+    continueAfterLogin(user);
+  }
+
+  function askSurvey(user) {
+    gated.hidden = true;
+    survey.hidden = false;
+    const sForm = $('survey-form');
+    const other = $('survey-other');
+    const sAlert = $('survey-alert');
+    const sSubmit = $('survey-submit');
+    sForm.addEventListener('change', () => {
+      const v = sForm.elements.heard.value;
+      other.hidden = v !== 'Other';
+      if (v === 'Other') other.focus();
+    });
+    async function saveAnswer(answer) {
+      sSubmit.disabled = true;
+      try {
+        const s = await current();
+        if (s) {
+          const u = await api('/user', { method: 'PUT', token: s.access_token, body: { data: { heard_from: answer, heard_at: new Date().toISOString() } } });
+          s.user = u; save(s);
+        }
+      } catch { /* never block the visitor over a survey */ }
+      survey.hidden = true;
+      continueAfterLogin(user);
+    }
+    sForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const v = sForm.elements.heard.value;
+      if (!v) { sAlert.textContent = 'Please pick one.'; sAlert.hidden = false; return; }
+      const answer = v === 'Other' && other.value.trim() ? 'Other: ' + other.value.trim().slice(0, 80) : v;
+      saveAnswer(answer);
+    });
+  }
+
+  function continueAfterLogin(user) {
     gated.hidden = false;
     $('who-email').textContent = (user && user.email) || 'your account';
     if (goPay()) return;

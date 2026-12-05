@@ -729,3 +729,6 @@ a.sp-item:hover strong { color: var(--accent); }
   50% { box-shadow: 0 0 42px rgba(255, 213, 77, 0.65), 0 0 110px rgba(255, 213, 77, 0.30), inset 0 0 38px rgba(255, 213, 77, 0.12); }
 }
 @media (prefers-reduced-motion: reduce) { .tier.lifetime { animation: none; } }
+
+#survey-other { margin-bottom: 18px; }
+#survey .check-row { margin-bottom: 12px; }

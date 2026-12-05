@@ -15,7 +15,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="assets/icon.png" />
   <link rel="stylesheet" href="fonts.css" />
-  <link rel="stylesheet" href="styles.css?v=20261206a" />
+  <link rel="stylesheet" href="styles.css?v=20261206b" />
   <link rel="stylesheet" href="xmas.css?v=3" />
 </head>
 <body>
@@ -76,6 +76,25 @@
         </form>
       </div>
 
+      <div class="card" id="survey" hidden>
+        <h1>One quick question</h1>
+        <p class="sub">How did you hear about Clean AI?</p>
+        <div class="alert error" id="survey-alert" role="alert" hidden></div>
+        <form id="survey-form" novalidate>
+          <label class="check-row"><input type="radio" name="heard" value="Instagram" /> Instagram</label>
+          <label class="check-row"><input type="radio" name="heard" value="TikTok" /> TikTok</label>
+          <label class="check-row"><input type="radio" name="heard" value="X / Twitter" /> X / Twitter</label>
+          <label class="check-row"><input type="radio" name="heard" value="YouTube" /> YouTube</label>
+          <label class="check-row"><input type="radio" name="heard" value="Reddit" /> Reddit</label>
+          <label class="check-row"><input type="radio" name="heard" value="Google search" /> Google search</label>
+          <label class="check-row"><input type="radio" name="heard" value="Microsoft Store" /> Microsoft Store</label>
+          <label class="check-row"><input type="radio" name="heard" value="Friend" /> A friend</label>
+          <label class="check-row"><input type="radio" name="heard" value="Other" /> Other</label>
+          <input class="input" id="survey-other" type="text" maxlength="80" placeholder="Where?" hidden />
+          <button type="submit" class="btn primary block lg" id="survey-submit">Continue</button>
+        </form>
+      </div>
+
       <div class="card" id="gated" hidden>
         <p class="who">Logged in as <strong id="who-email"></strong> · <button type="button" class="linkbtn" id="auth-logout">Log out</button></p>
         <h1>Get your key</h1>
@@ -117,7 +136,7 @@
     </footer>
   </div>
   <script src="app.js?v=20261206a"></script>
-  <script src="auth.js?v=20261206a"></script>
+  <script src="auth.js?v=20261206c"></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b826fb64ef0f45b083a662ab82f3d5a7"}'></script><!-- End Cloudflare Web Analytics -->
   <script src="xmas.js?v=20261206a"></script>
 </body>
