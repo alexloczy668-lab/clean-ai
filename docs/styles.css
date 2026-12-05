@@ -712,3 +712,20 @@ a.sp-item:hover strong { color: var(--accent); }
 .compare-foot { color: var(--text-faint); font-size: 13px; margin-top: 12px; }
 .page-shot { max-width: 900px; margin: 40px auto 0; }
 .page-features { margin-top: 56px; }
+
+/* ---- Lifetime card glow (2026-12-06) ---- */
+.tier.lifetime {
+  border-color: rgba(255, 213, 77, 0.75);
+  background: linear-gradient(180deg, rgba(255, 213, 77, 0.10), rgba(255, 255, 255, 0.03) 55%);
+  box-shadow: 0 0 28px rgba(255, 213, 77, 0.35), 0 0 80px rgba(255, 213, 77, 0.18), inset 0 0 30px rgba(255, 213, 77, 0.08);
+  animation: lifetime-glow 2.8s ease-in-out infinite;
+}
+.tier.lifetime .tier-icon svg { stroke: #ffd54d; filter: drop-shadow(0 0 8px rgba(255, 213, 77, 0.8)); }
+.tier.lifetime .tier-price { color: #ffd54d; text-shadow: 0 0 18px rgba(255, 213, 77, 0.65); }
+.tier.lifetime .tier-badge { color: #1a1300; background: #ffd54d; border-color: #ffd54d; box-shadow: 0 0 14px rgba(255, 213, 77, 0.7); }
+.tier.lifetime .btn { background: #ffd54d; color: #1a1300; border-color: #ffd54d; box-shadow: 0 0 22px rgba(255, 213, 77, 0.55); }
+@keyframes lifetime-glow {
+  0%, 100% { box-shadow: 0 0 22px rgba(255, 213, 77, 0.30), 0 0 60px rgba(255, 213, 77, 0.14), inset 0 0 24px rgba(255, 213, 77, 0.06); }
+  50% { box-shadow: 0 0 42px rgba(255, 213, 77, 0.65), 0 0 110px rgba(255, 213, 77, 0.30), inset 0 0 38px rgba(255, 213, 77, 0.12); }
+}
+@media (prefers-reduced-motion: reduce) { .tier.lifetime { animation: none; } }
