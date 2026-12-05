@@ -102,7 +102,7 @@
     say('');
   }
 
-  // Buy buttons on the pricing page link to trial.html?buy=monthly|yearly. The
+  // Buy buttons on the pricing page link to trial.html?buy=monthly|yearly|lifetime. The
   // choice is kept in sessionStorage (it must survive a Google redirect); once
   // the visitor is logged in they go straight on to the Dodo checkout.
   // Pricing stays public, only paying needs an account.
@@ -111,7 +111,7 @@
   function goPay() {
     const plan = pendingBuy();
     if (!plan || typeof CLEAN_AI === 'undefined') return false;
-    const url = plan === 'yearly' ? (CLEAN_AI.checkoutYearlyUrl || CLEAN_AI.checkoutUrl) : CLEAN_AI.checkoutUrl;
+    const url = plan === 'lifetime' ? CLEAN_AI.checkoutLifetimeUrl : plan === 'yearly' ? (CLEAN_AI.checkoutYearlyUrl || CLEAN_AI.checkoutUrl) : CLEAN_AI.checkoutUrl;
     if (!url) return false;
     try { sessionStorage.removeItem(BUY); } catch { /* ignore */ }
     const msg = $('pay-redirect');
@@ -243,7 +243,7 @@
   (async () => {
     setMode('signup');
     const wantBuy = new URLSearchParams(location.search).get('buy');
-    if (wantBuy === 'monthly' || wantBuy === 'yearly') {
+    if (wantBuy === 'monthly' || wantBuy === 'yearly' || wantBuy === 'lifetime') {
       try { sessionStorage.setItem(BUY, wantBuy); } catch { /* ignore */ }
     }
     if (pendingBuy()) say('To pay, first log in or create a free account. Then you go straight to payment.', 'ok');
