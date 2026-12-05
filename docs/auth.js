@@ -125,6 +125,10 @@
     gated.hidden = false;
     $('who-email').textContent = (user && user.email) || 'your account';
     if (goPay()) return;
+    // Logged in without a plan or the free-trial button: go choose a plan first.
+    let wantTrial = false;
+    try { wantTrial = sessionStorage.getItem('cleanai.trial') === '1'; sessionStorage.removeItem('cleanai.trial'); } catch { /* ignore */ }
+    if (!wantTrial) { location.replace('pricing.html'); return; }
     loadTrialKey();
   }
 
@@ -245,6 +249,9 @@
     const wantBuy = new URLSearchParams(location.search).get('buy');
     if (wantBuy === 'monthly' || wantBuy === 'yearly' || wantBuy === 'lifetime') {
       try { sessionStorage.setItem(BUY, wantBuy); } catch { /* ignore */ }
+    }
+    if (new URLSearchParams(location.search).get('plan') === 'trial') {
+      try { sessionStorage.setItem('cleanai.trial', '1'); } catch { /* ignore */ }
     }
     if (pendingBuy()) say('To pay, first log in or create a free account. Then you go straight to payment.', 'ok');
     // Show "Continue with Google" only once Google is switched on in Supabase.
