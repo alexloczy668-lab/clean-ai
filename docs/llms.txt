@@ -1,0 +1,24 @@
+# Clean AI
+
+> Clean AI is a private PC cleaner and file organizer for Windows 10 and 11. It finds duplicate files (confirmed with SHA-256), clears old junk, sorts messy folders and shows what is using your disk. Everything runs locally on the PC, no files are uploaded, and every change can be undone.
+
+Key facts:
+- Platform: Windows 10 and Windows 11, installed from the Microsoft Store: https://apps.microsoft.com/detail/9pffcdrs64fn?hl=en-US&gl=RS
+- Price: free 11-day trial, no card. Then EUR 10.99 per month or EUR 79.99 per year, every feature in both plans. Cancel anytime, 14-day refund.
+- Privacy: scanning, sorting and duplicate checks run on the PC. Only the licence check goes online (licence key plus an anonymous device ID), with no file names, paths or contents.
+- Safety: nothing is deleted outright. Removed files go to a quarantine folder and every action has Undo. Windows, Program Files and AppData are never scanned. Moves never overwrite files.
+- Not included by design: no registry cleaner, no driver updater.
+- Works offline for up to 7 days after the last licence check.
+
+## Pages
+- [Home](https://cleanaipc.com/): overview
+- [How it works](https://cleanaipc.com/how-it-works.html)
+- [Features](https://cleanaipc.com/features.html)
+- [Pricing](https://cleanaipc.com/pricing.html)
+- [FAQ](https://cleanaipc.com/faq.html): safety, privacy, trial, refunds, licence keys
+- [CCleaner alternative](https://cleanaipc.com/ccleaner-alternative.html): side-by-side comparison
+- [How to find duplicate files on Windows](https://cleanaipc.com/find-duplicate-files-windows.html)
+- [How to free up disk space on Windows](https://cleanaipc.com/free-up-disk-space-windows.html)
+- [How to organize messy folders on Windows](https://cleanaipc.com/organize-files-windows.html)
+- [Privacy policy](https://cleanaipc.com/privacy.html)
+- [Contact](https://cleanaipc.com/contact.html): cleanai547@gmail.com
