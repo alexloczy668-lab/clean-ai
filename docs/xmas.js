@@ -1,6 +1,6 @@
 // Christmas 2026 on the website: a little tree with a present under it and
-// Bucko next to it. Clicking the present opens it: 70% off the first month
-// (code HAPPYCHRISTMAS at the Dodo checkout), with a button to the Get key page.
+// Bucko next to it. Clicking the present opens it: the Lifetime deal (EUR 29.99, 30 days),
+// with a button to the create-account page, then payment.
 // Shows from 1 Dec to 7 Jan only. Closing it hides it for this visit.
 (function () {
   'use strict';
@@ -113,10 +113,10 @@
     '<div class="xg-card" role="dialog" aria-modal="true" aria-labelledby="xg-title">' +
     '<div class="xg-confetti" aria-hidden="true"></div>' +
     '<p class="xg-kicker">🎄 Merry Christmas!</p>' +
-    '<h2 id="xg-title">70% off your first month</h2>' +
-    '<p>Bucko’s present for you. Choose <b>Monthly</b> and enter code <b>HAPPYCHRISTMAS</b> at checkout. ' +
-    'Then €10.99 a month, cancel anytime. Until 7 January.</p>' +
-    '<div class="xg-actions"><a class="btn primary" href="trial.html#happychristmas">Get 70% off</a>' +
+    '<h2 id="xg-title">Lifetime: pay once, keep it</h2>' +
+    '<p>Bucko’s present for you. Get Clean AI <b>forever</b> for one payment of <b>€29.99</b>. No monthly bills, no renewal. ' +
+    'Open for the next 30 days.</p>' +
+    '<div class="xg-actions"><a class="btn primary" href="trial.html?buy=lifetime">Get lifetime</a>' +
     '<button type="button" class="btn" id="xg-later">Maybe later</button></div></div>';
   document.body.appendChild(modal);
 
