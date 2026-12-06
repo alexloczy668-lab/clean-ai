@@ -38,7 +38,7 @@
 
   <!-- Fonts are self-hosted: this page makes no third-party requests. -->
   <link rel="stylesheet" href="fonts.css?v=20261203a" />
-  <link rel="stylesheet" href="styles.css?v=20261206a" />
+  <link rel="stylesheet" href="styles.css?v=20261207c" />
   <link rel="stylesheet" href="xmas.css?v=3" />
 </head>
 <body>
@@ -68,19 +68,21 @@
           <source src="assets/hero-bg.mp4?v=bg1" type="video/mp4" />
         </video>
       </div>
+      <div class="pops" aria-hidden="true">
+        <div class="pop p1"><span class="pop-ico"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span><small>Downloads</small><b>Sorted into folders</b></span></div>
+        <div class="pop p2"><span class="pop-ico"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></span><span><small>Duplicate</small><b>Verified by SHA-256</b></span></div>
+        <div class="pop p3"><span class="pop-ico"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></span><span><small>Old junk</small><b>Cleared safely</b></span></div>
+        <div class="pop p4"><span class="pop-ico"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span><small>Privacy</small><b>Nothing uploaded</b></span></div>
+        <div class="pop p5"><span class="pop-ico"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></span><span><small>Undo</small><b>Move restored</b></span></div>
+        <div class="pop p6"><span class="pop-ico"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span><small>Quarantine</small><b>Held for review</b></span></div>
+      </div>
       <div class="container">
         <span class="eyebrow"><span class="pip"></span>100% on-device · your files never leave your PC</span>
-        <h1 data-split>Clean up your PC.<br /><span class="grad">Upload nothing.</span></h1>
-        <p class="lede">
-          Clean AI sorts messy folders, finds duplicate files and shows exactly what is eating
-          your disk. Everything runs locally on your PC. Every change has Undo, and removed files go to a
-          quarantine folder first. Try it free for 11 days.
-        </p>
+        <h1 data-split>Clean up your PC.<br /><span class="grad ital">Upload nothing.</span></h1>
         <div class="hero-actions">
           <a href="pricing.html" class="btn primary lg">See pricing</a>
           <a href="https://apps.microsoft.com/detail/9pffcdrs64fn?hl=en-US&gl=RS" class="btn lg" data-link="download" target="_blank" rel="noopener">Get it on Microsoft Store</a>
         </div>
-        <p class="fineprint">Windows 10 &amp; 11 · 11-day free trial, no card · cancel anytime · 14-day refund · <a href="pricing.html">See pricing</a></p>
 
         <div class="shot">
           <div class="shot-bar">
@@ -125,6 +127,38 @@
         <div><strong>0</strong><span>trackers in the app</span></div>
         <div><strong>100%</strong><span>of moves undoable</span></div>
         <div><strong>SHA-256</strong><span>verified duplicates</span></div>
+      </div>
+    </section>
+
+    <!-- Statement: scroll-reveal text -->
+    <section class="statement" aria-label="Why Clean AI">
+      <div class="container">
+        <p data-reveal>Disks rarely fill up in one big place. They clog up across duplicates, old downloads and <em class="ital">forgotten junk.</em> Clean AI finds it all, sorts it, and keeps every move <em class="ital">undoable.</em></p>
+      </div>
+    </section>
+
+    <!-- Scene: pop-up card in a gradient panel -->
+    <section class="scene" aria-label="Messy folders sort themselves">
+      <div class="container scene-grid">
+        <div class="scene-copy">
+          <span class="tag">Sort &amp; organize</span>
+          <h2>Messy folders sort <em class="ital">themselves.</em></h2>
+          <p>Clean AI reads file names and types, then proposes where each file belongs. You review it, apply it, and Undo is always one click away.</p>
+          <a href="how-it-works.html" class="btn">See how it works</a>
+        </div>
+        <div class="scene-panel" aria-hidden="true">
+          <div class="scene-card">
+            <div class="sc-head">
+              <span class="pop-ico"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+              <span><b>Downloads</b><small>on your PC &middot; just now</small></span>
+              <span class="sc-badge">LOCAL</span>
+            </div>
+            <div class="sc-row r1"><span>holiday.jpg</span><span>Pictures</span></div>
+            <div class="sc-row r2"><span>invoice-march.pdf</span><span>Documents</span></div>
+            <div class="sc-row r3"><span>setup-v2.exe</span><span>Installers</span></div>
+            <div class="sc-foot"><span>Scan &rarr; Sort &rarr; Undo</span><span class="st">Sorting&hellip;</span><span class="st done">Done &middot; Undo ready</span></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -235,7 +269,7 @@
     <!-- Final CTA -->
     <section class="cta-band">
       <div class="container">
-        <h2>Take your disk back — <span class="grad">privately.</span></h2>
+        <h2>Take your disk back — <span class="grad ital">privately.</span></h2>
         <p>No uploads. Cancel anytime. 14-day refund.</p>
         <a href="pricing.html" class="btn primary lg">See pricing</a>
         <div class="more-links">
@@ -267,6 +301,7 @@
   </div>
   <script src="app.js?v=20261206c" defer></script>
   <script src="split.js?v=1" defer></script>
+  <script src="reveal.js?v=1" defer></script>
   <script src="xmas.js?v=20261206a" defer></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b826fb64ef0f45b083a662ab82f3d5a7"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
