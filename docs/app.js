@@ -47,11 +47,10 @@ try {
   }
 } catch { /* storage blocked: nothing to clean */ }
 
-// Get key page: Copy button next to the free trial key.
-(function () {
-  const btn = document.getElementById('trial-copy');
-  const key = document.getElementById('trial-key');
-  if (!btn || !key) return;
+// Get key page: Copy buttons (data-copy = id of the element holding the key).
+document.querySelectorAll('button[data-copy]').forEach((btn) => {
+  const key = document.getElementById(btn.dataset.copy);
+  if (!key) return;
   btn.addEventListener('click', async () => {
     const text = key.textContent.trim();
     let ok = false;
@@ -70,7 +69,7 @@ try {
     clearTimeout(btn._t);
     btn._t = setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 2000);
   });
-})();
+});
 
 // Liquid glass: an SVG lens filter that bends the backdrop at the edges of
 // glass panels (styles.css, html.lg rules). Only Chromium can use an SVG filter

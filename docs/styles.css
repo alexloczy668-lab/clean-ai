@@ -658,6 +658,16 @@ html.lg .plan, html.lg .card, html.lg .dock {
 .keyshow.xmas-key { border-color: rgba(255, 213, 77, 0.5); background: linear-gradient(160deg, rgba(224, 49, 59, 0.16), rgba(31, 143, 78, 0.16)); }
 .keyshow.xmas-key[hidden], .hint[hidden] { display: none; }
 
+/* Get key page: glowing key box. */
+.keyshow.glow-key { border-color: rgba(103, 232, 249, 0.75); animation: key-glow 2.4s ease-in-out infinite; }
+.keyshow.glow-key .keyshow-label { font-size: 13px; color: var(--accent); }
+.keyshow.glow-key code { text-shadow: 0 0 10px rgba(103, 232, 249, 0.7); }
+@keyframes key-glow {
+  0%, 100% { box-shadow: 0 0 10px rgba(103, 232, 249, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.10); }
+  50% { box-shadow: 0 0 28px rgba(103, 232, 249, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.10); }
+}
+@media (prefers-reduced-motion: reduce) { .keyshow.glow-key { animation: none; box-shadow: 0 0 20px rgba(103, 232, 249, 0.55); } }
+
 /* Pricing page: three plan cards (Free trial / Monthly / Yearly). */
 .tiers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 36px; align-items: stretch; }
 @media (max-width: 1100px) { .tiers { grid-template-columns: repeat(2, 1fr); } }

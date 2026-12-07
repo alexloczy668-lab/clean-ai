@@ -15,7 +15,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="assets/icon.png" />
   <link rel="stylesheet" href="fonts.css" />
-  <link rel="stylesheet" href="styles.css?v=20261206b" />
+  <link rel="stylesheet" href="styles.css?v=20261207a" />
   <link rel="stylesheet" href="xmas.css?v=3" />
 </head>
 <body>
@@ -96,23 +96,23 @@
 
       <div class="card" id="gated" hidden>
         <p class="who">Logged in as <strong id="who-email"></strong> · <button type="button" class="linkbtn" id="auth-logout">Log out</button></p>
-        <h1>Get your key</h1>
         <p class="alert ok" id="pay-redirect" role="status" hidden></p>
-        <p class="sub">Try it free for 11 days, then pick a plan.</p>
 
+        <div class="keyshow glow-key">
+          <span class="keyshow-label">Get your key</span>
+          <code id="promo-key">studenti su pobedili</code>
+          <button type="button" class="btn small copy-btn" data-copy="promo-key">Copy</button>
+        </div>
 
         <div class="keyshow" data-no-xmas>
           <span class="keyshow-label">Free trial key · 11 days · no card</span>
           <code id="trial-key">Loading…</code>
-          <button type="button" class="btn small copy-btn" id="trial-copy" disabled>Copy</button>
+          <button type="button" class="btn small copy-btn" id="trial-copy" data-copy="trial-key" disabled>Copy</button>
         </div>
         <p class="hint" data-no-xmas>Paste it on the app's first screen (or Settings → Licence). One trial per PC. The 11 days start when you paste it.</p>
 
 
-        <p class="billing-terms">Monthly and yearly plans are charged today and renew automatically until you cancel (cancel anytime in My Orders). Lifetime is one payment and never renews. Full refund within 14 days of any payment. By buying you agree to the <a href="terms.html">terms</a> and <a href="refund.html">refund policy</a>.</p>
-
         <div class="buy-more">
-          <p class="buy-title">What happens after you pay</p>
           <ol class="steps">
             <li>Within a minute you get an email with your licence key and receipt. Check spam if it isn't there.</li>
             <li>Install Clean AI from the Microsoft Store (button below).</li>
@@ -134,7 +134,7 @@
       </div>
     </footer>
   </div>
-  <script src="app.js?v=20261206c"></script>
+  <script src="app.js?v=20261207a"></script>
   <script src="auth.js?v=20261206c"></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b826fb64ef0f45b083a662ab82f3d5a7"}'></script><!-- End Cloudflare Web Analytics -->
   <script src="xmas.js?v=20261206a"></script>
