@@ -1,0 +1,4 @@
+.shot.demo-shot { width: min(1180px, 94vw); max-width: none; position: relative; left: 50%; transform: translateX(-50%); }
+.demo-full { margin-left: auto; font-size: 12px; white-space: nowrap; }
+.demo-frame { position: relative; width: 100%; aspect-ratio: 1366 / 820; overflow: hidden; text-align: left; }
+.demo-frame iframe { position: absolute; top: 0; left: 0; width: 1366px; height: 820px; border: 0; transform-origin: 0 0; }

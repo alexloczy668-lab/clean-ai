@@ -40,6 +40,8 @@
   <link rel="stylesheet" href="fonts.css?v=20261203a" />
   <link rel="stylesheet" href="styles.css?v=20261207c" />
   <link rel="stylesheet" href="xmas.css?v=3" />
+  <link rel="stylesheet" href="demo.css" />
+  <script src="demo.js" defer></script>
 </head>
 <body>
   <div class="site">
@@ -84,15 +86,15 @@
           <a href="https://apps.microsoft.com/detail/9pffcdrs64fn?hl=en-US&gl=RS" class="btn lg" data-link="download" target="_blank" rel="noopener">Get it on Microsoft Store</a>
         </div>
 
-        <div class="shot">
+        <div class="shot demo-shot">
           <div class="shot-bar">
             <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-            <span class="title">Clean AI — 20-second tour</span>
+            <span class="title">Clean AI: click around, these are pretend files</span>
+            <a class="demo-full" href="demo/index.html" target="_blank" rel="noopener">Open full screen</a>
           </div>
-          <video poster="assets/demo-poster.jpg?v=bucko1" controls muted loop playsinline preload="none" width="1280" height="720" aria-label="20-second tour of the Clean AI app: scan, see what fills the disk, organize, find duplicates, clear junk, undo">
-            <source src="assets/demo.mp4?v=bucko1" type="video/mp4" />
-            <p class="video-fallback">The tour video could not play here. <a href="assets/demo.mp4">Download the 20-second tour (MP4, 0.7 MB)</a>.</p>
-          </video>
+          <div class="demo-frame">
+            <iframe src="demo/index.html" title="Clickable demo of the Clean AI app" loading="lazy" width="1366" height="820"></iframe>
+          </div>
         </div>
       </div>
     </section>

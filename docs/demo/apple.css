@@ -1,0 +1,221 @@
+/* =====================================================================
+   Apple look (1.7). LOOK ONLY: nothing here changes how anything works.
+   Active while <html class="apple">. Loaded after styles.css.
+   Colours stay the Clean AI ones (navy + cyan #67e8f9): only type, shapes,
+   materials and spacing follow Apple's Human Interface Guidelines:
+   - Glass only on the floating controls layer (title bar, sidebar, sheets);
+     content cards use a quiet standard material (liquid-glass.md, materials.md).
+   - One prominent (cyan) button per view; other buttons quiet (buttons.md > Style).
+   - Sidebar: rounded selection, icons in the accent colour (sidebars.md).
+   - Switches: flat track and knob, solid accent when on (toggles.md).
+   - One typeface, sentence-case section labels, no code font for prose.
+   ===================================================================== */
+
+html.apple {
+  --display: var(--sans);
+  --r-card: 14px;          /* content cards */
+  --r-ctl: 8px;            /* buttons, fields, sidebar rows (concentric inside 14 px cards) */
+  /* navy, see-through: stays dark (readable) over the bright snow hills too */
+  --ap-card: rgba(26, 40, 76, 0.66);
+  --ap-card-line: rgba(255, 255, 255, 0.10);
+  --ap-fill: rgba(255, 255, 255, 0.10);
+  --ap-fill-hover: rgba(255, 255, 255, 0.15);
+  --ap-sel: rgba(103, 232, 249, 0.16);
+  --ap-ease: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* ---- type: one family, clear scale, no shouting labels ---- */
+html.apple h1, html.apple h2, html.apple h3, html.apple h4 { font-family: var(--sans); letter-spacing: -0.015em; }
+html.apple .view-head h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+html.apple .view-head p { font-size: 13px; color: var(--text-dim); margin-top: 4px; }
+html.apple .card-title {
+  font-family: var(--sans); font-size: 13px; font-weight: 600;
+  text-transform: none; letter-spacing: 0; color: var(--text-dim);
+}
+html.apple .card-title .right { font-family: var(--sans); font-size: 12px; color: var(--text-faint); }
+html.apple .stat .label { font-size: 12px; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--text-dim); }
+html.apple .stat .value { font-family: var(--sans); font-size: 28px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+html.apple .stat .sub { font-size: 12px; }
+html.apple .nav-label { font-size: 11px; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--text-faint); padding: 14px 10px 4px; }
+html.apple .local-badge { text-transform: none; letter-spacing: 0; font-size: 11px; }
+html.apple .mode-card .m-title { font-family: var(--sans); }
+html.apple .mode-card .m-title .badge { text-transform: none; letter-spacing: 0; font-size: 10.5px; border-radius: 999px; }
+html.apple .setting .s-name { font-size: 13px; font-weight: 600; }
+html.apple .setting .s-desc { font-size: 12px; color: var(--text-dim); }
+/* the code font only for file paths; sentences and numbers use the normal font */
+html.apple .mono, html.apple .amt, html.apple #lic-key-input { font-family: var(--sans); font-size: 12px; }
+html.apple .mono { color: var(--text-dim); }
+html.apple .amt, html.apple .drive-legend .row .amt { font-family: var(--sans); font-size: 12px; font-variant-numeric: tabular-nums; }
+html.apple .center .lbl, html.apple .lic-chip { text-transform: none; letter-spacing: 0; }
+html.apple .lic-chip { border-radius: 999px; }
+html.apple .l-paths, html.apple span.mono { font-family: var(--mono); font-size: 11.5px; }
+html.apple #cz-preview-label, html.apple #isl-label, html.apple #dk-label { font-size: 12px; font-weight: 600; color: var(--text-dim); }
+
+/* ---- content cards: quiet material, no glass shine, no hover jump ---- */
+html.apple .card,
+html.apple .card.stat,
+html.apple [data-glass="regular"],
+html.apple [data-glass="clear"] {
+  background-color: var(--ap-card);
+  background-image: none;
+  backdrop-filter: blur(20px) saturate(1.2);
+  border: 1px solid var(--ap-card-line);
+  border-radius: var(--r-card);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+html.apple .card.stat:hover, html.apple .card.stat:active,
+html.apple .mode-card:hover, html.apple .mode-card:active { transform: none; background-image: none; }
+html.apple .mode-card { border-radius: 12px; background-image: none; }
+html.apple .mode-card.on { border-color: var(--accent-line); background-color: var(--ap-sel); }
+
+/* sheets and pop-ups float above the content: they keep the glass */
+html.apple .modal, html.apple .tour-card {
+  border-radius: 16px;
+  background-image: none;
+  background-color: rgba(18, 30, 58, 0.78);
+  backdrop-filter: blur(30px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* ---- title bar and sidebar: the glass layer ---- */
+html.apple #titlebar, html.apple #sidebar {
+  background: rgba(10, 18, 40, 0.55);
+  backdrop-filter: blur(30px) saturate(1.5);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+html.apple .nav-item {
+  border-radius: var(--r-ctl);
+  padding: 6px 10px;
+  min-height: 30px;
+  color: var(--text);
+  background-image: none;
+  box-shadow: none;
+  transform: none;
+}
+html.apple .nav-item svg { color: var(--accent); opacity: 1; }
+html.apple .nav-item:hover:not(.active) { background-color: rgba(255, 255, 255, 0.06); background-image: none; box-shadow: none; }
+html.apple .nav-item.active { background-color: var(--ap-sel); background-image: none; box-shadow: none; font-weight: 600; }
+html.apple .nav-item.active::before { display: none; }
+html.apple .nav-item:active { transform: none; }
+html.apple .nav-item .count { font-family: var(--sans); font-size: 11.5px; background: none; color: var(--text-faint); font-variant-numeric: tabular-nums; }
+html.apple .nav-item.active .count { background: none; color: var(--text-dim); }
+html.apple .beta-tag { animation: none; text-shadow: none; box-shadow: none; border-radius: 999px; font-size: 9px; letter-spacing: 0; padding: 1px 6px; border-color: var(--accent-line); }
+html.apple .trial-timer { border-radius: 12px; box-shadow: none; }
+
+/* ---- buttons: quiet push buttons, one cyan button per view ---- */
+html.apple .btn, html.apple .scan-target {
+  background-color: var(--ap-fill);
+  background-image: none;
+  backdrop-filter: none;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--r-ctl);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.15);
+  padding: 6px 13px;
+  font-weight: 500;
+  transition: background-color 0.15s var(--ap-ease), filter 0.1s;
+}
+html.apple .scan-target { padding: 0 11px; }
+html.apple .btn:hover:not(:disabled):not(.ghost),
+html.apple .scan-target:hover { background-color: var(--ap-fill-hover); background-image: none; transform: none; }
+html.apple .btn:active:not(:disabled) { transform: none; filter: brightness(0.85); }
+html.apple .btn.small { border-radius: 7px; padding: 4px 10px; }
+html.apple .btn.primary {
+  background-color: var(--accent); background-image: none;
+  border-color: transparent; color: #04191f; font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+html.apple .btn.primary:hover:not(:disabled) { background-color: #8beefb; background-image: none; }
+html.apple .btn.ghost { background-color: transparent; box-shadow: none; border-color: transparent; }
+html.apple .btn.ghost:hover:not(:disabled) { background-color: rgba(255, 255, 255, 0.08); }
+html.apple .btn.danger { background-color: rgba(248, 113, 113, 0.12); border-color: transparent; color: var(--danger); }
+html.apple .btn.danger:hover:not(:disabled) { background-color: rgba(248, 113, 113, 0.2); }
+
+/* ---- chips: segmented-control look (selected = raised, not coloured) ---- */
+html.apple .chip {
+  background-color: rgba(255, 255, 255, 0.06);
+  background-image: none;
+  backdrop-filter: none;
+  border: 1px solid transparent;
+  border-radius: var(--r-ctl);
+  box-shadow: none;
+  color: var(--text-dim);
+}
+html.apple .chip.selectable:hover:not(.on) { background-color: rgba(255, 255, 255, 0.11); background-image: none; transform: none; }
+html.apple .chip.selectable:active { transform: none; filter: brightness(0.9); }
+html.apple .chip.selectable.on {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+/* ---- fields and menus ---- */
+html.apple .input, html.apple select.input, html.apple #cz-controls select, html.apple #apps-search,
+html.apple #view-island select, html.apple input[type=number], html.apple input[type=time], html.apple #d-form input {
+  background-image: none;
+  background-color: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 7px;
+  box-shadow: none;
+}
+html.apple .input:focus, html.apple select:focus, html.apple #apps-search:focus,
+html.apple input[type=number]:focus, html.apple input[type=time]:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(103, 232, 249, 0.3);
+}
+
+/* ---- switches: flat track, white knob, solid cyan when on ---- */
+html.apple .toggle,
+html.apple .cz-mod input[type=checkbox],
+html.apple #cz-controls input[type=checkbox] {
+  width: 38px; height: 22px;
+  border: none;
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  transition: background-color 0.2s var(--ap-ease);
+}
+html.apple .toggle::after,
+html.apple .cz-mod input[type=checkbox]::after,
+html.apple #cz-controls input[type=checkbox]::after {
+  top: 2px; left: 2px;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: transform 0.22s var(--ap-ease);
+}
+html.apple .toggle.on,
+html.apple .cz-mod input[type=checkbox]:checked,
+html.apple #cz-controls input[type=checkbox]:checked {
+  background: var(--accent);
+  border: none;
+  box-shadow: none;
+}
+html.apple .toggle.on::after,
+html.apple .cz-mod input[type=checkbox]:checked::after,
+html.apple #cz-controls input[type=checkbox]:checked::after { transform: translateX(16px); background: #fff; }
+html.apple .toggle:active::after,
+html.apple .cz-mod input[type=checkbox]:active::after,
+html.apple #cz-controls input[type=checkbox]:active::after { width: 18px; }
+html.apple .toggle.on:active::after,
+html.apple .cz-mod input[type=checkbox]:checked:active::after,
+html.apple #cz-controls input[type=checkbox]:checked:active::after { transform: translateX(16px); }
+
+/* ---- lists ---- */
+html.apple .row-item, html.apple .log-row { border-radius: var(--r-ctl); }
+html.apple .cz-mod { border-bottom-color: rgba(255, 255, 255, 0.08); }
+html.apple .setting + .setting { border-top-color: rgba(255, 255, 255, 0.08); }
+
+/* ---- accessibility: no transparency / more contrast ---- */
+@media (prefers-reduced-transparency: reduce) {
+  html.apple #titlebar, html.apple #sidebar { background: #0c1630; backdrop-filter: none; }
+  html.apple .card, html.apple .card.stat { background-color: #15254a; backdrop-filter: none; }
+  html.apple .modal, html.apple .tour-card { background-color: #13213f; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  html.apple .card, html.apple .card.stat, html.apple .btn, html.apple .chip { border-color: rgba(255, 255, 255, 0.35); }
+  html.apple .mono, html.apple .stat .label, html.apple .card-title { color: var(--text); }
+}

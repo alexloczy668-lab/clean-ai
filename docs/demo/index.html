@@ -1,0 +1,946 @@
+<!doctype html>
+<html lang="en" class="apple">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; media-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'none'" />
+  <title>Clean AI: try it (demo files)</title>
+  <meta name="viewport" content="width=1366" />
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="apple.css" />
+</head>
+<body>
+
+<div id="titlebar">
+  <div class="brand"><img class="brand-mark" src="icon-256.png" alt="" /> Clean AI</div>
+  <span class="local-badge"><span class="dot"></span> Stays on your PC</span>
+  <div class="win-controls">
+    <button id="win-min" title="Minimize">
+      <svg viewBox="0 0 12 12" width="11" height="11"><path d="M2 6h8" stroke="currentColor" stroke-width="1.2"/></svg>
+    </button>
+    <button id="win-max" title="Maximize">
+      <svg viewBox="0 0 12 12" width="11" height="11"><rect x="2.5" y="2.5" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+    </button>
+    <button id="win-close" class="close" title="Close">
+      <svg viewBox="0 0 12 12" width="11" height="11"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.2"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- ------------------------------------------------ daily Bucko greeting -->
+<div id="greet" class="greet" hidden role="status">
+  <div class="greet-seal-wrap" id="greet-seal-wrap" data-mood="wave"></div>
+  <div class="greet-bubble">
+    <button class="greet-close" id="greet-close" aria-label="Close">×</button>
+    <p id="greet-text"></p>
+  </div>
+</div>
+
+<!-- ------------------------------------------- first-launch intro (Bucko) -->
+<!-- Shown once before the key screen: what the app does, the user's name, how to get a key.
+     Skip any time; Settings → "Show the intro again" replays it. -->
+<div id="intro" class="intro" hidden>
+  <div class="intro-top">
+    <button class="btn ghost small" id="intro-sound" title="Read the intro out loud">Play voice</button>
+    <button class="btn ghost small" id="intro-skip">Skip</button>
+  </div>
+  <div class="intro-stage">
+    <div class="intro-seal-wrap" id="intro-seal-wrap" data-mood="wave"></div>
+    <div class="intro-bubble" id="intro-bubble">
+      <h2 id="intro-title"></h2>
+      <p id="intro-text"></p>
+      <div class="intro-name" id="intro-name" hidden>
+        <input class="input" id="intro-name-input" placeholder="Your name" maxlength="30" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="intro-visual" id="intro-visual"></div>
+    </div>
+  </div>
+  <div class="intro-foot">
+    <div class="intro-dots" id="intro-dots"></div>
+    <div class="intro-actions">
+      <button class="btn ghost" id="intro-back">Back</button>
+      <button class="btn primary" id="intro-next" data-bucko>Next</button>
+    </div>
+  </div>
+</div>
+
+<!-- ------------------------------------------------- first-run screen -->
+<div id="firstrun" class="firstrun" hidden>
+  <div class="fr-inner">
+    <div class="fr-mark"></div>
+    <h1>Welcome to Clean AI</h1>
+    <p class="fr-sub">
+      Type your key to start. No key yet? Press Get a key.
+    </p>
+
+    <div class="lic-notice" id="fr-notice" hidden>
+      <div class="lic-notice-title" id="fr-notice-title"></div>
+      <div class="lic-notice-text" id="fr-notice-text"></div>
+      <div class="lic-notice-actions">
+        <button class="btn primary" id="fr-renew">Pay to keep using it</button>
+        <button class="btn" id="fr-new-key">Enter a new key</button>
+      </div>
+    </div>
+
+    <div class="fr-key" id="fr-key">
+      <div class="fr-key-row">
+        <input class="input" id="fr-key-input" placeholder="Type your key here" autocomplete="off" spellcheck="false" />
+        <button class="btn" data-get-key>Get a key</button>
+        <button class="btn primary" id="fr-validate" data-bucko>Unlock</button>
+      </div>
+      <div class="key-hint">No key yet? Buy one on our website.</div>
+      <div class="fr-key-msg" id="fr-key-msg"></div>
+    </div>
+
+    <div class="fr-foot">Your files stay on this PC. Only your key and a random number for this PC go online.</div>
+  </div>
+</div>
+
+<!-- ------------------------------------------------ update check gate -->
+<div id="update-gate" class="firstrun" hidden>
+  <div class="fr-inner">
+    <div class="fr-mark"></div>
+    <h1>Time to check for updates</h1>
+    <p class="fr-sub">
+      Every 14 days Clean AI looks for a new version. Press the button to go on.
+    </p>
+    <div class="privacy-note">
+      <strong>Nothing leaves your PC.</strong>
+      It only reads a tiny file from the Clean AI website, like opening a web page.
+      Nothing about you or your files is sent.
+    </div>
+    <div class="fr-key">
+      <button class="btn primary" id="ug-check">Check for updates</button>
+      <div class="fr-key-msg" id="ug-msg"></div>
+      <div id="ug-result"></div>
+    </div>
+  </div>
+</div>
+
+<div id="app">
+  <nav id="sidebar">
+    <div class="nav-label">Start</div>
+    <button class="nav-item active" data-view="dashboard">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>
+      Home
+    </button>
+
+    <div class="nav-label">Clean up</div>
+    <button class="nav-item" data-view="organize">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 4.5A1.5 1.5 0 013.5 3h2.2l1.2 1.6h5.6A1.5 1.5 0 0114 6.1v5.4A1.5 1.5 0 0112.5 13h-9A1.5 1.5 0 012 11.5z"/></svg>
+      Organizer
+      <span class="count" id="c-plan">0</span>
+    </button>
+    <button class="nav-item" data-view="duplicates">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2" width="8" height="8" rx="1.5"/><path d="M6 14h6.5A1.5 1.5 0 0014 12.5V6"/></svg>
+      Double files
+      <span class="count" id="c-dupes">0</span>
+    </button>
+    <button class="nav-item" data-view="cleanup">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8A1.5 1.5 0 006.6 14h2.8a1.5 1.5 0 001.5-1.4l.6-8.1"/></svg>
+      Old files &amp; junk
+      <span class="count" id="c-junk">0</span>
+    </button>
+
+    <button class="nav-item" data-view="apps">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><path d="M9.5 11.5h4"/></svg>
+      Installed apps
+    </button>
+
+    <div class="nav-label">Customize <span class="beta-tag">Beta</span></div>
+    <button class="nav-item" data-view="customize">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.8" y="2.5" width="12.4" height="8" rx="1.5"/><rect x="4" y="12" width="2" height="2" rx=".6"/><rect x="7" y="12" width="2" height="2" rx=".6"/><rect x="10" y="12" width="2" height="2" rx=".6"/></svg>
+      Dock
+    </button>
+    <button class="nav-item" data-view="island">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="2.5" width="10" height="4" rx="2"/><path d="M4 10h8M5.5 13h5"/></svg>
+      Island
+    </button>
+    <button class="nav-item" data-view="desktop">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1.8" y="2" width="12.4" height="9" rx="1.5"/><path d="M5 14h6M8 11v3"/><circle cx="5.2" cy="5" r=".7"/><path d="M3 9.5l3-2.6 2.2 1.8 2-2 2.8 2.8"/></svg>
+      Desktop
+    </button>
+
+    <div class="nav-label">More</div>
+    <button class="nav-item" data-view="activity">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.4 1.6"/></svg>
+      History
+      <span class="count" id="c-log">0</span>
+    </button>
+    <button class="nav-item" data-view="settings">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.6M8 12.6v1.6M14.2 8h-1.6M3.4 8H1.8M12.4 3.6l-1.1 1.1M4.7 11.3l-1.1 1.1M12.4 12.4l-1.1-1.1M4.7 4.7L3.6 3.6"/></svg>
+      Settings
+    </button>
+
+    <div class="trial-timer" id="trial-timer" data-state="trial" hidden>
+      <div class="trial-head">
+        <span id="trial-label">Free trial</span>
+        <strong id="trial-left"></strong>
+        <span class="trial-date" id="trial-date"></span>
+      </div>
+      <div class="trial-bar" id="trial-bar"><div id="trial-bar-fill"></div></div>
+      <button class="btn small trial-act" id="trial-act" hidden></button>
+    </div>
+
+    <div class="sidebar-foot">
+      Your files never leave this PC.<br />
+      No accounts, no spying.
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <!-- ------------------------------------------------------ dashboard -->
+    <section class="view active" id="view-dashboard">
+      <div class="view-head">
+        <div>
+          <h1>Home</h1>
+          <p id="dash-sub">Check your files to see what takes up space.</p>
+        </div>
+        <div class="actions">
+          <span class="scan-target" id="dash-target"></span>
+          <button class="btn" id="dash-pick">Pick a folder</button>
+          <button class="btn" id="dash-refresh">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M13.5 8a5.5 5.5 0 10-1.6 3.9"/><path d="M13.5 4.5V8H10"/></svg>
+            Refresh
+          </button>
+          <button class="btn primary" id="dash-scan" data-bucko>Check my files</button>
+        </div>
+      </div>
+
+      <div id="dash-banner"></div>
+
+      <div class="grid cols-4" id="dash-stats" style="margin-bottom:14px">
+        <div class="card stat"><span class="label">Space you can free</span><span class="value accent" id="s-reclaim">—</span><span class="sub" id="s-reclaim-sub">check your files first</span></div>
+        <div class="card stat"><span class="label">Double files</span><span class="value" id="s-dupes">—</span><span class="sub" id="s-dupes-sub">not checked yet</span></div>
+        <div class="card stat"><span class="label">Junk files</span><span class="value" id="s-junk">—</span><span class="sub" id="s-junk-sub">leftovers you don't need</span></div>
+        <div class="card stat"><span class="label">Old files</span><span class="value warn" id="s-old">—</span><span class="sub" id="s-old-sub">not opened for months</span></div>
+      </div>
+
+      <div class="grid dash" style="margin-bottom:14px">
+        <div class="card" id="dash-disk">
+          <div class="card-title">Your disk <span class="right" id="drive-name"></span></div>
+          <div class="donut-wrap">
+            <div class="donut">
+              <svg width="190" height="190">
+                <circle class="track" cx="95" cy="95" r="76" stroke-width="14"></circle>
+                <circle class="fill" id="donut-fill" cx="95" cy="95" r="76" stroke-width="14"
+                        stroke-dasharray="477.5" stroke-dashoffset="477.5"></circle>
+              </svg>
+              <div class="center">
+                <span class="pct" id="donut-pct">—</span>
+                <span class="lbl">used</span>
+              </div>
+            </div>
+            <div class="drive-legend" id="drive-legend"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">What takes up space <span class="right" id="treemap-root"></span></div>
+          <div id="treemap"></div>
+          <div class="rows" id="treemap-cats" style="margin-top:12px"></div>
+        </div>
+      </div>
+
+      <div class="grid cols-2">
+        <div class="card" id="dash-sizes">
+          <div class="card-title">
+            Biggest folders
+            <span class="right" id="sizes-status"></span>
+          </div>
+          <div class="toolbar" style="margin-bottom:10px">
+            <select class="input grow" id="sizes-root"></select>
+            <button class="btn small" id="sizes-browse">Pick a folder</button>
+          </div>
+          <div class="rows" id="sizes-list">
+            <div class="empty"><div class="hint">Pick a folder to see how big each folder in it is. Click a folder to look inside.</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Biggest files</div>
+          <div class="rows" id="largest-files"><div class="empty"><div class="hint">Check your files first.</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------- organize -->
+    <section class="view" id="view-organize">
+      <div class="view-head">
+        <div>
+          <h1>Organizer</h1>
+          <p id="org-sub">Tidy your Desktop and Downloads in one go, or organize any single folder below.</p>
+        </div>
+      </div>
+
+      <div class="card tidy-card" id="tidy-card" style="margin-bottom:14px"></div>
+      <div id="tidy-result"></div>
+
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-title">Organize one folder
+          <span class="right tidy-actions">
+            <button class="btn small" id="org-browse">Browse...</button>
+            <button class="btn small" id="org-explain-btn">Explain folder</button>
+            <button class="btn small primary" id="org-scan">Propose a plan</button>
+          </span>
+        </div>
+        <p class="s-desc" style="margin:0 0 10px">Only the top level of the folder you choose. Project folders are moved whole, never opened up. Explain folder tells you what everything is, suggests cleaner names and finds duplicates.</p>
+        <div class="chips" id="org-targets"></div>
+      </div>
+
+      <div id="org-explain"></div>
+      <div id="org-banner"></div>
+      <div id="org-result"></div>
+      <div id="org-summary"></div>
+      <div id="org-plan">
+        <div class="empty">
+          <div class="big">No plan yet</div>
+          <div class="hint">Pick a folder and press Propose a plan. Nothing moves until you approve it, and every move is logged with its own undo.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------- duplicates -->
+    <section class="view" id="view-duplicates">
+      <div class="view-head">
+        <div>
+          <h1>Double files</h1>
+          <p>Files that are exactly the same, even if their names are different.</p>
+        </div>
+        <div class="actions">
+          <button class="btn" id="dupes-select-extra">Tick all extra copies</button>
+          <button class="btn danger" id="dupes-remove">Delete ticked</button>
+          <button class="btn primary" id="dupes-find">Find double files</button>
+        </div>
+      </div>
+      <div id="dupes-banner"></div>
+      <div id="dupes-area">
+        <div class="empty">
+          <div class="big">Not checked yet</div>
+          <div class="hint">First press Check my files on the Home page, then Find double files. Nothing is deleted unless you say so.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------------------------------------- cleanup -->
+    <section class="view" id="view-cleanup">
+      <div class="view-head">
+        <div>
+          <h1>Old files &amp; junk</h1>
+          <p>These are only ideas. Deleted files go to the Clean AI bin first, so you can get them back.</p>
+        </div>
+        <div class="actions">
+          <button class="btn" id="clean-archive">Move ticked to Archive</button>
+          <button class="btn danger" id="clean-delete">Delete ticked</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button class="chip selectable on" data-clean-tab="old">Old files</button>
+        <button class="chip selectable" data-clean-tab="junk">Junk</button>
+        <button class="btn ghost small" id="clean-select-all">Tick all</button>
+        <button class="btn ghost small" id="clean-select-none">Untick all</button>
+        <span class="mono" id="clean-selection" style="margin-left:auto;color:var(--text-faint)"></span>
+      </div>
+
+      <div id="clean-area">
+        <div class="empty"><div class="big">Not checked yet</div><div class="hint">First press Check my files on the Home page.</div></div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------- apps -->
+    <section class="view" id="view-apps">
+      <div class="view-head">
+        <div>
+          <h1>Installed apps</h1>
+          <p>Programs on this PC, biggest first. Remove the ones you don't use. The app's own uninstaller opens and asks you again.</p>
+        </div>
+        <div class="actions">
+          <button class="btn" id="apps-refresh">Refresh</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input type="search" id="apps-search" placeholder="Search apps" style="min-width:220px" />
+        <button class="chip selectable on" data-apps-sort="size">Biggest</button>
+        <button class="chip selectable" data-apps-sort="name">Name</button>
+        <button class="chip selectable" data-apps-sort="date">Newest</button>
+        <span class="mono" id="apps-summary" style="margin-left:auto;color:var(--text-faint)"></span>
+      </div>
+
+      <div id="apps-area"></div>
+    </section>
+
+    <!-- --------------------------------------------------------- island -->
+    <section class="view" id="view-island">
+      <div class="view-head">
+        <div>
+          <h1>Island</h1>
+          <p>A small pill at the top of your screen. Choose what it shows, where things sit, the colors, the size and how it pops up. Check the preview, then approve.</p>
+        </div>
+      </div>
+
+      <div class="split">
+        <div class="split-main">
+      <div class="card">
+        <h2 style="margin-top:0">What should it show?</h2>
+        <label class="cz-mod"><input type="checkbox" id="isl-f-clock" /> <span><b>Clock and date</b><br /><small>The time in the pill, the date when it opens.</small></span></label>
+        <label class="cz-mod"><input type="checkbox" id="isl-f-timer" /> <span><b>Focus timer</b><br /><small>Focus and break timer with a ring and a sound when it ends.</small></span></label>
+        <label class="cz-mod"><input type="checkbox" id="isl-f-music" /> <span><b>Music</b><br /><small>Shows the song that is playing, with play, pause, next and previous.</small></span></label>
+        <label class="cz-mod"><input type="checkbox" id="isl-f-day" /> <span><b>Your day</b><br /><small>A list for today with optional times. Saved only on this PC.</small></span></label>
+        <label class="cz-mod"><input type="checkbox" id="isl-f-notify" /> <span><b>Notifications</b><br /><small>Your own messages. At the time you choose, the Island pops up by itself and shows them, with a sound.</small></span></label>
+        <div id="isl-notify-box" style="padding:4px 0 2px 52px">
+          <div id="isl-nt-list"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+            <button class="btn small" id="isl-nt-add">Add a notification</button>
+            <button class="btn small ghost" id="isl-nt-test">Send a test now</button>
+          </div>
+          <div class="mono" id="isl-nt-note" style="color:var(--text-faint);font-size:12px;margin-top:6px">They only show while the Island is on.</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h2 style="margin-top:0">Move things inside</h2>
+        <p class="mono" style="color:var(--text-faint);font-size:12px;margin-bottom:8px">Drag a row, or use the arrows. The Island shows the parts in this order, from the top left.</p>
+        <ul id="isl-order" style="list-style:none"></ul>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h2 style="margin-top:0">Look and colors</h2>
+        <div style="display:flex;align-items:center;gap:14px;padding:0 0 12px">
+          <span style="min-width:150px">Look</span>
+          <select id="isl-look"><option value="regular">Glass (frosted)</option><option value="clear">Clear glass (see-through)</option><option value="solid">Solid color</option></select>
+        </div>
+        <div class="mono" style="color:var(--text-faint);font-size:12px;margin:-4px 0 10px">Glass shows your wallpaper behind the Island, blurred. The background color tints it.</div>
+        <div id="isl-presets" class="chips" style="margin-bottom:12px"></div>
+        <div class="toolbar" style="gap:18px;margin-bottom:0">
+          <label>Background <input type="color" id="isl-c-bg" /></label>
+          <label>Text <input type="color" id="isl-c-fg" /></label>
+          <label>Accent <input type="color" id="isl-c-accent" /></label>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <h2 style="margin-top:0">Size and motion</h2>
+        <div class="setting-row" style="display:flex;align-items:center;gap:14px;padding:6px 0">
+          <span style="min-width:150px">Size</span>
+          <input type="range" id="isl-scale" min="70" max="160" step="5" style="flex:1" />
+          <span class="mono" id="isl-scale-val" style="min-width:48px;text-align:right"></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;padding:6px 0">
+          <span style="min-width:150px">Position</span>
+          <input type="range" id="isl-posx" min="-100" max="100" step="5" style="flex:1" />
+          <span class="mono" id="isl-posx-val" style="min-width:60px;text-align:right"></span>
+        </div>
+        <div style="display:flex;gap:8px;padding:0 0 6px 164px;flex-wrap:wrap">
+          <button class="btn small" id="isl-pos-left">Left</button>
+          <button class="btn small" id="isl-pos-mid">Middle</button>
+          <button class="btn small" id="isl-pos-right">Right</button>
+          <span class="mono" style="color:var(--text-faint);font-size:12px;align-self:center">You can also hold the Island and drag it.</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;padding:6px 0">
+          <span style="min-width:150px">When I am not using it</span>
+          <select id="isl-idle"><option value="normal">Normal (shows the clock)</option><option value="small">Small, like an iPhone</option><option value="hidden">Hidden until I move the mouse to the top</option></select>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;padding:6px 0">
+          <span style="min-width:150px">Pop-up style</span>
+          <select id="isl-anim"><option value="pop">Pop (springy, parts jump in)</option><option value="smooth">Smooth</option><option value="none">None</option></select>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;padding:6px 0">
+          <span style="min-width:150px">Open it by</span>
+          <select id="isl-open"><option value="hover">Moving the mouse over it</option><option value="click">Clicking it</option></select>
+        </div>
+        <label class="cz-mod" style="border-bottom:0"><input type="checkbox" id="isl-shortcut" /> <span><b>Pop it up with Ctrl + Alt + I</b><br /><small>Press it anywhere to open the Island, press again to close.</small></span></label>
+        <div class="toolbar" style="margin:10px 0 0;gap:14px">
+          <label>Focus minutes <input type="number" id="isl-focus" min="1" max="180" style="width:70px" /></label>
+          <label>Break minutes <input type="number" id="isl-break" min="1" max="60" style="width:70px" /></label>
+        </div>
+      </div>
+
+        </div>
+        <aside class="split-side">
+          <div class="card">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+          <div class="mono" style="color:var(--text-faint)" id="isl-label">Preview (not applied yet)</div>
+          <button class="btn small" id="isl-play" style="margin-left:auto">Play the pop-up</button>
+        </div>
+        <div id="isl-preview"></div>
+        <div class="actions side-actions">
+          <button class="btn danger" id="isl-off" hidden>Turn off the Island</button>
+          <button class="btn ghost" id="isl-discard">Discard changes</button>
+          <button class="btn primary" id="isl-apply">Approve and turn on</button>
+        </div>
+        <div class="mono" id="isl-note" style="color:var(--text-faint)"></div>
+        <div class="mono" style="color:var(--text-faint);margin-top:8px;font-size:11.5px">The Island lives in Clean AI, so Clean AI keeps running in the background while it is on. Right-click the Island to open Clean AI, hide it or quit.</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- --------------------------------------------------------- desktop -->
+    <section class="view" id="view-desktop">
+      <div class="view-head">
+        <div>
+          <h1>Desktop</h1>
+          <p>Pick a style for your desktop: a wallpaper made for it, and how your desktop icons look. Check the preview, then approve. "Put everything back" brings your own wallpaper and icons back.</p>
+        </div>
+      </div>
+      <div class="split">
+        <div class="split-main">
+          <div class="card">
+            <h2 style="margin-top:0">Recommended for a clean desktop</h2>
+            <p class="mono" style="color:var(--text-faint);font-size:12px;margin-bottom:10px">Quiet looks that keep your eyes on your work. Hiding the icons too gives the cleanest desktop.</p>
+            <div class="dk-grid" id="dk-rec"></div>
+          </div>
+          <div class="card" style="margin-top:12px">
+            <h2 style="margin-top:0">All styles <span class="mono" id="dk-count" style="color:var(--text-faint);font-size:12px"></span></h2>
+            <div class="dk-grid" id="dk-all"></div>
+          </div>
+          <div class="card" style="margin-top:12px">
+            <h2 style="margin-top:0">Desktop icons</h2>
+            <label class="cz-mod"><input type="checkbox" id="dk-show" /> <span><b>Show desktop icons</b><br /><small>Turn off for a clean, empty desktop. Your files are not touched.</small></span></label>
+            <div style="display:flex;align-items:center;gap:14px;padding:10px 0 0">
+              <span style="min-width:150px">Icon size</span>
+              <div class="toolbar" id="dk-size">
+                <button class="chip selectable" data-dk-steps="-2">Small</button>
+                <button class="chip selectable on" data-dk-steps="0">As it is now</button>
+                <button class="chip selectable" data-dk-steps="2">Large</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="split-side">
+          <div class="card">
+            <div class="mono" style="color:var(--text-faint);margin-bottom:8px" id="dk-label">Preview (not applied yet)</div>
+            <div id="dk-preview"><canvas id="dk-canvas" width="640" height="360"></canvas><div id="dk-icons"></div><div id="dk-taskbar"></div></div>
+            <div class="mono" id="dk-name" style="margin-top:8px"></div>
+            <div class="actions side-actions">
+              <button class="btn danger" id="dk-off" hidden>Put everything back</button>
+              <button class="btn ghost" id="dk-discard">Discard changes</button>
+              <button class="btn primary" id="dk-apply">Approve and apply</button>
+            </div>
+            <div class="mono" id="dk-note" style="color:var(--text-faint)"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------ customize -->
+    <section class="view" id="view-customize">
+      <div class="view-head">
+        <div>
+          <h1>Customize your desktop</h1>
+          <p>Pick only the parts you want, look at the preview, then approve. Nothing changes on your PC until you approve. You can turn it off any time and everything goes back like it was.</p>
+        </div>
+      </div>
+
+      <div class="card" id="cz-master">
+        <h2 style="margin-top:0">Dock, menu bar &amp; widgets</h2>
+        <p id="cz-intro">Built into Clean AI. Use all three, or only the one you want.</p>
+        <div class="actions" style="margin:12px 0">
+          <button class="btn danger" id="cz-off" hidden>Turn off and put everything back</button>
+        </div>
+        <div class="mono" id="cz-note" style="color:var(--text-faint)"></div>
+      </div>
+
+      <div id="cz-panel" hidden style="margin-top:16px">
+        <div class="split">
+          <div class="split-main">
+            <div class="card" id="cz-modules">
+              <h2 style="margin-top:0">What do you want?</h2>
+              <label class="cz-mod"><input type="checkbox" id="cz-mod-dock" /> <span><b>Dock</b><br /><small>Mac-style dock at the edge of the screen.</small></span></label>
+              <label class="cz-mod"><input type="checkbox" id="cz-mod-menubar" /> <span><b>Menu bar</b><br /><small>A bar along the top with the clock and a notch.</small></span></label>
+              <label class="cz-mod"><input type="checkbox" id="cz-mod-widgets" /> <span><b>Widgets</b><br /><small>Weather, mascot, battery, music, CPU and more.</small></span></label>
+              <label class="cz-mod"><input type="checkbox" id="cz-mod-launcher" /> <span><b>Launcher</b><br /><small>Glass Start menu with search. Replaces the Windows Start button on the dock. Also opens with Ctrl+Alt+Space.</small></span></label>
+              <div class="mono" id="cz-mod-hint" style="color:var(--text-faint);font-size:12px;margin-top:8px"></div>
+            </div>
+            <div class="toolbar" id="cz-tabs" style="margin-top:12px">
+              <button class="chip selectable on" data-cz-tab="appearance">Appearance</button>
+              <button class="chip selectable" data-cz-tab="dock">Dock</button>
+              <button class="chip selectable" data-cz-tab="windows">Windows</button>
+              <button class="chip selectable" data-cz-tab="menubar">Menu bar</button>
+              <button class="chip selectable" data-cz-tab="widgets">Widgets</button>
+              <button class="chip selectable" data-cz-tab="system">System</button>
+            </div>
+            <div class="card" id="cz-controls"></div>
+          </div>
+          <aside class="split-side">
+            <div class="card">
+              <div class="mono" style="color:var(--text-faint);margin-bottom:8px" id="cz-preview-label">Preview (not applied yet)</div>
+              <div id="cz-preview"></div>
+              <div class="actions side-actions">
+                <button class="btn ghost" id="cz-discard">Discard changes</button>
+                <button class="btn primary" id="cz-apply" disabled>Approve and apply</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <div class="card" id="cz-notch" style="margin-top:16px">
+        <h2 style="margin-top:0">Notch &amp; tools</h2>
+        <p>A small glass bar at the top of your screen. Hover it and it opens 21 tools: screenshot, timer, clipboard, color picker, calculator and a voice assistant. Free from the Microsoft Store (Fenn).</p>
+        <div class="actions" style="margin:12px 0">
+          <button class="btn primary" id="cz-fenn">Get Fenn</button>
+        </div>
+        <div class="mono" style="color:var(--text-faint)">Opens the Fenn page in your browser.</div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------- activity -->
+    <section class="view" id="view-activity">
+      <div class="view-head">
+        <div>
+          <h1>History</h1>
+          <p>Everything Clean AI changed on this PC. You can undo each one.</p>
+        </div>
+        <div class="actions">
+          <button class="btn" id="log-undo-batch">Undo last clean-up</button>
+          <button class="btn" id="log-export">Save as file</button>
+          <button class="btn danger" id="log-clear">Erase history</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input class="input grow" id="log-search" placeholder="Search for a file..." />
+        <select class="input" id="log-action">
+          <option value="all">Everything</option>
+          <option value="move">Moved</option>
+          <option value="delete">Deleted</option>
+          <option value="rename">Renamed</option>
+          <option value="create-folder">New folders</option>
+        </select>
+        <select class="input" id="log-date">
+          <option value="0">Any time</option>
+          <option value="today">Today</option>
+          <option value="7">Last 7 days</option>
+          <option value="30">Last 30 days</option>
+        </select>
+        <button class="btn" id="log-undo-visible">Undo all shown</button>
+      </div>
+
+      <div id="log-area"></div>
+    </section>
+
+    <!-- ------------------------------------------------------- settings -->
+    <section class="view" id="view-settings">
+      <div class="view-head">
+        <div>
+          <h1>Settings</h1>
+          <p id="settings-sub">Saved on this PC.</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-title">Your key <span class="right" id="lic-chip"></span></div>
+        <div class="setting">
+          <div class="s-info">
+            <div class="s-name" id="lic-headline">—</div>
+            <div class="s-desc" id="lic-detail"></div>
+          </div>
+          <div class="s-control" id="lic-action"></div>
+        </div>
+        <div class="setting">
+          <div class="s-info">
+            <div class="s-name">Key</div>
+            <div class="s-desc" id="lic-key-desc">Type a key to unlock Clean AI, or to change your key.</div>
+          </div>
+          <div class="s-control">
+            <div class="lic-key-row">
+              <input class="input" id="lic-key-input" placeholder="Type your key here" autocomplete="off" spellcheck="false" />
+              <button class="btn" id="lic-get-key" data-get-key>Get a key</button>
+              <button class="btn primary" id="lic-key-save">Unlock</button>
+            </div>
+            <div class="key-hint">No key yet? Buy one on our website.</div>
+            <div class="fr-key-msg" id="lic-key-msg"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-title">Help</div>
+        <div class="setting">
+          <div class="s-info">
+            <div class="s-name">Meet Bucko again</div>
+            <div class="s-desc">The welcome from the first launch: what Clean AI does, your name and how to get a key.</div>
+          </div>
+          <div class="s-control"><button class="btn" id="intro-replay">Show the intro again</button></div>
+        </div>
+        <div class="setting">
+          <div class="s-info">
+            <div class="s-name">Quick tour</div>
+            <div class="s-desc">A short walk through the main parts of Clean AI, one step at a time.</div>
+          </div>
+          <div class="s-control"><button class="btn" id="tour-replay">Show the tour again</button></div>
+        </div>
+        <div class="setting" id="shortcut-setting" hidden>
+          <div class="s-info">
+            <div class="s-name">Desktop shortcut</div>
+            <div class="s-desc" id="shortcut-desc">Put a Clean AI icon on your desktop.</div>
+          </div>
+          <div class="s-control"><button class="btn" id="shortcut-btn">Add to desktop</button></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px" id="report-card">
+        <div class="card-title">Something broken? <span class="right">tell us</span></div>
+        <div style="display:flex;gap:10px;align-items:flex-end">
+          <textarea class="input" id="report-text" rows="1" placeholder="Something broken? Write it here. Gmail opens with it ready." style="flex:1;min-height:34px;max-height:220px;resize:none;font:inherit;padding:7px 10px;user-select:text;overflow-y:auto"></textarea>
+          <button class="btn primary small" id="report-send" disabled>Send</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;margin-top:8px;font-size:12px;color:var(--text-faint)">
+          <label class="cz-mod" style="border:0;padding:0;align-items:center;gap:8px"><input type="checkbox" id="report-info" checked /> <span>Add Clean AI and Windows version</span></label>
+          <button class="btn ghost small" id="report-copy" style="margin-left:auto">Copy</button>
+        </div>
+        <div class="mono" id="report-note" style="color:var(--text-faint);margin-top:6px;font-size:12px"></div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-title">Folders to check <span class="right">used by Check my files</span></div>
+        <div class="chips" id="settings-folders"></div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-title">Checking files</div>
+        <div class="setting">
+          <div class="s-info">
+            <div class="s-name">Ask me first</div>
+            <div class="s-desc">Ask each time before you press Check my files.</div>
+          </div>
+          <div class="s-control"><div class="toggle" data-setting="askBeforeScan"></div></div>
+        </div>
+        <div class="setting">
+          <div class="s-info">
+            <div class="s-name">Look inside folders</div>
+            <div class="s-desc">Also check the folders inside your folders.</div>
+          </div>
+          <div class="s-control"><div class="toggle" data-setting="recurse"></div></div>
+        </div>
+        <div class="setting">
+          <div class="s-info">
+            <div class="s-name">How deep to look</div>
+            <div class="s-desc">How many folders inside folders to check. A bigger number is slower.</div>
+          </div>
+          <div class="s-control"><input class="input" type="number" min="1" max="20" style="width:74px" data-setting="maxDepth" /></div>
+        </div>
+        <div class="setting">
+          <div class="s-info">
+            <div class="s-name">Skip hidden files</div>
+            <div class="s-desc">Leave hidden files and folders alone.</div>
+          </div>
+          <div class="s-control"><div class="toggle" data-setting="skipHidden"></div></div>
+        </div>
+        <div class="setting">
+          <div class="s-info">
+            <div class="s-name">When is a file old?</div>
+            <div class="s-desc">Months a file was not opened or changed.</div>
+          </div>
+          <div class="s-control"><input class="input" type="number" min="1" max="120" style="width:74px" data-setting="oldFileMonths" /></div>
+        </div>
+        <div class="setting">
+          <div class="s-info">
+            <div class="s-name">Skip small double files</div>
+            <div class="s-desc">Files smaller than this are not checked. 1024 = 1 KB.</div>
+          </div>
+          <div class="s-control"><input class="input" type="number" min="0" step="1024" style="width:110px" data-setting="minDuplicateSize" /></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-title">Clean AI bin</div>
+        <div class="setting">
+          <div class="s-info">
+            <div class="s-name">Deleted files</div>
+            <div class="s-desc" id="quar-info">Deleted files wait here so you can get them back.</div>
+          </div>
+          <div class="s-control"><button class="btn danger" id="quar-empty">Empty the bin</button></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px" id="updates-card">
+        <div class="card-title">Updates</div>
+        <div class="setting">
+          <div class="s-info">
+            <div class="s-name" id="upd-version">Clean AI</div>
+            <div class="s-desc" id="upd-last">Never checked.</div>
+          </div>
+          <div class="s-control"><button class="btn primary" id="upd-check">Check for updates</button></div>
+        </div>
+        <div class="fr-key-msg" id="upd-msg"></div>
+        <div id="upd-result"></div>
+        <div class="privacy-note" style="margin-top:12px">
+          <strong>Nothing leaves your PC.</strong>
+          It only reads a tiny file from the Clean AI website, like opening a web page.
+          Nothing about you or your files is sent. Clean AI asks you to check every 14 days.
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px" id="store-updates-card" hidden>
+        <div class="card-title">Updates</div>
+        <div class="setting">
+          <div class="s-info">
+            <div class="s-name" id="store-version">Clean AI</div>
+            <div class="s-desc">You got Clean AI from the Microsoft Store. The Store keeps it up to date for you.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-title">Privacy &amp; your data</div>
+        <div class="setting">
+          <div class="s-info">
+            <div class="s-name">Privacy policy</div>
+            <div class="s-desc">What goes online (only your key and a random number for this PC) and what stays here (all your files).</div>
+          </div>
+          <div class="s-control"><button class="btn" id="privacy-open">Open privacy policy</button></div>
+        </div>
+        <div class="setting">
+          <div class="s-info">
+            <div class="s-name">Delete my data</div>
+            <div class="s-desc" id="deletion-desc">Ask us by email to delete what we saved about your key. Your files on this PC are not touched.</div>
+          </div>
+          <div class="s-control"><button class="btn danger" id="deletion-request">Ask by email…</button></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px" id="uninstall-card">
+        <div class="card-title">Uninstall</div>
+        <div class="setting">
+          <div class="s-info">
+            <div class="s-name">Uninstall Clean AI</div>
+            <div class="s-desc">Removes Clean AI from this PC. Files it moved stay where they are.</div>
+          </div>
+          <div class="s-control"><button class="btn danger" id="uninstall-btn">Uninstall…</button></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-title">Follow Clean AI</div>
+        <div class="setting">
+          <div class="s-info">
+            <div class="s-name">Tips and news</div>
+            <div class="s-desc">Short videos about keeping your PC tidy, and news about Clean AI.</div>
+          </div>
+          <div class="s-control" style="display:flex;gap:8px">
+            <button class="btn" id="social-instagram">Instagram</button>
+            <button class="btn" id="social-x">X</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">About</div>
+        <div class="s-desc mono" id="about-info" style="line-height:1.9"></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ------------------------------------------------------------ modals -->
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal">
+    <h2 id="modal-title">Title</h2>
+    <p id="modal-text"></p>
+    <div id="modal-extra"></div>
+    <div class="modal-actions" id="modal-actions"></div>
+  </div>
+</div>
+
+<!-- ------------------------------------------- first-run spotlight tour -->
+<div id="tour" class="tour" hidden>
+  <svg class="tour-shade" id="tour-shade" aria-hidden="true">
+    <defs>
+      <mask id="tour-mask">
+        <rect x="0" y="0" width="100%" height="100%" fill="#fff" />
+        <rect class="tour-hole" rx="10" fill="#000" />
+        <rect class="tour-hole" rx="10" fill="#000" />
+      </mask>
+    </defs>
+    <rect x="0" y="0" width="100%" height="100%" class="tour-dim" mask="url(#tour-mask)" />
+    <rect class="tour-ring" rx="10" />
+    <rect class="tour-ring" rx="10" />
+  </svg>
+  <div class="tour-card" id="tour-card" data-mood="talk" role="dialog" aria-modal="true" aria-labelledby="tour-title" aria-describedby="tour-text" tabindex="-1">
+    <!-- Seal mascot that "says" each tour step. Mood (talk / wave / cheer) is set per step. -->
+    <svg class="tour-seal" id="tour-seal" viewBox="0 0 200 210" aria-hidden="true">
+      <defs>
+        <radialGradient id="seal-fur" gradientUnits="userSpaceOnUse" cx="88" cy="70" r="150">
+          <stop offset="0" stop-color="#ffffff" />
+          <stop offset="0.5" stop-color="#e8eef1" />
+          <stop offset="1" stop-color="#9fb0b7" />
+        </radialGradient>
+      </defs>
+      <ellipse class="seal-shadow" cx="100" cy="202" rx="62" ry="6" />
+      <g class="seal-bodyset">
+        <path class="flip-l" d="M52 168 Q24 176 22 196 Q46 196 64 182 Z" fill="#b3c2c8" />
+        <path class="flip-r flip-rest" d="M148 168 Q176 176 178 196 Q154 196 136 182 Z" fill="#b3c2c8" />
+        <g class="flip-wave"><path d="M146 128 Q170 104 186 82 Q194 96 184 112 Q170 130 152 142 Z" fill="#b3c2c8" /></g>
+        <path d="M54 112 C42 150 32 178 46 192 Q100 206 154 192 C168 178 158 150 146 112 Z" fill="url(#seal-fur)" />
+        <ellipse cx="100" cy="90" rx="62" ry="56" fill="url(#seal-fur)" />
+        <g fill="#9fb1b8" opacity="0.45"><circle cx="66" cy="62" r="3" /><circle cx="74" cy="55" r="2" /><circle cx="134" cy="60" r="2.6" /><circle cx="127" cy="54" r="1.8" /></g>
+        <circle cx="66" cy="108" r="8" fill="#ff9bb3" opacity="0.3" />
+        <circle cx="134" cy="108" r="8" fill="#ff9bb3" opacity="0.3" />
+        <g class="eyes-open">
+          <ellipse cx="77" cy="86" rx="11.5" ry="13" fill="#0b0f12" />
+          <ellipse cx="123" cy="86" rx="11.5" ry="13" fill="#0b0f12" />
+          <circle cx="73" cy="81" r="4" fill="#fff" />
+          <circle cx="119" cy="81" r="4" fill="#fff" />
+          <circle cx="80" cy="91" r="1.7" fill="#67e8f9" />
+          <circle cx="126" cy="91" r="1.7" fill="#67e8f9" />
+        </g>
+        <g class="eyes-happy" fill="none" stroke="#0b0f12" stroke-width="4.5" stroke-linecap="round">
+          <path d="M66 89 Q77 75 88 89" />
+          <path d="M112 89 Q123 75 134 89" />
+        </g>
+        <ellipse cx="90" cy="111" rx="15" ry="12" fill="#f6f9fa" />
+        <ellipse cx="110" cy="111" rx="15" ry="12" fill="#f6f9fa" />
+        <g stroke="#c9d4d8" stroke-width="1.6" stroke-linecap="round" fill="none">
+          <path d="M76 110 Q58 106 44 102" /><path d="M76 115 Q58 115 44 116" />
+          <path d="M124 110 Q142 106 156 102" /><path d="M124 115 Q142 115 156 116" />
+        </g>
+        <path d="M93 101 Q100 98 107 101 Q107 107 100 109.5 Q93 107 93 101 Z" fill="#1a2328" />
+        <path class="mouth-smile" d="M100 109.5 L100 114 M100 114 Q95 120 90 117 M100 114 Q105 120 110 117" stroke="#1a2328" stroke-width="2" stroke-linecap="round" fill="none" />
+        <g class="mouth-open">
+          <path d="M92 113 Q100 112 108 113 Q107 124 100 125 Q93 124 92 113 Z" fill="#3a1f2a" />
+          <ellipse cx="100" cy="121.5" rx="4.5" ry="2.6" fill="#ff8fa8" />
+        </g>
+        <!-- Santa hat, shown only in the Christmas season (body.xmas). -->
+        <g class="xmas-hat">
+          <path d="M54 50 Q80 -6 146 2 Q162 6 158 22 Q140 16 140 26 Q146 38 146 50 Z" fill="#e0313b" />
+          <path d="M70 46 Q90 10 140 8" stroke="#b81f2a" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.6" />
+          <rect x="44" y="38" width="112" height="18" rx="9" fill="#f7fbfc" />
+          <circle cx="160" cy="22" r="11" fill="#f7fbfc" />
+        </g>
+      </g>
+      <g class="seal-sparkles" fill="#67e8f9">
+        <path d="M160 34 Q162 46 172 48 Q162 50 160 62 Q158 50 148 48 Q158 46 160 34 Z" />
+        <path d="M34 40 Q35.5 47 42 48 Q35.5 49 34 56 Q32.5 49 26 48 Q32.5 47 34 40 Z" />
+      </g>
+    </svg>
+    <div class="tour-bubble">
+      <div class="tour-top">
+        <span class="tour-count" id="tour-count"></span>
+        <button class="btn ghost small" id="tour-skip">Skip</button>
+      </div>
+      <h3 id="tour-title"></h3>
+      <p id="tour-text"></p>
+      <div class="tour-actions">
+        <button class="btn ghost" id="tour-back">Back</button>
+        <button class="btn primary" id="tour-next">Next</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<script src="data.js"></script>
+<script src="mock.js"></script>
+<script src="glass.js"></script>
+<script src="renderer.js"></script>
+<script src="wallpapers.js"></script>
+<script src="desktop.js"></script>
+</body>
+</html>
