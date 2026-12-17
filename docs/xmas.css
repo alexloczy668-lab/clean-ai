@@ -1,3 +1,7 @@
+/* Two looks. Black is the default, white when <html data-theme="white">. */
+:root { --scheme: dark; --x0: rgba(255, 255, 255, 0.2); --x1: rgba(10, 10, 10, 0.7); --x2: #ccc; --x3: #fff; --x4: #141414; --x5: #2e2e2e; --x6: #ededed; --x7: rgba(0, 0, 0, 0.5); --x8: #f5f5f5; --x9: #000; --x10: rgba(0, 0, 0, 0.6); --x11: #202020; --x12: #151515; --x13: rgba(255, 255, 255, 0.15); --x14: #cdcdcd; --x15: #161616; --x16: #111111; --x17: #1b1b1b; --x18: #262626; --x19: rgba(13, 13, 13, 0.72); --x20: rgba(255, 255, 255, 0.8); }
+:root[data-theme="white"] { --scheme: light; color-scheme: light; --x0: rgba(20, 20, 20, 0.2); --x1: rgba(252, 252, 252, 0.7); --x2: #474747; --x3: #141414; --x4: #f8f8f8; --x5: #efefef; --x6: #262626; --x7: rgba(0, 0, 0, 0.175); --x8: #171717; --x9: #ffffff; --x10: rgba(0, 0, 0, 0.21); --x11: #ececec; --x12: #f3f3f3; --x13: rgba(20, 20, 20, 0.15); --x14: #464646; --x15: #f2f2f2; --x16: #f5f5f5; --x17: #efefef; --x18: #e9e9e9; --x19: rgba(248, 248, 248, 0.72); --x20: rgba(20, 20, 20, 0.8); }
+
 /* Christmas 2026: tree + present + Bucko (xmas.js). */
 .xg {
   position: fixed;
@@ -15,33 +19,33 @@
 .xg-close {
   position: absolute; top: -4px; right: 0;
   width: 26px; height: 26px; border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(10, 10, 10, 0.7);
-  color: #ccc; font-size: 15px; line-height: 1; cursor: pointer;
+  border: 1px solid var(--x0); background: var(--x1);
+  color: var(--x2); font-size: 15px; line-height: 1; cursor: pointer;
 }
-.xg-close:hover { color: #fff; }
+.xg-close:hover { color: var(--x3); }
 .xg-bubble {
   position: relative;
   margin: 0 30px 10px 70px;
   padding: 10px 12px;
   border-radius: 12px;
-  background: #141414;
-  border: 1px solid #2e2e2e;
-  color: #ededed;
+  background: var(--x4);
+  border: 1px solid var(--x5);
+  color: var(--x6);
   font-size: 13px;
   line-height: 1.4;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 10px 30px var(--x7);
   animation: xg-bob 2.6s ease-in-out infinite;
 }
-.xg-bubble b { color: #67e8f9; }
+.xg-bubble b { color: var(--x8); }
 .xg-bubble::after {
   content: ''; position: absolute; right: 26px; bottom: -7px;
-  width: 12px; height: 12px; background: #141414;
-  border-right: 1px solid #2e2e2e; border-bottom: 1px solid #2e2e2e;
+  width: 12px; height: 12px; background: var(--x4);
+  border-right: 1px solid var(--x5); border-bottom: 1px solid var(--x5);
   transform: rotate(45deg);
 }
 @keyframes xg-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 .xg-scene { position: relative; height: 170px; }
-.xg-tree { position: absolute; left: 0; bottom: 0; width: 128px; height: 168px; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5)); }
+.xg-tree { position: absolute; left: 0; bottom: 0; width: 128px; height: 168px; filter: drop-shadow(0 6px 14px var(--x7)); }
 .xg-balls circle { animation: xg-blink 1.8s ease-in-out infinite; }
 .xg-balls circle:nth-child(2n) { animation-delay: -0.9s; }
 .xg-balls circle:nth-child(3n) { animation-delay: -0.4s; }
@@ -53,13 +57,13 @@
   position: absolute; left: 70px; bottom: 0;
   width: 64px; height: 60px; padding: 0;
   border: 0; background: none; cursor: pointer;
-  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5));
+  filter: drop-shadow(0 6px 10px var(--x7));
   animation: xg-wiggle 2.2s ease-in-out infinite;
   transform-origin: 50% 100%;
 }
 .xg-gift svg { width: 100%; height: 100%; overflow: visible; }
 .xg-gift:hover { animation: xg-wiggle 0.5s ease-in-out infinite; }
-.xg-gift:focus-visible { outline: 2px solid #67e8f9; outline-offset: 4px; border-radius: 8px; }
+.xg-gift:focus-visible { outline: 2px solid var(--x8); outline-offset: 4px; border-radius: 8px; }
 @keyframes xg-wiggle {
   0%, 70%, 100% { transform: rotate(0); }
   76% { transform: rotate(-7deg); }
@@ -71,8 +75,8 @@
 .xg.open .xg-lid { transform: translate(-6px, -26px) rotate(-28deg); }
 
 .xg-bucko { position: absolute; right: 6px; bottom: 0; width: 96px; height: 101px; }
-.xg-seal { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.5)); }
-.xg-seal .seal-shadow { fill: #000; opacity: 0.35; }
+.xg-seal { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 8px 14px var(--x7)); }
+.xg-seal .seal-shadow { fill: var(--x9); opacity: 0.35; }
 .xg-seal .eyes-happy, .xg-seal .flip-rest, .xg-seal .seal-sparkles { display: none; }
 .xg-seal .mouth-open { opacity: 0; }
 .xg-seal .flip-wave { transform-box: view-box; transform-origin: 148px 138px; animation: xg-wave 0.9s ease-in-out infinite; }
@@ -88,7 +92,7 @@
 .xg-modal {
   position: fixed; inset: 0; z-index: 90;
   display: grid; place-items: center; padding: 20px;
-  background: rgba(0, 0, 0, 0.6);
+  background: var(--x10);
   backdrop-filter: blur(4px);
 }
 .xg-modal[hidden] { display: none; }
@@ -96,16 +100,16 @@
   position: relative; overflow: hidden;
   max-width: 420px; padding: 28px 26px 24px;
   border-radius: 18px;
-  background: linear-gradient(160deg, #1d2a4f, #121a33);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
-  color: #ededed; text-align: center;
+  background: linear-gradient(160deg, var(--x11), var(--x12));
+  border: 1px solid var(--x13);
+  box-shadow: 0 30px 80px var(--x10);
+  color: var(--x6); text-align: center;
   animation: xg-pop 0.45s cubic-bezier(.2, .9, .3, 1.3) both;
 }
 @keyframes xg-pop { from { transform: scale(0.85); opacity: 0; } to { transform: none; opacity: 1; } }
 .xg-kicker { font-size: 15px; color: #ffd54d; margin: 0 0 6px; }
 .xg-card h2 { font-size: 26px; margin: 0 0 10px; letter-spacing: -0.01em; }
-.xg-card p { color: #c4c9d6; font-size: 14px; line-height: 1.6; margin: 0; }
+.xg-card p { color: var(--x14); font-size: 14px; line-height: 1.6; margin: 0; }
 .xg-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
 .xg-confetti { position: absolute; inset: 0; pointer-events: none; }
 .xg-confetti i {
@@ -122,17 +126,17 @@
 }
 
 /* ---- Christmas look for the whole site (html.xmas, set by xmas.js) ---- */
-html.xmas { --bg: #0e1a3a; }
+html.xmas { --bg: var(--x15); }
 html.xmas body {
   background:
     radial-gradient(40vw 40vh at 85% 6%, rgba(255, 244, 214, 0.14), transparent 60%),
-    linear-gradient(180deg, #0a1430 0%, #11214a 50%, #1b3262 100%) fixed;
+    linear-gradient(180deg, var(--x16) 0%, var(--x17) 50%, var(--x18) 100%) fixed;
 }
 html.xmas .hero-bg video { display: none; }
 html.xmas .hero-bg { background: none; }
 html.xmas .hero-bg::after { background: none; }
 html.xmas .hero { padding-bottom: 120px; }
-html.xmas .nav { background: rgba(8, 14, 34, 0.72); }
+html.xmas .nav { background: var(--x19); }
 .xm-lights {
   position: absolute; left: 0; bottom: -20px;
   width: 100%; height: 24px; pointer-events: none;
@@ -146,7 +150,7 @@ html.xmas .nav { background: rgba(8, 14, 34, 0.72); }
 .xm-snow { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 .xm-snow i {
   position: absolute; top: -10px; border-radius: 50%;
-  background: #fff; box-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
+  background: var(--x3); box-shadow: 0 0 4px var(--x20);
   animation-name: xm-fall, xm-drift;
   animation-timing-function: linear, ease-in-out;
   animation-iteration-count: infinite, infinite;

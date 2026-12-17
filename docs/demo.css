@@ -1,3 +1,7 @@
+/* Two looks. Black is the default, white when <html data-theme="white">. */
+:root { --scheme: dark;  }
+:root[data-theme="white"] { --scheme: light; color-scheme: light;  }
+
 .shot.demo-shot { width: min(1180px, 94vw); max-width: none; position: relative; left: 50%; transform: translateX(-50%); }
 .demo-full { margin-left: auto; font-size: 12px; white-space: nowrap; }
 .demo-frame { position: relative; width: 100%; aspect-ratio: 1366 / 820; overflow: hidden; text-align: left; }

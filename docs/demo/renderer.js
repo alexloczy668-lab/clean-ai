@@ -50,11 +50,11 @@ const ICON_FILE = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" st
 const ARROW = '<svg viewBox="0 0 14 12" width="14" height="12"><path d="M1 6h11M8.5 2.5L12 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>';
 
 const CAT_COLOR = {
-  photos: '#67e8f9', videos: '#a78bfa', music: '#f472b6',
-  documents: '#60a5fa', installers: '#fbbf24', archives: '#fb923c',
+  photos: '#b8b8b8', videos: '#a78bfa', music: '#f472b6',
+  documents: '#8c8c8c', installers: '#fbbf24', archives: '#fb923c',
   code: '#4ade80', other: '#94a3b8', ambiguous: '#64748b', archived: '#4ade80',
   downloads: '#fbbf24', shortcuts: '#94a3b8',
-  windows: '#3b82f6', programs: '#6366f1', appdata: '#475569', recycle: '#ef4444',
+  windows: '#9a9a9a', programs: '#6e6e6e', appdata: '#475569', recycle: '#ef4444',
   devcache: '#0d9488', hidden: '#57534e', deep: '#7c8796', unaccounted: '#334155'
 };
 const CAT_LABEL = {
@@ -77,7 +77,7 @@ const CAT_NOTE = {
   unaccounted: 'files Windows needs to run'
 };
 
-const TREE_COLORS = ['#67e8f9', '#a78bfa', '#f472b6', '#60a5fa', '#fbbf24', '#fb923c', '#4ade80', '#94a3b8', '#38bdf8', '#c084fc'];
+const TREE_COLORS = ['#b8b8b8', '#a78bfa', '#f472b6', '#8c8c8c', '#fbbf24', '#fb923c', '#4ade80', '#94a3b8', '#a3a3a3', '#c084fc'];
 
 /* --------------------------------------------------------------- state */
 
@@ -288,7 +288,7 @@ const ISL_PARTS = {
   notify: 'Notifications'
 };
 const ISL_PRESETS = [
-  { name: 'Black', bg: '#000000', fg: '#ffffff', accent: '#67e8f9' },
+  { name: 'Black', bg: '#000000', fg: '#ffffff', accent: '#ffffff' },
   { name: 'Midnight', bg: '#0b1020', fg: '#e8eefc', accent: '#7aa2ff' },
   { name: 'Ocean', bg: '#06283d', fg: '#e6f7ff', accent: '#38bdf8' },
   { name: 'Violet', bg: '#1b0f3a', fg: '#f3e8ff', accent: '#c084fc' },
@@ -301,7 +301,7 @@ const ISL_DEFAULT = {
   enabled: false,
   features: { clock: true, timer: true, music: true, day: true, notify: false },
   order: ['clock', 'timer', 'music', 'day', 'notify'],
-  colors: { bg: '#000000', fg: '#ffffff', accent: '#67e8f9' },
+  colors: { bg: '#000000', fg: '#ffffff', accent: '#ffffff' },
   look: 'regular',
   scale: 1,
   posX: 0,
@@ -3341,12 +3341,12 @@ if (XMAS) document.body.classList.add('xmas');
 
 const XMAS_HILLS =
   '<svg class="xm-hills" viewBox="0 0 1200 160" preserveAspectRatio="none">' +
-  '<path d="M0 90 Q150 40 320 80 T640 70 T960 85 T1200 60 V160 H0 Z" fill="rgba(220,235,255,0.10)"/>' +
-  '<path d="M0 120 Q200 80 420 112 T820 104 T1200 96 V160 H0 Z" fill="rgba(235,245,255,0.16)"/></svg>';
+  '<path d="M0 90 Q150 40 320 80 T640 70 T960 85 T1200 60 V160 H0 Z" fill="rgba(150,150,150,0.10)"/>' +
+  '<path d="M0 120 Q200 80 420 112 T820 104 T1200 96 V160 H0 Z" fill="rgba(150,150,150,0.16)"/></svg>';
 
 function makeXmas(sea, rnd, flakes, lightsTop) {
   // Fairy lights: a sagging wire with coloured bulbs that twinkle.
-  const colors = ['#ff4d5e', '#ffd54d', '#4dff9a', '#4dc3ff'];
+  const colors = ['#ff4d5e', '#ffd54d', '#4dff9a', '#b0b0b0'];
   const n = 18;
   let bulbs = '';
   for (let k = 0; k < n; k++) {

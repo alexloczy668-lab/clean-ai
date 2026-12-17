@@ -1,0 +1,28 @@
+/* The black/white switch and the rain (see theme.js). */
+.theme-pick { display: inline-flex; align-items: center; gap: 6px; margin: 0 8px; -webkit-app-region: no-drag; }
+.theme-pick button {
+  width: 18px; height: 18px; padding: 0; border-radius: 50%; cursor: pointer;
+  border: 1px solid rgba(128, 128, 128, .8);
+}
+.theme-pick button[data-set-theme="black"] { background: #000; }
+.theme-pick button[data-set-theme="white"] { background: #fff; }
+.theme-pick button.on { outline: 2px solid rgba(128, 128, 128, .9); outline-offset: 2px; }
+.theme-card { margin-bottom: 14px; }
+.theme-card .btn.on { outline: 2px solid currentColor; outline-offset: 1px; }
+
+/* While it rains: the old look stays underneath, the new one shows through
+   the growing drops, and the falling drops are drawn on top. */
+html.raining { view-transition-name: root !important; }
+html.raining * { view-transition-name: none !important; }
+html.raining #theme-rain { view-transition-name: theme-rain !important; }
+#theme-rain { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; z-index: 2147483647; pointer-events: none; }
+html.raining::view-transition-old(root),
+html.raining::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+html.raining::view-transition-new(root) { clip-path: path("M0 0Z"); }
+html.raining::view-transition-group(theme-rain) { z-index: 10; animation: none; }
+html.raining::view-transition-new(theme-rain) { animation: none; mix-blend-mode: normal; }
+
+/* White look: snow and sparkles turn dark, so keep them faint. */
+:root[data-theme="white"] .xm-flake,
+:root[data-theme="white"] .xm-snow,
+:root[data-theme="white"] .sea-spark { filter: opacity(.3); }
