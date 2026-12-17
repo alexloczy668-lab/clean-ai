@@ -10,6 +10,8 @@
 }
 @keyframes xg-in { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
 .xg > * { pointer-events: auto; }
+.xg { transform-origin: 0 100%; scale: 0.7; transition: translate 0.4s, visibility 0.4s; }
+.xg.away { translate: 0 120%; visibility: hidden; }
 .xg-close {
   position: absolute; top: -4px; right: 0;
   width: 26px; height: 26px; border-radius: 50%;
@@ -113,7 +115,7 @@
 @keyframes xg-fall { to { transform: translateY(420px) rotate(540deg); opacity: 0; } }
 
 @media (max-width: 700px) {
-  .xg { transform-origin: 0 100%; scale: 0.72; left: 4px; }
+  .xg { scale: 0.5; left: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .xg, .xg *, .xg-card, .xg-confetti i { animation: none !important; transition: none !important; }
@@ -132,8 +134,8 @@ html.xmas .hero-bg::after { background: none; }
 html.xmas .hero { padding-bottom: 120px; }
 html.xmas .nav { background: rgba(8, 14, 34, 0.72); }
 .xm-lights {
-  position: absolute; left: 0; bottom: -30px;
-  width: 100%; height: 36px; pointer-events: none;
+  position: absolute; left: 0; bottom: -20px;
+  width: 100%; height: 24px; pointer-events: none;
   filter: drop-shadow(0 0 6px rgba(255, 220, 150, 0.55));
 }
 .xm-bulb { animation: xm-twinkle 1.6s ease-in-out infinite; }
@@ -141,7 +143,7 @@ html.xmas .nav { background: rgba(8, 14, 34, 0.72); }
 .xm-bulb:nth-child(3n) { animation-delay: -0.4s; }
 @keyframes xm-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 .xm-hills { position: absolute; left: 0; bottom: 0; width: 100%; height: 130px; z-index: 0; pointer-events: none; }
-.xm-snow { position: fixed; inset: 0; z-index: 70; pointer-events: none; overflow: hidden; }
+.xm-snow { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 .xm-snow i {
   position: absolute; top: -10px; border-radius: 50%;
   background: #fff; box-shadow: 0 0 4px rgba(255, 255, 255, 0.8);

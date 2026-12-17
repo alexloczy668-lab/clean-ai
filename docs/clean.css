@@ -1,0 +1,170 @@
+/* Clean AI — "clean" light theme. Loaded AFTER styles.css on every page.
+   Idea: white + light gray sections, one blue, big bold type, lots of space.
+   Remove the <link> to this file to get the old dark site back. */
+:root {
+  --bg: #ffffff;
+  --surface: #f5f5f7;
+  --surface-2: #f5f5f7;
+  --surface-3: #e8e8ed;
+  --border: #e5e5ea;
+  --border-strong: #d2d2d7;
+
+  --text: #1d1d1f;
+  --text-dim: #6e6e73;
+  --text-faint: #86868b;
+
+  --accent: #0071e3;
+  --accent-2: #0077ed;
+  --accent-hover: #0077ed;
+  --accent-ink: #ffffff;
+  --accent-dim: rgba(0, 113, 227, 0.08);
+  --accent-line: rgba(0, 113, 227, 0.25);
+
+  --radius: 22px;
+  --radius-sm: 980px;
+  --display: 'Inter', -apple-system, 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+}
+
+body { background: #fff; color: var(--text); font-size: 17px; line-height: 1.5; letter-spacing: -0.01em; }
+body::before { display: none; }
+::selection { background: rgba(0, 113, 227, 0.18); color: inherit; }
+::-webkit-scrollbar-thumb { background: #d2d2d7; }
+.container { max-width: 1000px; }
+code { background: #f5f5f7; color: #1d1d1f; }
+
+/* ---------- Headings: big, bold, tight ---------- */
+h1, h2, h3 { font-family: var(--display); color: #1d1d1f; letter-spacing: -0.025em; }
+h1 { font-size: clamp(44px, 7vw, 80px) !important; font-weight: 700 !important; line-height: 1.05 !important; }
+h2 { font-size: clamp(32px, 4.6vw, 56px) !important; font-weight: 700 !important; line-height: 1.08 !important; }
+h3 { font-size: 21px !important; font-weight: 600 !important; letter-spacing: -0.015em; }
+.grad, .ital { background: none !important; -webkit-text-fill-color: currentColor !important; color: inherit; font-style: normal !important; }
+.hero h1 .grad { color: #86868b; }
+p { color: var(--text-dim); }
+
+/* ---------- Nav: thin, white glass ---------- */
+.nav { background: rgba(255, 255, 255, 0.8); border-bottom: 1px solid rgba(0, 0, 0, 0.08); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); }
+.nav .container { height: 52px; }
+.brand { color: #1d1d1f; }
+.brand .name { font-family: var(--display); font-weight: 600; }
+.brand .name span { color: #1d1d1f; }
+.nav-links a { color: #1d1d1f; opacity: 0.8; font-size: 13px; border-radius: 0; padding: 8px 10px; }
+.nav-links a:hover { background: none; opacity: 1; }
+.nav-links a.on { opacity: 1; font-weight: 600; }
+.nav-links a.cta { opacity: 1; background: var(--accent); color: #fff; border-radius: 980px; padding: 6px 14px; font-weight: 500; }
+.nav-links a.cta:hover { background: var(--accent-hover); }
+
+/* ---------- Buttons: pills ---------- */
+.btn { border-radius: 980px; background: transparent; border: 1px solid var(--accent); color: var(--accent); font-weight: 500; padding: 11px 22px; }
+.btn:hover { background: var(--accent-dim); border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 500; }
+.btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn.ghost { border-color: transparent; color: var(--accent); }
+.btn.lg { padding: 14px 30px; font-size: 17px; }
+
+/* ---------- Hero: white, centered, product first ---------- */
+.hero { padding: 110px 0 80px; background: #fff; }
+.hero-bg, .pops { display: none !important; }
+.eyebrow { background: none !important; border: none !important; color: #6e6e73 !important; font-size: 15px !important; font-weight: 500; padding: 0 !important; }
+.eyebrow .pip { display: none; }
+.hero h1 { margin: 14px 0 28px; }
+.hero-actions { gap: 14px; }
+.shot { margin-top: 64px; border: none !important; border-radius: 22px !important; overflow: hidden; background: #fff !important; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.05) !important; }
+.shot-bar { background: #f5f5f7 !important; border-bottom: 1px solid #e5e5ea !important; }
+.shot-bar .title { color: #6e6e73 !important; }
+
+/* ---------- Sections: alternate white / light gray ---------- */
+.section, .social-proof, .proof, .statement, .scene, .band, .cta-band { padding: 110px 0 !important; border: none !important; }
+.social-proof, .statement, .band, .site-foot { background: #f5f5f7 !important; }
+.proof, .scene, .section, .cta-band { background: #fff !important; }
+#store-key { background: #f5f5f7 !important; }
+.section-head { margin-bottom: 56px; }
+.section-head p { font-size: 21px; }
+.kicker, .tag { color: #bf4800 !important; background: none !important; border: none !important; padding: 0 !important; font-size: 15px !important; font-weight: 600; text-transform: none !important; letter-spacing: 0 !important; }
+
+/* Social proof + proof numbers */
+.sp-item { background: #fff !important; border: none !important; border-radius: 22px !important; padding: 28px !important; box-shadow: none !important; }
+.sp-item strong { color: #1d1d1f !important; font-size: 19px; }
+.sp-item span { color: #6e6e73 !important; }
+.proof-grid > div { background: none !important; border: none !important; }
+.proof-grid strong { font-size: clamp(40px, 5vw, 56px) !important; font-weight: 700 !important; color: #1d1d1f !important; letter-spacing: -0.03em; background: none !important; -webkit-text-fill-color: #1d1d1f !important; }
+.proof-grid span { color: #6e6e73 !important; }
+
+/* Statement: one huge calm paragraph */
+.statement p { font-size: clamp(28px, 3.6vw, 44px) !important; font-weight: 600 !important; line-height: 1.2 !important; letter-spacing: -0.02em; color: #1d1d1f !important; }
+.statement p em, .statement p .ital { color: #86868b !important; }
+.statement [data-reveal] span, .statement [data-reveal] .w { color: inherit !important; opacity: 1 !important; }
+
+/* Scene */
+.scene-panel { background: #f5f5f7 !important; border: none !important; border-radius: 28px !important; box-shadow: none !important; }
+.scene-panel::before, .scene-panel::after { display: none !important; }
+.scene-card { background: #fff !important; border: none !important; box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.2) !important; color: #1d1d1f; }
+.sc-row { border-color: #f0f0f2 !important; color: #1d1d1f !important; }
+.sc-badge { background: var(--accent-dim) !important; color: var(--accent) !important; border: none !important; }
+.pop-ico { background: var(--accent-dim) !important; color: var(--accent) !important; border: none !important; }
+.pop-ico svg { stroke: var(--accent) !important; }
+
+/* ---------- Cards ---------- */
+.feature, .card, .panel, .tier, .plan, .faq details, .j-card, .compare-wrap {
+  background: #f5f5f7 !important;
+  border: none !important;
+  border-radius: 22px !important;
+  box-shadow: none !important;
+  color: #1d1d1f;
+}
+#store-key .feature, .band .feature { background: #fff !important; }
+.feature { padding: 34px 30px !important; transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease); }
+a.feature:hover { transform: scale(1.015); box-shadow: 0 16px 40px -18px rgba(0, 0, 0, 0.18) !important; text-decoration: none; }
+.feature p, .card p, .tier p { color: #6e6e73 !important; }
+.f-icon { background: none !important; border: none !important; font-size: 34px !important; width: auto !important; height: auto !important; margin-bottom: 14px !important; }
+
+/* Pricing tiers */
+.tier { padding: 40px 32px !important; }
+.tier.featured { background: #fff !important; box-shadow: 0 0 0 2px var(--accent), 0 24px 60px -24px rgba(0, 113, 227, 0.35) !important; }
+.tier-badge { background: var(--accent) !important; color: #fff !important; border: none !important; border-radius: 980px !important; }
+.tier-price { color: #1d1d1f !important; }
+.tier-tag, .tier-note { color: #6e6e73 !important; }
+.tier-icon { background: none !important; border: none !important; }
+
+/* FAQ */
+.faq details { padding: 22px 26px !important; margin-bottom: 12px; }
+.faq summary { color: #1d1d1f; font-weight: 600; font-size: 19px; }
+
+/* Safety band */
+.band .inner { background: #fff !important; border: none !important; border-radius: 28px !important; box-shadow: none !important; padding: 56px !important; }
+.band .lock { background: none !important; border: none !important; font-size: 44px !important; }
+.checks li { color: #1d1d1f !important; }
+.checks li::before { color: var(--accent) !important; border-color: var(--accent) !important; background: none !important; }
+
+/* Final CTA */
+.cta-band { text-align: center; }
+.cta-band::before, .cta-band::after { display: none !important; }
+.cta-band .inner, .cta-band > .container { background: none !important; border: none !important; box-shadow: none !important; }
+.cta-band p { font-size: 21px; }
+
+/* Forms */
+.input { background: #fff !important; border: 1px solid #d2d2d7 !important; border-radius: 12px !important; color: #1d1d1f !important; }
+.input:focus { border-color: var(--accent) !important; box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.15) !important; }
+.keyshow { background: #f5f5f7 !important; border: 1px dashed #d2d2d7 !important; color: #1d1d1f !important; }
+
+/* Footer: small, gray, quiet */
+.site-foot { border-top: none !important; padding: 34px 0 !important; font-size: 12px; color: #6e6e73 !important; }
+.site-foot a { color: #424245 !important; }
+.site-foot a:hover { text-decoration: underline; }
+
+/* Kill neon glows from the dark theme */
+.glow-key, [class*="glow"] { box-shadow: none !important; }
+
+/* ---------- Fixes: fonts, glass, Christmas dark paint ---------- */
+.ital, .grad, .grad .ch, h1 .ch, h1 em { font-family: var(--display) !important; font-style: normal !important; }
+.grad .ch { -webkit-text-fill-color: currentColor !important; color: inherit !important; }
+.eyebrow { font-family: var(--sans) !important; text-transform: none !important; letter-spacing: -0.01em !important; }
+.kicker, .tag { font-family: var(--sans) !important; }
+.shot-bar .title { font-family: var(--sans) !important; }
+.nav, .plan, .card, .keyshow, .dock { --glass-tint: rgba(255, 255, 255, 0.8) !important; box-shadow: none; }
+.plan, .card { background: #f5f5f7 !important; }
+html.xmas { --bg: #ffffff; }
+html.xmas body { background: #ffffff !important; }
+html.xmas .nav { background: rgba(255, 255, 255, 0.8) !important; }
+html.xmas .hero { padding-bottom: 80px; }
+.nav-links a.on { background: none !important; color: #1d1d1f !important; }
+h2 .ital, h2 em { font-weight: inherit !important; color: #86868b !important; }

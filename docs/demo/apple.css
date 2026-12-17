@@ -219,3 +219,7 @@ html.apple .setting + .setting { border-top-color: rgba(255, 255, 255, 0.08); }
   html.apple .card, html.apple .card.stat, html.apple .btn, html.apple .chip { border-color: rgba(255, 255, 255, 0.35); }
   html.apple .mono, html.apple .stat .label, html.apple .card-title { color: var(--text); }
 }
+
+/* Bucko sits left of the label: keep room for him. */
+html.apple .btn.bk-btn { padding-left: 46px; }
+html.apple .btn.bk-btn.small { padding-left: 38px; }

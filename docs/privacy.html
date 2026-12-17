@@ -16,7 +16,7 @@
   <link rel="icon" type="image/png" href="assets/icon.png" />
   <link rel="stylesheet" href="fonts.css" />
   <link rel="stylesheet" href="styles.css?v=20261206a" />
-  <link rel="stylesheet" href="xmas.css?v=3" />
+  <link rel="stylesheet" href="xmas.css?v=4" />
   <style>
     .policy { max-width: 760px; padding-top: 48px; padding-bottom: 72px; }
     .policy h1 { font-family: var(--display); font-size: 34px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 6px; }
@@ -54,7 +54,7 @@
 
     <main class="container policy">
       <h1>Privacy policy</h1>
-      <p class="updated">Last updated: 30 November 2026 · applies to the Clean AI Windows app (website and Microsoft Store versions) and this website.</p>
+      <p class="updated">Last updated: 7 December 2026 · applies to the Clean AI Windows app (website and Microsoft Store versions) and this website.</p>
 
       <p>
         Clean AI is made by Alex (brand NS_website16), based in Serbia. In this policy "we" means the developer of Clean AI.
@@ -65,7 +65,7 @@
       <ul>
         <li><strong>Your files never leave your PC.</strong> Scanning, duplicate detection, organizing and clean-up all run locally. File contents, file names and folder paths are never uploaded.</li>
         <li>The only thing the app sends online is your <strong>licence key</strong> and an <strong>anonymous device ID</strong>, to check that the licence is valid.</li>
-        <li>The app has no ads and no usage analytics: it does not report what you click, scan or delete. Besides the licence check (at start-up and about every 6 hours while it runs; it keeps working offline for up to 7 days), the only other request is the update check described below.</li>
+        <li>The app has no ads and no usage analytics: it does not report what you click, scan or delete. Besides the licence check (at start-up and about every 6 hours while it runs; it keeps working offline for up to 7 days), the only other requests are the update check and, if you turn on the optional Weather or AI usage widgets of the Dock (website version only), the requests described under "Customize" below.</li>
         <li>This website uses Cloudflare Web Analytics to count page views. It sets no cookies and does not track or identify individual visitors.</li>
       </ul>
 
@@ -114,6 +114,21 @@
       <p>
         If you installed the website version, the app also downloads a small public file (<code>version.json</code>) from this website to check
         for updates. That request carries no key, ID or file information. The Microsoft Store version does not do this; the Store handles updates.
+      </p>
+
+      <h2>Customize: Dock, menu bar, widgets and Island (website version)</h2>
+      <p>
+        Your choices (colors, order, to-do list, notification texts, timer) are saved only in files on your PC. To draw the frosted-glass look,
+        Clean AI reads your desktop wallpaper file locally; it is never uploaded. The Microsoft Store version has no Dock.
+      </p>
+      <p>
+        The Dock uses <a href="https://github.com/crafter-station/Muelle" rel="noopener">Muelle</a>, an open-source program (MIT licence) that Clean AI carries inside its own files and runs on your PC.
+        Clean AI does not send it or us anything. Two of its optional widgets talk to the internet by themselves, and only while they are on:
+        the <strong>Weather</strong> widget asks open-meteo.com (and met.no) for the forecast of your place, and the <strong>AI usage</strong> widget asks the AI service you are already signed in to
+        (for example Anthropic, OpenAI or Google) how much of your plan you have used. You can turn each one off in Customize → Dock → Widgets, and turning the Dock off puts your taskbar, wallpaper and settings back as they were.
+      </p>
+      <p>
+        The "Something broken?" button in Settings only opens a ready-written email in your browser (Gmail) addressed to <a href="mailto:cleanai547@gmail.com">cleanai547@gmail.com</a>. Nothing is sent until you press Send there; you can read and change the text first.
       </p>
 
       <h2>Service providers</h2>
@@ -171,6 +186,6 @@
     </footer>
   </div>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b826fb64ef0f45b083a662ab82f3d5a7"}'></script><!-- End Cloudflare Web Analytics -->
-  <script src="xmas.js?v=20261206a"></script>
+  <script src="xmas.js?v=20261217a"></script>
 </body>
 </html>

@@ -30,7 +30,7 @@
   var snow = document.createElement('div');
   snow.className = 'xm-snow';
   snow.setAttribute('aria-hidden', 'true');
-  for (var f = 0; f < 60; f++) {
+  for (var f = 0; f < 30; f++) {
     var fl = document.createElement('i');
     var sz = 2 + Math.round(Math.random() * 4);
     var dur = 9 + Math.random() * 12;
@@ -105,6 +105,11 @@
     '<button type="button" class="xg-gift" aria-label="Open your Christmas present">' + GIFT + '</button>' +
     '<div class="xg-bucko">' + SEAL + '</div></div>';
   document.body.appendChild(box);
+
+  // Stay out of the way of the headline and demo: show only after scrolling down.
+  function place() { box.classList.toggle('away', window.scrollY < window.innerHeight); }
+  place();
+  window.addEventListener('scroll', place, { passive: true });
 
   var modal = document.createElement('div');
   modal.className = 'xg-modal';
