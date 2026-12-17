@@ -16,6 +16,30 @@ const CLEAN_AI = {
   downloadUrl: 'https://apps.microsoft.com/detail/9pffcdrs64fn?hl=en-US&gl=RS',
 };
 
+// Lifetime is on sale until the end of 5 January 2027 (Belgrade time).
+// Pages show a countdown in [data-lifetime-timer]; afterwards the offer hides
+// itself and its checkout link is dropped.
+(function () {
+  const END = Date.parse('2027-01-06T00:00:00+01:00');
+  let timer = 0;
+  function tick() {
+    const left = END - Date.now();
+    if (left <= 0) {
+      document.documentElement.classList.add('lifetime-over');
+      CLEAN_AI.checkoutLifetimeUrl = '';
+      clearInterval(timer);
+      return;
+    }
+    const s = Math.floor(left / 1000);
+    const two = (n) => String(n).padStart(2, '0');
+    const text = 'Ends in ' + Math.floor(s / 86400) + 'd ' + two(Math.floor(s / 3600) % 24) + 'h ' +
+      two(Math.floor(s / 60) % 60) + 'm ' + two(s % 60) + 's';
+    document.querySelectorAll('[data-lifetime-timer]').forEach((el) => { el.textContent = text; });
+  }
+  timer = setInterval(tick, 1000);
+  tick();
+})();
+
 // Fill every <a data-link="checkout|checkoutYearly|orders|download"> from the config above.
 document.querySelectorAll('[data-link]').forEach((a) => {
   const url = CLEAN_AI[a.dataset.link + 'Url'] || (a.dataset.link === 'checkoutYearly' ? CLEAN_AI.checkoutUrl : '');

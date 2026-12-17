@@ -1,5 +1,5 @@
 // Christmas 2026 on the website: a little tree with a present under it and
-// Bucko next to it. Clicking the present opens it: the Lifetime deal (EUR 29.99, 30 days),
+// Bucko next to it. Clicking the present opens it: the Lifetime deal (EUR 29.99, until 5 January),
 // with a button to the create-account page, then payment.
 // Shows from 1 Dec to 7 Jan only. Closing it hides it for this visit.
 (function () {
@@ -66,9 +66,10 @@
       '<path d="M0 120 Q200 80 420 112 T820 104 T1200 96 V160 H0 Z" fill="rgba(235,245,255,0.16)"/></svg>');
   }
 
-  // The present (tree + Bucko) only on the home page.
+  // The present (tree + Bucko) only on the home page, and only while Lifetime is on sale.
   var path = location.pathname;
   if (!(/\/$/.test(path) || /index\.html$/.test(path))) return;
+  if (document.documentElement.classList.contains('lifetime-over')) return;
   try { if (sessionStorage.getItem('xg-closed')) return; } catch (e) { /* private mode */ }
 
   var SEAL = '<svg class="xg-seal" viewBox="0 0 200 210" aria-hidden="true"> <defs> <radialGradient id="xg-fur" gradientUnits="userSpaceOnUse" cx="88" cy="70" r="150"> <stop offset="0" stop-color="#ffffff" /> <stop offset="0.5" stop-color="#e8eef1" /> <stop offset="1" stop-color="#9fb0b7" /> </radialGradient> </defs> <ellipse class="seal-shadow" cx="100" cy="202" rx="62" ry="6" /> <g class="seal-bodyset"> <path class="flip-l" d="M52 168 Q24 176 22 196 Q46 196 64 182 Z" fill="#b3c2c8" /> <path class="flip-r flip-rest" d="M148 168 Q176 176 178 196 Q154 196 136 182 Z" fill="#b3c2c8" /> <g class="flip-wave"><path d="M146 128 Q170 104 186 82 Q194 96 184 112 Q170 130 152 142 Z" fill="#b3c2c8" /></g> <path d="M54 112 C42 150 32 178 46 192 Q100 206 154 192 C168 178 158 150 146 112 Z" fill="url(#xg-fur)" /> <ellipse cx="100" cy="90" rx="62" ry="56" fill="url(#xg-fur)" /> <g fill="#9fb1b8" opacity="0.45"><circle cx="66" cy="62" r="3" /><circle cx="74" cy="55" r="2" /><circle cx="134" cy="60" r="2.6" /><circle cx="127" cy="54" r="1.8" /></g> <circle cx="66" cy="108" r="8" fill="#ff9bb3" opacity="0.3" /> <circle cx="134" cy="108" r="8" fill="#ff9bb3" opacity="0.3" /> <g class="eyes-open"> <ellipse cx="77" cy="86" rx="11.5" ry="13" fill="#0b0f12" /> <ellipse cx="123" cy="86" rx="11.5" ry="13" fill="#0b0f12" /> <circle cx="73" cy="81" r="4" fill="#fff" /> <circle cx="119" cy="81" r="4" fill="#fff" /> <circle cx="80" cy="91" r="1.7" fill="#67e8f9" /> <circle cx="126" cy="91" r="1.7" fill="#67e8f9" /> </g> <g class="eyes-happy" fill="none" stroke="#0b0f12" stroke-width="4.5" stroke-linecap="round"> <path d="M66 89 Q77 75 88 89" /> <path d="M112 89 Q123 75 134 89" /> </g> <ellipse cx="90" cy="111" rx="15" ry="12" fill="#f6f9fa" /> <ellipse cx="110" cy="111" rx="15" ry="12" fill="#f6f9fa" /> <g stroke="#c9d4d8" stroke-width="1.6" stroke-linecap="round" fill="none"> <path d="M76 110 Q58 106 44 102" /><path d="M76 115 Q58 115 44 116" /> <path d="M124 110 Q142 106 156 102" /><path d="M124 115 Q142 115 156 116" /> </g> <path d="M93 101 Q100 98 107 101 Q107 107 100 109.5 Q93 107 93 101 Z" fill="#1a2328" /> <path class="mouth-smile" d="M100 109.5 L100 114 M100 114 Q95 120 90 117 M100 114 Q105 120 110 117" stroke="#1a2328" stroke-width="2" stroke-linecap="round" fill="none" /> <g class="mouth-open"> <path d="M92 113 Q100 112 108 113 Q107 124 100 125 Q93 124 92 113 Z" fill="#3a1f2a" /> <ellipse cx="100" cy="121.5" rx="4.5" ry="2.6" fill="#ff8fa8" /> </g> <g class="xmas-hat"> <path d="M54 50 Q80 -6 146 2 Q162 6 158 22 Q140 16 140 26 Q146 38 146 50 Z" fill="#e0313b" /> <path d="M70 46 Q90 10 140 8" stroke="#b81f2a" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.6" /> <rect x="44" y="38" width="112" height="18" rx="9" fill="#f7fbfc" /> <circle cx="160" cy="22" r="11" fill="#f7fbfc" /> </g> </g> <g class="seal-sparkles" fill="#67e8f9"> <path d="M160 34 Q162 46 172 48 Q162 50 160 62 Q158 50 148 48 Q158 46 160 34 Z" /> <path d="M34 40 Q35.5 47 42 48 Q35.5 49 34 56 Q32.5 49 26 48 Q32.5 47 34 40 Z" /> </g> </svg>';
@@ -120,7 +121,8 @@
     '<p class="xg-kicker">🎄 Merry Christmas!</p>' +
     '<h2 id="xg-title">Lifetime: pay once, keep it</h2>' +
     '<p>Bucko’s present for you. Get Clean AI <b>forever</b> for one payment of <b>€29.99</b>. No monthly bills, no renewal. ' +
-    'Open for the next 30 days.</p>' +
+    'On sale until 5 January.</p>' +
+    '<p class="lifetime-timer" data-lifetime-timer></p>' +
     '<div class="xg-actions"><a class="btn primary" href="trial.html?buy=lifetime">Get lifetime</a>' +
     '<button type="button" class="btn" id="xg-later">Maybe later</button></div></div>';
   document.body.appendChild(modal);
