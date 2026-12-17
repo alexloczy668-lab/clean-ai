@@ -4,9 +4,9 @@
 
 Key facts:
 - Platform: Windows 10 and Windows 11, installed from the Microsoft Store: https://apps.microsoft.com/detail/9pffcdrs64fn?hl=en-US&gl=RS
-- Price: free 11-day trial, no card. Then EUR 10.99 per month or EUR 79.99 per year, every feature in both plans. Cancel anytime, 14-day refund.
+- Price: free 11-day trial, no card. Then EUR 10.99 per month, EUR 79.99 per year or EUR 29.99 once (Lifetime), every feature in every plan. Cancel anytime, 14-day refund.
 - Privacy: scanning, sorting and duplicate checks run on the PC. Only the licence check goes online (licence key plus an anonymous device ID), with no file names, paths or contents.
-- Safety: nothing is deleted outright. Removed files go to a quarantine folder and every action has Undo. Windows, Program Files and AppData are never scanned. Moves never overwrite files.
+- Safety: nothing is deleted outright. Removed files go to a quarantine folder and every action has Undo. Clean-up scans skip Windows, Program Files and AppData. Their size is only counted for the disk overview. Moves never overwrite files.
 - Not included by design: no registry cleaner, no driver updater.
 - Works offline for up to 7 days after the last licence check.
 
