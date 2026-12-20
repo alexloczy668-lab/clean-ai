@@ -673,8 +673,7 @@ html.lg .plan, html.lg .card, html.lg .dock {
 @media (prefers-reduced-motion: reduce) { .keyshow.glow-key { animation: none; box-shadow: 0 0 20px var(--w22); } }
 
 /* Pricing page: three plan cards (Free trial / Monthly / Yearly). */
-.tiers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 36px; align-items: stretch; }
-@media (max-width: 1100px) { .tiers { grid-template-columns: repeat(2, 1fr); } }
+.tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 36px; align-items: stretch; }
 .tier {
   position: relative; display: flex; flex-direction: column;
   padding: 34px 30px 30px; border-radius: 22px;
