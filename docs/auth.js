@@ -8,6 +8,7 @@
   const STORE = 'cleanai.auth';           // session in localStorage
   const WANT_NEWS = 'cleanai.auth.news';  // newsletter tick carried over a Google redirect
 
+  const query = new URLSearchParams(location.search);
   const $ = (id) => document.getElementById(id);
   const box = $('auth-box');
   const gated = $('gated');
@@ -108,7 +109,7 @@
   // Pricing stays public, only paying needs an account.
   const BUY = 'cleanai.buy';
   function pendingBuy() { try { return sessionStorage.getItem(BUY); } catch { return null; } }
-  function goPay() {
+  function goPay(user) {
     const plan = pendingBuy();
     if (!plan || typeof CLEAN_AI === 'undefined') return false;
     const url = plan === 'lifetime' ? CLEAN_AI.checkoutLifetimeUrl : plan === 'yearly' ? (CLEAN_AI.checkoutYearlyUrl || CLEAN_AI.checkoutUrl) : CLEAN_AI.checkoutUrl;
@@ -116,9 +117,99 @@
     try { sessionStorage.removeItem(BUY); } catch { /* ignore */ }
     const msg = $('pay-redirect');
     if (msg) { msg.hidden = false; msg.textContent = 'Taking you to secure payment…'; }
-    location.href = url;
+    // The payment belongs to this account: Dodo sends the id back to our server.
+    const to = new URL(url);
+    if (user && user.id) {
+      to.searchParams.set('metadata_account', user.id);
+      if (user.email) to.searchParams.set('email', user.email);
+    }
+    to.searchParams.set('redirect_url', pageUrl() + '?paid=1');
+    location.href = to.href;
     return true;
   }
+
+  // Log in from the app: it opens trial.html?connect=CODE. Kept in sessionStorage
+  // so it survives the Google redirect. ?plans=1 = logged in, wants to buy; ?paid=1 = back from Dodo.
+  const CONNECT = 'cleanai.connect';
+  function pendingConnect() { try { return sessionStorage.getItem(CONNECT); } catch { return null; } }
+  function endConnect() { try { sessionStorage.removeItem(CONNECT); } catch { /* ignore */ } }
+
+  async function account(body) {
+    const s = await current();
+    if (!s) throw new Error('Log in again.');
+    let res;
+    try {
+      res = await fetch(SUPA + '/functions/v1/account', {
+        method: 'POST',
+        headers: { apikey: KEY, Authorization: 'Bearer ' + s.access_token, 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+    } catch { throw new Error('No connection. Check your internet and try again.'); }
+    const d = await res.json().catch(() => ({}));
+    if (!res.ok || !d.ok) throw new Error(d.error || 'Something went wrong. Try again.');
+    return d;
+  }
+
+  function askConnect(user) {
+    const c = $('connect'), alertBox = $('connect-alert');
+    gated.hidden = true;
+    c.hidden = false;
+    $('connect-email').textContent = (user && user.email) || 'your account';
+    $('connect-code').textContent = pendingConnect();
+    $('connect-yes').onclick = async () => {
+      $('connect-yes').disabled = true;
+      alertBox.hidden = true;
+      try {
+        const r = await account({ action: 'approve', code: pendingConnect() });
+        endConnect();
+        c.hidden = true;
+        showPlan(r, true);
+      } catch (err) {
+        alertBox.textContent = err.message;
+        alertBox.hidden = false;
+        $('connect-yes').disabled = false;
+      }
+    };
+    $('connect-no').onclick = () => { endConnect(); c.hidden = true; clear(); showLogin(); setMode('login'); };
+  }
+
+  /** What this account has. `connected` = the app on this PC was just logged in. */
+  function showPlan(r, connected) {
+    gated.hidden = true;
+    $('plan').hidden = false;
+    $('plan-email').textContent = r.email;
+    const p = r.plan, day = p && p.until ? new Date(p.until).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+    $('plan-title').textContent = p ? (connected ? 'You are logged in' : 'Your plan is active') : 'Pick a plan';
+    $('plan-text').textContent = p
+      ? (p.lifetime ? 'You have Clean AI Lifetime. ' : p.ending ? 'Your plan works until ' + day + '. ' : day ? 'Your plan renews on ' + day + '. ' : '') + 'Clean AI 1.8 or newer opens by itself when you log in there. Older version? Use the key from your email.'
+      : (connected ? 'Clean AI is logged in on this PC. ' : '') + 'Clean AI 1.8 or newer opens by itself after you pay. Older version? You get a key by email.';
+    $('plan-buy').hidden = !!p;
+    $('plan-manage').hidden = !p || p.lifetime;
+    const life = document.querySelector('[data-plan="lifetime"]');
+    if (life) life.hidden = !CLEAN_AI.checkoutLifetimeUrl;
+  }
+
+  // Dodo tells our server about a payment within seconds, sometimes minutes.
+  async function waitForPayment() {
+    gated.hidden = true;
+    $('plan').hidden = false;
+    $('plan-title').textContent = 'Thank you!';
+    $('plan-text').textContent = 'Your receipt and key are on the way to your email. Clean AI 1.8 or newer opens by itself in a few minutes. Older version? Paste the key in the app.';
+    $('plan-buy').hidden = $('plan-manage').hidden = true;
+    const s = await current();
+    $('plan-email').textContent = (s && s.user && s.user.email) || '';
+    for (let i = 0; i < 120; i++) {
+      const r = await account({ action: 'me' }).catch(() => null);
+      if (r && r.plan) { showPlan(r, false); return; }
+      await new Promise((done) => setTimeout(done, 5000));
+    }
+    $('plan-text').textContent = 'Check your email for your receipt and key (look in spam too). Paste the key in Clean AI. No email after an hour? Contact us.';
+  }
+
+  document.querySelectorAll('[data-plan]').forEach((b) => b.addEventListener('click', () => {
+    try { sessionStorage.setItem(BUY, b.dataset.plan); } catch { /* ignore */ }
+    goPay(((load() || {}).user) || null);
+  }));
 
   // After every login: ask "How did you hear about Clean AI?" once. The answer is
   // stored in the account (user_metadata.heard_from). No skip: an answer is required.
@@ -127,7 +218,7 @@
   function showGated(user) {
     box.hidden = true;
     const meta = (user && user.user_metadata) || {};
-    if (survey && !meta.heard_from) { askSurvey(user); return; }
+    if (survey && !meta.heard_from && !pendingConnect() && !query.get('plans') && !query.get('paid')) { askSurvey(user); return; }
     continueAfterLogin(user);
   }
 
@@ -167,11 +258,17 @@
   function continueAfterLogin(user) {
     gated.hidden = false;
     $('who-email').textContent = (user && user.email) || 'your account';
-    if (goPay()) return;
+    if (pendingConnect()) { askConnect(user); return; }
+    if (query.get('paid')) { waitForPayment(); return; }
+    if (goPay(user)) return;
     // Logged in without a plan or the free-trial button: go choose a plan first.
     let wantTrial = false;
     try { wantTrial = sessionStorage.getItem('cleanai.trial') === '1'; sessionStorage.removeItem('cleanai.trial'); } catch { /* ignore */ }
-    if (!wantTrial) { location.replace('pricing.html'); return; }
+    if (!wantTrial) {
+      gated.hidden = true;
+      account({ action: 'me' }).then((r) => showPlan(r, false)).catch(() => { location.replace('pricing.html'); });
+      return;
+    }
     loadTrialKey();
   }
 
@@ -263,9 +360,10 @@
     location.href = SUPA + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(pageUrl());
   });
 
-  $('auth-logout').addEventListener('click', async () => {
+  for (const id of ['auth-logout', 'plan-logout']) $(id).addEventListener('click', async () => {
     const s = load();
     clear();
+    $('plan').hidden = true;
     showLogin();
     setMode('login');
     if (s) api('/logout', { method: 'POST', token: s.access_token }).catch(() => {});
@@ -296,7 +394,13 @@
     if (new URLSearchParams(location.search).get('plan') === 'trial') {
       try { sessionStorage.setItem('cleanai.trial', '1'); } catch { /* ignore */ }
     }
-    if (pendingBuy()) say('To pay, first log in or create a free account. Then you go straight to payment.', 'ok');
+    const code = (query.get('connect') || '').toUpperCase();
+    if (/^[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code)) {
+      try { sessionStorage.setItem(CONNECT, code); } catch { /* ignore */ }
+      history.replaceState(null, '', pageUrl() + location.hash);
+    }
+    if (pendingConnect()) { $('auth-sub').hidden = true; setMode('login'); say('Log in to open Clean AI on your PC. New here? Create an account below.', 'ok'); }
+    else if (pendingBuy()) say('To pay, first log in or create a free account. Then you go straight to payment.', 'ok');
     // Show "Continue with Google" only once Google is switched on in Supabase.
     const gBtn = $('auth-google');
     const orLine = document.querySelector('#auth-box .or');

@@ -828,3 +828,8 @@ a.sp-item:hover strong { color: var(--accent); }
 /* Lifetime offer countdown; app.js adds .lifetime-over after the last day. */
 .lifetime-timer { font-weight: 700; color: #ffd54d; font-variant-numeric: tabular-nums; }
 .lifetime-over .tier.lifetime, .lifetime-over [data-lifetime] { display: none !important; }
+
+/* Log in from the app (trial.html) */
+#plan-buy .btn + .btn { margin-top: 10px; }
+.connect-code { justify-content: center; }
+.connect-code code { flex: none; font-size: 26px; font-weight: 700; letter-spacing: .12em; }
