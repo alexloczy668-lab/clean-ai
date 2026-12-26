@@ -179,10 +179,10 @@
     $('plan').hidden = false;
     $('plan-email').textContent = r.email;
     const p = r.plan, day = p && p.until ? new Date(p.until).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
-    $('plan-title').textContent = p ? (connected ? 'You are logged in' : 'Your plan is active') : 'Pick a plan';
+    $('plan-title').textContent = connected ? 'You are logged in' : p ? 'Your plan is active' : 'Pick a plan';
     $('plan-text').textContent = p
       ? (p.lifetime ? 'You have Clean AI Lifetime. ' : p.ending ? 'Your plan works until ' + day + '. ' : day ? 'Your plan renews on ' + day + '. ' : '') + 'Clean AI 1.8 or newer opens by itself when you log in there. Older version? Use the key from your email.'
-      : (connected ? 'Clean AI is logged in on this PC. ' : '') + 'Clean AI 1.8 or newer opens by itself after you pay. Older version? You get a key by email.';
+      : connected ? 'Go back to Clean AI, it opens by itself. Free days already used? Pick a plan here.' : 'Clean AI 1.8 or newer opens by itself after you pay. Older version? You get a key by email.';
     $('plan-buy').hidden = !!p;
     $('plan-manage').hidden = !p || p.lifetime;
     const life = document.querySelector('[data-plan="lifetime"]');
@@ -399,7 +399,7 @@
       try { sessionStorage.setItem(CONNECT, code); } catch { /* ignore */ }
       history.replaceState(null, '', pageUrl() + location.hash);
     }
-    if (pendingConnect()) { $('auth-sub').hidden = true; setMode('login'); say('Log in to open Clean AI on your PC. New here? Create an account below.', 'ok'); }
+    if (pendingConnect()) { $('auth-sub').hidden = true; const isNew = !!query.get('new'); setMode(isNew ? 'signup' : 'login'); say(isNew ? 'Create your account to open Clean AI on your PC.' : 'Log in to open Clean AI on your PC. New here? Create an account below.', 'ok'); }
     else if (pendingBuy()) say('To pay, first log in or create a free account. Then you go straight to payment.', 'ok');
     // Show "Continue with Google" only once Google is switched on in Supabase.
     const gBtn = $('auth-google');

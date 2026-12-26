@@ -56,7 +56,7 @@
 
     <main class="container policy">
       <h1>Privacy policy</h1>
-      <p class="updated">Last updated: 20 December 2026 · applies to the Clean AI Windows app (website and Microsoft Store versions) and this website.</p>
+      <p class="updated">Last updated: 26 December 2026 · applies to the Clean AI Windows app (website and Microsoft Store versions) and this website.</p>
 
       <p>
         Clean AI is made by Alex (brand NS_website16), based in Serbia. In this policy "we" means the developer of Clean AI.
@@ -65,10 +65,11 @@
 
       <h2>The short version</h2>
       <ul>
-        <li><strong>Your files never leave your PC.</strong> Scanning, duplicate detection, organizing and clean-up all run locally. File contents, file names and folder paths are never uploaded.</li>
-        <li>The only thing the app sends online is your <strong>licence key</strong> and an <strong>anonymous device ID</strong>, to check that the licence is valid.</li>
-        <li>The app has no ads and no usage analytics: it does not report what you click, scan or delete. Besides the licence check (at start-up and about every 6 hours while it runs; it keeps working offline for up to 7 days), the only other requests are the update check and, if you turn on the optional Weather or AI usage widgets of the Dock (website version only), the requests described under "Customize" below.</li>
-        <li>This website uses Cloudflare Web Analytics to count page views. It sets no cookies and does not track or identify individual visitors.</li>
+        <li><strong>Clean AI never uploads your files.</strong> Scanning, duplicate detection, organizing and clean-up all run on your PC. We never get your files, their names or their folders.</li>
+        <li>To check your plan, the app sends us only your <strong>log-in or licence key</strong> and an <strong>anonymous device ID</strong>.</li>
+        <li><strong>If you connect an AI app</strong>, such as Claude or ChatGPT, that AI app can see names, folders and sizes of your files. This is off until you turn it on. See <a href="#ai">Connect an AI app</a>.</li>
+        <li>The app has no ads and no usage analytics: it does not report what you click, scan or delete. Besides the plan check (at start-up and about every 6 hours while it runs; it keeps working offline for up to 7 days), the only other requests are the update check and, if you turn on the optional Weather or AI usage widgets of the Dock (website version only), the requests described under "Customize" below.</li>
+        <li>This website uses Cloudflare Web Analytics to count page views. It sets no cookies and does not track or identify individual visitors. We also count clicks on the Microsoft Store buttons: only the time, the page and whether it looked like a bot.</li>
       </ul>
 
       <h2>What we collect and why</h2>
@@ -76,7 +77,7 @@
         <tr><th>Data</th><th>Why</th><th>Where it is stored</th></tr>
         <tr>
           <td>Licence key</td>
-          <td>To check that your trial or subscription is valid.</td>
+          <td>Only if you use a key instead of logging in. To check that it is valid.</td>
           <td>On your PC. The licence server forwards it to Dodo Payments to check it and stores only a one-way SHA-256 hash of it (Supabase).</td>
         </tr>
         <tr>
@@ -85,13 +86,23 @@
           <td>Licence server (Supabase).</td>
         </tr>
         <tr>
+          <td>Log-in of the app: which PCs (anonymous device ID) your account is logged in on, when each was first and last used, and when you logged out</td>
+          <td>To open the app with your account, on up to 3 PCs.</td>
+          <td>Licence server (Supabase). The app keeps your email and a secret log-in code on your PC; the server keeps only a one-way hash of that code. Your password is typed only in your browser, never in the app.</td>
+        </tr>
+        <tr>
+          <td>What you bought with your account: plan, status, dates and the payment number</td>
+          <td>To know that your account has a plan.</td>
+          <td>Licence server (Supabase), sent to us by Dodo Payments.</td>
+        </tr>
+        <tr>
           <td>Activation dates (when a key or trial was first used on a device, and when it was last checked)</td>
           <td>To issue and renew licence tokens.</td>
           <td>Licence server (Supabase).</td>
         </tr>
         <tr>
-          <td>Website account: email address, password (stored only as a secure hash), sign-up date, and whether you ticked "Email me tips and offers". If you use Google sign-in: your Google email, name and profile picture link</td>
-          <td>You need a free account on this website to buy a key. The free trial in the app needs no account. We use your email to run your account (log-in, password reset) and, only if you ticked the box, to send you Clean AI tips and offers. You can unsubscribe from those at any time.</td>
+          <td>Website account: email address, password (stored only as a secure hash), sign-up date, whether you ticked "Email me tips and offers", and your answer to "How did you hear about us?". If you use Google sign-in: your Google email, name and profile picture link</td>
+          <td>You need a free account to start the free trial or to buy a plan. We use your email to run your account (log-in, password reset) and, only if you ticked the box, to send you Clean AI tips and offers. You can unsubscribe from those at any time.</td>
           <td>Supabase (authentication).</td>
         </tr>
         <tr>
@@ -105,17 +116,34 @@
           <td>Provider logs, kept for a short time by those providers.</td>
         </tr>
       </table>
-      <p>The Clean AI app itself does not ask for your name or email and has no user accounts; the account exists only on this website. We do not sell, rent or share your data for advertising.</p>
+      <p>The app can ask for a first name so it can greet you. The name stays on your PC. We do not sell, rent or share your data for advertising.</p>
 
       <h2>What stays on your PC</h2>
       <p>
         Everything the app learns about your files stays on your PC: the scan results, file names and paths, sizes, duplicate groups,
         the activity log (used for undo) and the quarantine folder that holds removed files until you empty it. These are stored in
         the app's own data folder (the Windows app data folder) and are deleted when you uninstall Clean AI.
+        The one exception is an AI app that you connect yourself, described next.
       </p>
       <p>
         If you installed the website version, the app also downloads a small public file (<code>version.json</code>) from this website to check
         for updates. That request carries no key, ID or file information. The Microsoft Store version does not do this; the Store handles updates.
+      </p>
+
+      <h2 id="ai">Connect an AI app (optional)</h2>
+      <p>
+        On the Connect page you can let an AI app on your PC, such as Claude, ChatGPT, Cursor or LM Studio, use Clean AI. <strong>This is off until you turn it on</strong>, and you can turn it off again at any time.
+      </p>
+      <ul>
+        <li><strong>What the AI app can see:</strong> names, folders and sizes of files and folders, how full your drives are, how much junk there is, and the last things Clean AI did. Clean AI never gives it what is inside your files.</li>
+        <li><strong>When:</strong> only when the AI app asks Clean AI for something, while Clean AI is running and the switch is on.</li>
+        <li><strong>What it can do:</strong> tidy your Desktop and Downloads, clean junk and undo the last change. Clean AI shows you a Yes/No window every time before anything changes.</li>
+        <li><strong>Where it goes:</strong> Clean AI gives the answer to the AI app on your PC. We do not get a copy. An AI on the internet, such as Claude or ChatGPT, then sends it to its own company, under that company's privacy policy. With an AI model that runs on your own PC, for example in LM Studio, it can stay on your PC.</li>
+        <li><strong>Who can ask:</strong> while the switch is on, any program that runs under your Windows account can ask Clean AI these questions, not only the AI app you connected. Turn it off when you do not use it.</li>
+      </ul>
+      <p>
+        To stop, turn the switch off and remove Clean AI in the settings of the AI app. What the AI company already received can only be deleted there.
+        For some AI apps Clean AI puts one small program in the folder <code>.clean-ai</code> in your user folder. It stays there when you uninstall Clean AI; you can delete that folder yourself.
       </p>
 
       <h2>Customize: Dock, menu bar, widgets and Island (website version)</h2>
@@ -130,13 +158,14 @@
         (for example Anthropic, OpenAI or Google) how much of your plan you have used. You can turn each one off in Customize → Dock → Widgets, and turning the Dock off puts your taskbar, wallpaper and settings back as they were.
       </p>
       <p>
-        The "Something broken?" button in Settings only opens a ready-written email in your browser (Gmail) addressed to <a href="mailto:cleanai547@gmail.com">cleanai547@gmail.com</a>. Nothing is sent until you press Send there; you can read and change the text first.
+        The "Something broken?" button in Settings sends us the text you wrote, only when you press Send. If the box under it is ticked, the Clean AI and Windows versions go along. No files, file names, key or account are added. It reaches us as an email through our server (Supabase) and Brevo. The server also keeps a scrambled form of your internet address only to stop spam, and removes it after two days, when the next message comes in. In version 1.7 and older the button opens a ready email in Gmail instead, and nothing is sent until you press Send there.
       </p>
 
       <h2>Service providers</h2>
       <ul>
         <li><strong>Supabase</strong> (licence server, website accounts and database). Supabase is used to check licences and run website accounts; it is not used to store any of your files or file names.</li>
-        <li><strong>Brevo</strong> (sends account emails, such as the one reminder that your free trial is ending). It receives only your email address and the message.</li>
+        <li><strong>Brevo</strong> (sends account emails, such as the one reminder that your free trial is ending). It receives only your email address and the message, or the text you send with "Something broken?".</li>
+        <li><strong>The AI app you connect</strong> (for example Anthropic for Claude or OpenAI for ChatGPT). You choose it and use it under your own account there; it does not work for us.</li>
         <li><strong>IndieAppCircle</strong>: the feedback badge at the bottom of each page is loaded from their server, so they see your IP address, as with any image request.</li>
         <li><strong>Google</strong>, only if you choose "Continue with Google", under Google's own privacy policy.</li>
         <li><strong>Dodo Payments</strong> (payments, merchant of record) — see the <a href="https://dodopayments.com/legal/privacy-policy" rel="noopener">Dodo Payments privacy policy</a>.</li>
@@ -155,12 +184,12 @@
       <h2>Your rights and deleting your data</h2>
       <p>You can ask us to see, correct or delete the data we hold about you. To delete your account and data:</p>
       <ul>
-        <li>In the app, open <strong>Settings → Privacy &amp; your data → Request deletion</strong>, or</li>
-        <li>email <a href="mailto:cleanai547@gmail.com?subject=Clean%20AI%20data%20deletion%20request">cleanai547@gmail.com</a> with your licence key or the email you bought it with.</li>
+        <li>In the app, open <strong>Settings → Privacy &amp; your data → Delete my data</strong>, or</li>
+        <li>email <a href="mailto:cleanai547@gmail.com?subject=Clean%20AI%20data%20deletion%20request">cleanai547@gmail.com</a> with the email of your account, or your licence key.</li>
       </ul>
       <p>
         We delete your licence and activation records from the licence server within 30 days and confirm by email.
-        To remove the key from your PC right away, use <strong>Settings → Licence → Delete key</strong>. Uninstalling the app deletes all local app data.
+        To remove your log-in or key from your PC right away, log out or remove the key in <strong>Settings → Your account</strong>. Uninstalling the app deletes all local app data.
         Purchase records held by Dodo Payments may have to be kept for tax law; you can also contact Dodo Payments directly.
       </p>
       <p>If you live in the EU/EEA or another region with data-protection law, you can also complain to your local data-protection authority.</p>
@@ -180,7 +209,7 @@
 
     <footer class="site-foot">
       <div class="container">
-        <span>© 2026 Clean AI · your files never leave your machine</span>
+        <span>© 2026 Clean AI · Clean AI never uploads your files</span>
         <span class="links"><a href="index.html">Home</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a><a href="contact.html">Contact</a>
           <a href="ccleaner-alternative.html">CCleaner alternative</a><a href="find-duplicate-files-windows.html">Find duplicates</a><a href="free-up-disk-space-windows.html">Free up disk space</a><a href="organize-files-windows.html">Organize files</a><a href="get-the-best-of-clean-ai.html">Get the best of Clean AI</a><a href="https://www.instagram.com/cleanai2026/" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/CleanAI2026" target="_blank" rel="noopener">X</a></span>
         <a class="foot-badge" href="https://www.indieappcircle.com/apps/j57d62v2kzbkek758614ft78y18k8k18?utm_source=badge&amp;utm_content=proof&amp;ref=cN7Y2Y" target="_blank" rel="noopener"><img src="https://www.indieappcircle.com/badge/j57d62v2kzbkek758614ft78y18k8k18.svg?theme=dark&amp;variant=proof" width="240" height="54" alt="Tested by real indie developers on IndieAppCircle" loading="lazy" style="border:0" /></a>
