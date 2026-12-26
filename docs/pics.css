@@ -1,0 +1,10 @@
+/* Pictures of the app on the home page. */
+.pics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px 28px; }
+.pic { margin: 0; }
+.pic a { display: block; border: 1px solid var(--border-strong); border-radius: 14px; overflow: hidden; transition: transform .25s ease; }
+.pic a:hover { transform: translateY(-3px); }
+.pic img { display: block; width: 100%; height: auto; }
+.pic figcaption { padding: 16px 4px 0; }
+.pic h3 { font-family: var(--display); font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+.pic p { color: var(--text-dim); font-size: 15px; }
+@media (max-width: 720px) { .pics { grid-template-columns: 1fr; gap: 30px; } }
