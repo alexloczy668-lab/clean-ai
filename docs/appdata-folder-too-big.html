@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; img-src 'self' data: https://www.indieappcircle.com; base-uri 'self'; form-action 'self'" />
+  <title>AppData Folder Too Big? How to Clean It Safely</title>
+  <meta name="description" content="AppData folder taking too much space on Windows 11 or 10? See which app fills it, what you can clean, and why you should never delete the whole folder." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://cleanaipc.com/appdata-folder-too-big.html" />
+  <meta property="og:title" content="AppData folder too big? How to clean it safely" />
+  <meta property="og:description" content="AppData folder taking too much space on Windows 11 or 10? See which app fills it, what you can clean, and why you should never delete the whole folder." />
+  <meta property="og:image" content="https://cleanaipc.com/assets/og-clean-ai.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://cleanaipc.com/appdata-folder-too-big.html" />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="stylesheet" href="fonts.css?v=20261203a" />
+  <link rel="stylesheet" href="styles.css?v=20261217c" />
+  <link rel="stylesheet" href="xmas.css?v=20261217c" />
+  <link rel="stylesheet" href="guide.css?v=2" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "AppData folder too big? How to clean it safely",
+      "url": "https://cleanaipc.com/appdata-folder-too-big.html",
+      "description": "AppData folder taking too much space on Windows 11 or 10? See which app fills it, what you can clean, and why you should never delete the whole folder.",
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "image": "https://cleanaipc.com/assets/og-clean-ai.jpg",
+      "author": {
+        "@type": "Organization",
+        "name": "Clean AI",
+        "url": "https://cleanaipc.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Clean AI",
+        "url": "https://cleanaipc.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://cleanaipc.com/assets/icon.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://cleanaipc.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://cleanaipc.com/guides.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AppData folder too big",
+          "item": "https://cleanaipc.com/appdata-folder-too-big.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I move AppData to another drive?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is better not to. Many apps expect it on C: and can stop working. Move your videos, photos and games instead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why can’t I see the AppData folder?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is hidden. In File Explorer choose View, Show, Hidden items, or type %appdata% in the address bar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Clean AI clean AppData?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The normal clean-up scans skip AppData, so apps don’t break. The disk overview counts its size, so you can see how big it is."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="theme.css?v=1" />
+  <script src="theme.js?v=1"></script>
+</head>
+<body>
+  <div class="site">
+    <header class="nav">
+      <div class="container">
+        <a href="index.html" class="brand">
+          <img src="assets/icon.png" alt="Clean AI logo" width="28" height="28" />
+          <span class="name">Clean<span>AI</span></span>
+        </a>
+        <nav class="nav-links">
+          <a href="index.html" class="hide-sm">Home</a>
+          <a href="how-it-works.html" class="hide-sm">How it works</a>
+          <a href="features.html" class="hide-sm">Features</a>
+          <a href="faq.html" class="hide-sm">FAQ</a>
+          <a href="ccleaner-alternative.html" class="hide-sm">CCleaner alternative</a>
+          <a href="pricing.html" class="cta" aria-label="Get the app"><span class="cta-long">Get the app</span><span class="cta-short">Get app</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker"><a href="guides.html">Guides</a></div>
+          <h1 class="section-title">AppData folder too big? How to clean it safely</h1>
+          <p>Don’t delete the whole folder. Find the one or two apps that fill it, and clean those from inside the app.</p>
+        </div>
+        <div class="guide">
+<h2>What is the AppData folder?</h2>
+<p>It is where your apps keep settings, log-ins, saved data and caches. If you delete all of it, apps forget you, and some lose data that you can’t get back.</p>
+<div class="guide-table"><table>
+<thead><tr><th scope="col">Folder</th><th scope="col">What is inside</th></tr></thead>
+<tbody>
+<tr><th scope="row">Local</th><td>Caches and data for this PC. Usually the biggest.</td></tr>
+<tr><th scope="row">LocalLow</th><td>Data of some games and browser parts</td></tr>
+<tr><th scope="row">Roaming</th><td>Settings that can follow your account</td></tr>
+</tbody></table></div>
+<h2>How do I see which app is using the space?</h2>
+<ol>
+<li>Press <strong>Windows + R</strong>, type <code>%localappdata%</code> and press Enter.</li>
+<li>Right-click a folder with an app name you know and choose <strong>Properties</strong> to see its size.</li>
+<li>Check browsers, chat apps, game launchers and video editors first.</li>
+<li>Do the same with <code>%appdata%</code>, which opens Roaming.</li>
+</ol>
+<h2>What can I clean in AppData?</h2>
+<p>Temporary files and caches. Apps make them again when they need them.</p>
+<ul>
+<li><strong>Temp files:</strong> close your apps, press Windows + R, type <code>%temp%</code> and delete what is there. Skip files that Windows says are in use.</li>
+<li><strong>Browser cache:</strong> press <strong>Ctrl + Shift + Delete</strong> in Chrome, Edge or Firefox and tick only cached images and files. Leave passwords and cookies unticked, so you stay logged in.</li>
+<li><strong>Other apps:</strong> look for “Clear cache” in the settings of the app.</li>
+<li><strong>Apps you don’t use:</strong> uninstall them in <strong>Settings → Apps → Installed apps</strong>.</li>
+</ul>
+<h2>What should I never delete there?</h2>
+<p>Folders you don’t recognise, and folders of apps you still use. They can hold game saves, mail, browser profiles and passwords.</p>
+<h2>How much space can this free?</h2>
+<p>In our own test on one PC, the browser cache was 4.3 GB and temporary files were 2.1 GB. Your number will be different. The details are in <a href="get-the-best-of-clean-ai.html">our real test</a>. If you need much more space, look at <a href="find-large-files-windows.html">your largest files</a> first.</p>
+
+<h2>Can an app do this for me?</h2>
+<p>Clean AI shows what fills your disk, finds double files and old files, and sorts messy folders. You approve everything first, and it works on your PC without uploading files. <a href="pricing.html">Free for 11 days, no card</a>, or <a href="https://apps.microsoft.com/detail/9pffcdrs64fn?hl=en-US&amp;gl=RS" data-link="download" target="_blank" rel="noopener">get it on the Microsoft Store</a>.</p>
+
+<h2>More guides</h2>
+<ul><li><a href="c-drive-full-windows.html">C: drive full for no reason</a></li><li><a href="what-can-i-delete-from-c-drive.html">What can I delete from C:?</a></li><li><a href="find-large-files-windows.html">Find large files</a></li><li><a href="find-duplicate-photos-windows.html">Find duplicate photos</a></li><li><a href="ai-pc-cleaner.html">AI PC cleaner: what to check</a></li><li><a href="guides.html">All guides</a></li></ul>
+<p class="guide-by">By the maker of Clean AI. Updated 27 December 2026.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Questions</div><h2 class="section-title">Common questions</h2></div>
+        <div class="faq"><details><summary>Can I move AppData to another drive?</summary><p>It is better not to. Many apps expect it on C: and can stop working. Move your videos, photos and games instead.</p></details><details><summary>Why can’t I see the AppData folder?</summary><p>It is hidden. In File Explorer choose View, Show, Hidden items, or type %appdata% in the address bar.</p></details><details><summary>Does Clean AI clean AppData?</summary><p>The normal clean-up scans skip AppData, so apps don’t break. The disk overview counts its size, so you can see how big it is.</p></details></div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container">
+        <h2>Clean up your PC. <span class="grad">Upload nothing.</span></h2>
+        <p>Free 11-day trial, no card. €10.99 a month, €79.99 a year or €29.99 once (Lifetime, until 5 January 2027). Cancel anytime, 14-day refund.</p>
+        <a href="pricing.html" class="btn primary lg">Get the app</a>
+        <div class="more-links">
+          <a href="https://apps.microsoft.com/detail/9pffcdrs64fn?hl=en-US&gl=RS" data-link="download" target="_blank" rel="noopener" class="btn">Get it on Microsoft Store</a>
+        </div>
+      </div>
+    </section>
+
+    <p class="billing-terms about-link">Learn more about <a href="./">Clean AI, a PC cleaner for Windows</a>.</p>
+
+    <footer class="site-foot">
+      <div class="container">
+        <span>© 2026 Clean AI · Alex (NS_website16), Serbia · <a href="mailto:cleanai547@gmail.com">cleanai547@gmail.com</a></span>
+        <span class="links">
+          <a href="index.html">Home</a>
+          <a href="how-it-works.html">How it works</a>
+          <a href="features.html">Features</a>
+          <a href="pricing.html">Pricing</a>
+          <a href="trial.html">Get key</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="refund.html">Refunds</a>
+          <a href="contact.html">Contact</a>
+          <a href="ccleaner-alternative.html">CCleaner alternative</a><a href="guides.html">Guides</a><a href="find-duplicate-files-windows.html">Find duplicates</a><a href="free-up-disk-space-windows.html">Free up disk space</a><a href="organize-files-windows.html">Organize files</a><a href="get-the-best-of-clean-ai.html">Get the best of Clean AI</a><a href="https://www.instagram.com/cleanai2026/" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/CleanAI2026" target="_blank" rel="noopener">X</a>
+        </span>
+        <a class="foot-badge" href="https://www.indieappcircle.com/apps/j57d62v2kzbkek758614ft78y18k8k18?utm_source=badge&amp;utm_content=proof&amp;ref=cN7Y2Y" target="_blank" rel="noopener"><img src="https://www.indieappcircle.com/badge/j57d62v2kzbkek758614ft78y18k8k18.svg?theme=dark&amp;variant=proof" width="240" height="54" alt="Tested by real indie developers on IndieAppCircle" loading="lazy" style="border:0" /></a>
+      </div>
+    </footer>
+  </div>
+  <script src="app.js?v=20261217b" defer></script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b826fb64ef0f45b083a662ab82f3d5a7"}'></script><!-- End Cloudflare Web Analytics -->
+  <script src="xmas.js?v=20261217c" defer></script>
+</body>
+</html>

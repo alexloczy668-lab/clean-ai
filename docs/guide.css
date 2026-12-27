@@ -18,3 +18,11 @@
 .guide-video { max-width: 960px; margin: 0 auto 2.5rem; }
 .guide-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; background: #000; }
 .guide-video figcaption { margin-top: .7rem; text-align: center; font-size: .92rem; opacity: .75; }
+.guide h2:not(:first-child) { margin-top: 2.2rem; }
+.guide h2:first-child { margin-top: 0; }
+.guide ol:not(.guide-steps) { padding-left: 1.3rem; margin: .6rem 0 1.4rem; }
+.guide ol:not(.guide-steps) li { margin-bottom: .5rem; }
+.guide code { overflow-wrap: anywhere; }
+.guide-table { margin: 0 0 1.4rem; }
+.guide-img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(128, 128, 128, .35); }
+.guide-by { font-size: .9rem; opacity: .7; }

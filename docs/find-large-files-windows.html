@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; img-src 'self' data: https://www.indieappcircle.com; base-uri 'self'; form-action 'self'" />
+  <title>How to Find Large Files on Windows 11 and 10</title>
+  <meta name="description" content="Find the largest files on Windows 11 and 10 with one search in File Explorer, one PowerShell command, or a picture of your disk. Then decide what can go." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://cleanaipc.com/find-large-files-windows.html" />
+  <meta property="og:title" content="How to find large files on Windows 11 and 10" />
+  <meta property="og:description" content="Find the largest files on Windows 11 and 10 with one search in File Explorer, one PowerShell command, or a picture of your disk. Then decide what can go." />
+  <meta property="og:image" content="https://cleanaipc.com/assets/og-clean-ai.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://cleanaipc.com/find-large-files-windows.html" />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="stylesheet" href="fonts.css?v=20261203a" />
+  <link rel="stylesheet" href="styles.css?v=20261217c" />
+  <link rel="stylesheet" href="xmas.css?v=20261217c" />
+  <link rel="stylesheet" href="guide.css?v=2" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "How to find large files on Windows 11 and 10",
+      "url": "https://cleanaipc.com/find-large-files-windows.html",
+      "description": "Find the largest files on Windows 11 and 10 with one search in File Explorer, one PowerShell command, or a picture of your disk. Then decide what can go.",
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "image": "https://cleanaipc.com/assets/og-clean-ai.jpg",
+      "author": {
+        "@type": "Organization",
+        "name": "Clean AI",
+        "url": "https://cleanaipc.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Clean AI",
+        "url": "https://cleanaipc.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://cleanaipc.com/assets/icon.png"
+        }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://cleanaipc.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://cleanaipc.com/guides.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Find large files",
+          "item": "https://cleanaipc.com/find-large-files-windows.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does size:gigantic show nothing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You may have no file over 4 GB in that folder. Try size:>500MB. If Windows is not in English, the search words can be different."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does searching for large files change anything?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Searching only looks. Files change only when you move or delete them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Clean AI show my largest files?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. It lists your largest folders and files and shows a map of the disk. It runs on your PC and uploads nothing."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="theme.css?v=1" />
+  <script src="theme.js?v=1"></script>
+</head>
+<body>
+  <div class="site">
+    <header class="nav">
+      <div class="container">
+        <a href="index.html" class="brand">
+          <img src="assets/icon.png" alt="Clean AI logo" width="28" height="28" />
+          <span class="name">Clean<span>AI</span></span>
+        </a>
+        <nav class="nav-links">
+          <a href="index.html" class="hide-sm">Home</a>
+          <a href="how-it-works.html" class="hide-sm">How it works</a>
+          <a href="features.html" class="hide-sm">Features</a>
+          <a href="faq.html" class="hide-sm">FAQ</a>
+          <a href="ccleaner-alternative.html" class="hide-sm">CCleaner alternative</a>
+          <a href="pricing.html" class="cta" aria-label="Get the app"><span class="cta-long">Get the app</span><span class="cta-short">Get app</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker"><a href="guides.html">Guides</a></div>
+          <h1 class="section-title">How to find large files on Windows 11 and 10</h1>
+          <p>Type size:gigantic in the File Explorer search box. Windows then shows only your very big files.</p>
+        </div>
+        <div class="guide">
+<h2>How do I find the biggest files with File Explorer?</h2>
+<p>Open your C: drive in File Explorer, click the search box and type <code>size:gigantic</code>. On current Windows versions this shows files over 4 GB.</p>
+<ol>
+<li>Open <strong>File Explorer → This PC → C:</strong>.</li>
+<li>Click the search box at the top right and type <code>size:gigantic</code>.</li>
+<li>Wait. A full disk can take several minutes.</li>
+<li>Choose <strong>View → Details</strong> and click the <strong>Size</strong> column to put the biggest first.</li>
+</ol>
+<p>You can also choose your own size:</p>
+<div class="guide-table"><table>
+<thead><tr><th scope="col">Type this</th><th scope="col">It finds</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>size:huge</code></th><td>Files from 1 GB to 4 GB</td></tr>
+<tr><th scope="row"><code>size:&gt;500MB</code></th><td>Files bigger than 500 MB</td></tr>
+<tr><th scope="row"><code>size:&gt;1GB kind:video</code></th><td>Videos bigger than 1 GB</td></tr>
+</tbody></table></div>
+<h2>How do I list the largest files with PowerShell?</h2>
+<p>Open PowerShell from the Start menu and paste this line. It lists the 20 biggest files in your own user folder and changes nothing.</p>
+<p><code>Get-ChildItem $HOME -Recurse -File -Force -ErrorAction SilentlyContinue | Sort-Object Length -Descending | Select-Object -First 20 @{n='GB';e={[math]::Round($_.Length/1GB,2)}}, FullName</code></p>
+<h2>How do I see which folders are the biggest?</h2>
+<p>File Explorer does not show folder sizes in its list. You can right-click a folder and choose <strong>Properties</strong>, one folder at a time. A disk tool does this for the whole drive at once. Clean AI shows a map of what takes up space, plus your largest folders and files.</p>
+<h2>Which large files can I delete?</h2>
+<p>Delete only what you know. Old installers, screen recordings and videos you already have somewhere else are good first picks.</p>
+<ul>
+<li><strong>.iso, .exe, .msi, .zip in Downloads:</strong> usually fine to remove once the app is installed.</li>
+<li><strong>Videos:</strong> move them to an external disk if you want to keep them.</li>
+<li><strong>Files in Windows or Program Files:</strong> leave them, even when they are big.</li>
+<li><strong>Files with names you don’t know:</strong> search the name first. See <a href="what-can-i-delete-from-c-drive.html">what you can delete from C:</a>.</li>
+</ul>
+
+<h2>Can an app do this for me?</h2>
+<p>Clean AI shows what fills your disk, finds double files and old files, and sorts messy folders. You approve everything first, and it works on your PC without uploading files. <a href="pricing.html">Free for 11 days, no card</a>, or <a href="https://apps.microsoft.com/detail/9pffcdrs64fn?hl=en-US&amp;gl=RS" data-link="download" target="_blank" rel="noopener">get it on the Microsoft Store</a>.</p>
+<p><a href="assets/app-home.webp" target="_blank" rel="noopener"><img class="guide-img" src="assets/app-home.webp" width="1280" height="720" alt="Clean AI Home page with a map of which file types take up space" loading="lazy" /></a></p>
+<h2>More guides</h2>
+<ul><li><a href="c-drive-full-windows.html">C: drive full for no reason</a></li><li><a href="what-can-i-delete-from-c-drive.html">What can I delete from C:?</a></li><li><a href="find-duplicate-photos-windows.html">Find duplicate photos</a></li><li><a href="appdata-folder-too-big.html">AppData folder too big</a></li><li><a href="ai-pc-cleaner.html">AI PC cleaner: what to check</a></li><li><a href="guides.html">All guides</a></li></ul>
+<p class="guide-by">By the maker of Clean AI. Updated 27 December 2026.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Questions</div><h2 class="section-title">Common questions</h2></div>
+        <div class="faq"><details><summary>Why does size:gigantic show nothing?</summary><p>You may have no file over 4 GB in that folder. Try size:&gt;500MB. If Windows is not in English, the search words can be different.</p></details><details><summary>Does searching for large files change anything?</summary><p>No. Searching only looks. Files change only when you move or delete them.</p></details><details><summary>Can Clean AI show my largest files?</summary><p>Yes. It lists your largest folders and files and shows a map of the disk. It runs on your PC and uploads nothing.</p></details></div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container">
+        <h2>Clean up your PC. <span class="grad">Upload nothing.</span></h2>
+        <p>Free 11-day trial, no card. €10.99 a month, €79.99 a year or €29.99 once (Lifetime, until 5 January 2027). Cancel anytime, 14-day refund.</p>
+        <a href="pricing.html" class="btn primary lg">Get the app</a>
+        <div class="more-links">
+          <a href="https://apps.microsoft.com/detail/9pffcdrs64fn?hl=en-US&gl=RS" data-link="download" target="_blank" rel="noopener" class="btn">Get it on Microsoft Store</a>
+        </div>
+      </div>
+    </section>
+
+    <p class="billing-terms about-link">Learn more about <a href="./">Clean AI, a PC cleaner for Windows</a>.</p>
+
+    <footer class="site-foot">
+      <div class="container">
+        <span>© 2026 Clean AI · Alex (NS_website16), Serbia · <a href="mailto:cleanai547@gmail.com">cleanai547@gmail.com</a></span>
+        <span class="links">
+          <a href="index.html">Home</a>
+          <a href="how-it-works.html">How it works</a>
+          <a href="features.html">Features</a>
+          <a href="pricing.html">Pricing</a>
+          <a href="trial.html">Get key</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="refund.html">Refunds</a>
+          <a href="contact.html">Contact</a>
+          <a href="ccleaner-alternative.html">CCleaner alternative</a><a href="guides.html">Guides</a><a href="find-duplicate-files-windows.html">Find duplicates</a><a href="free-up-disk-space-windows.html">Free up disk space</a><a href="organize-files-windows.html">Organize files</a><a href="get-the-best-of-clean-ai.html">Get the best of Clean AI</a><a href="https://www.instagram.com/cleanai2026/" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/CleanAI2026" target="_blank" rel="noopener">X</a>
+        </span>
+        <a class="foot-badge" href="https://www.indieappcircle.com/apps/j57d62v2kzbkek758614ft78y18k8k18?utm_source=badge&amp;utm_content=proof&amp;ref=cN7Y2Y" target="_blank" rel="noopener"><img src="https://www.indieappcircle.com/badge/j57d62v2kzbkek758614ft78y18k8k18.svg?theme=dark&amp;variant=proof" width="240" height="54" alt="Tested by real indie developers on IndieAppCircle" loading="lazy" style="border:0" /></a>
+      </div>
+    </footer>
+  </div>
+  <script src="app.js?v=20261217b" defer></script>
+<!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b826fb64ef0f45b083a662ab82f3d5a7"}'></script><!-- End Cloudflare Web Analytics -->
+  <script src="xmas.js?v=20261217c" defer></script>
+</body>
+</html>
