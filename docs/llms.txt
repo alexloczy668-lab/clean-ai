@@ -1,12 +1,12 @@
 # Clean AI
 
-> Clean AI is a private PC cleaner and file organizer for Windows 10 and 11. It finds duplicate files (confirmed with SHA-256), clears old junk, sorts messy folders and shows what is using your disk. Everything runs locally on the PC, no files are uploaded, and every change can be undone.
+> Clean AI is a private PC cleaner and file organizer for Windows 10 and 11. It finds duplicate files (confirmed with SHA-256), clears old junk, sorts messy folders and shows what is using your disk. Everything runs locally on the PC, no files are uploaded, and moved files can be put back with Undo.
 
 Key facts:
 - Platform: Windows 10 and Windows 11, installed from the Microsoft Store: https://apps.microsoft.com/detail/9pffcdrs64fn?hl=en-US&gl=RS
-- Price: free 11-day trial, started in the app (no key, no account, no card). Then EUR 10.99 per month, EUR 79.99 per year or EUR 29.99 once (Lifetime, until 5 January 2027), every feature in every plan. Cancel anytime, 14-day refund.
-- Privacy: scanning, sorting and duplicate checks run on the PC. Only the licence check goes online (licence key plus an anonymous device ID), with no file names, paths or contents.
-- Safety: nothing is deleted outright. Removed files go to a quarantine folder and every action has Undo. Clean-up scans skip Windows, Program Files and AppData. Their size is only counted for the disk overview. Moves never overwrite files.
+- Price: free 11-day trial, started in the app with a free account (no card). Then EUR 10.99 per month, EUR 79.99 per year or EUR 29.99 once (Lifetime, until 5 January 2027), every feature in every plan. Cancel anytime, 14-day refund.
+- Privacy: scanning, sorting and duplicate checks run on the PC. Only the plan check goes online (log-in or licence key plus an anonymous device ID), with no file names, paths or contents. If the user turns on Connect, the AI app they choose can see names, folders and sizes. File sorting uses fixed local rules, not an AI model.
+- Safety: removed files go to a quarantine folder with Undo until the user empties it. The one exception is Hidden junk (temporary files and caches from a fixed list of places), which is deleted for good after the user confirms. Searches for duplicates and old files skip Windows, Program Files and AppData. Moves never overwrite files.
 - Not included by design: no registry cleaner, no driver updater.
 - Works offline for up to 7 days after the last licence check.
 
@@ -28,5 +28,11 @@ Key facts:
 - [How to find duplicate photos on Windows 11 and 10](https://cleanaipc.com/find-duplicate-photos-windows.html)
 - [AppData folder too big? How to clean it safely](https://cleanaipc.com/appdata-folder-too-big.html)
 - [AI PC cleaner for Windows: what to check before you install one](https://cleanaipc.com/ai-pc-cleaner.html)
+- [How to see folder size on Windows 11 and 10](https://cleanaipc.com/show-folder-size-windows.html)
+- [How to delete temporary files on Windows 11 and 10](https://cleanaipc.com/delete-temporary-files-windows.html)
+- [Not enough space for a Windows update? What to do](https://cleanaipc.com/not-enough-space-windows-update.html)
+- [OneDrive taking up space on your C: drive? How to fix it](https://cleanaipc.com/onedrive-taking-up-space.html)
+- [How to move files from the C: drive to the D: drive](https://cleanaipc.com/move-files-c-drive-to-d-drive.html)
+- [How to organize photos on a Windows PC](https://cleanaipc.com/organize-photos-pc.html)
 - [Privacy policy](https://cleanaipc.com/privacy.html)
 - [Contact](https://cleanaipc.com/contact.html): cleanai547@gmail.com
