@@ -36,6 +36,19 @@
   }
   </script>
 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "Clean AI 1.9: a fresh start for your PC",
+    "description": "A short film about Clean AI 1.9, rebuilt in Rust. The files shown are made up.",
+    "thumbnailUrl": "https://cleanaipc.com/assets/clean-ai-1.9.jpg",
+    "contentUrl": "https://cleanaipc.com/assets/clean-ai-1.9.mp4",
+    "uploadDate": "2026-12-29T12:00:00+01:00",
+    "duration": "PT1M10S"
+  }
+  </script>
+
   <!-- Social previews (Reddit, X, Discord, Product Hunt) -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://cleanaipc.com/" />
@@ -53,9 +66,8 @@
   <link rel="stylesheet" href="styles.css?v=20261217c" />
   <link rel="stylesheet" href="xmas.css?v=20261217c" />
   <link rel="stylesheet" href="guide.css?v=3" />
-  <link rel="stylesheet" href="demo.css" />
-  <link rel="stylesheet" href="pics.css?v=1" />
-  <script src="demo.js" defer></script>
+  <link rel="stylesheet" href="pics.css?v=2" />
+  <script src="film.js?v=1" defer></script>
   <link rel="stylesheet" href="theme.css?v=1" />
   <script src="theme.js?v=1"></script>
 </head>
@@ -101,16 +113,16 @@
           <a href="https://apps.microsoft.com/detail/9pffcdrs64fn?hl=en-US&gl=RS" class="btn lg" data-link="download" target="_blank" rel="noopener">Get it on Microsoft Store</a>
         </div>
 
-        <div class="shot demo-shot">
-          <div class="shot-bar">
-            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-            <span class="title">Clean AI: click around, these are pretend files</span>
-            <a class="demo-full" href="demo/index.html" target="_blank" rel="noopener">Open full screen</a>
+        <figure class="film-wrap">
+          <div class="film">
+            <video controls playsinline preload="none" width="1920" height="1080" poster="assets/clean-ai-1.9.jpg" aria-label="Clean AI 1.9 film, 1 minute 10 seconds, with sound">
+              <source src="assets/clean-ai-1.9.mp4" type="video/mp4" />
+              <track kind="captions" src="assets/clean-ai-1.9.vtt" srclang="en" label="English" />
+            </video>
+            <button class="film-play" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span>Watch the film</span></button>
           </div>
-          <div class="demo-frame">
-            <iframe src="demo/index.html" title="Clickable demo of the Clean AI app" loading="lazy" width="1366" height="820"></iframe>
-          </div>
-        </div>
+          <figcaption>Clean AI 1.9 is coming soon. <a href="demo/index.html" target="_blank" rel="noopener">Click around in a demo of the app</a></figcaption>
+        </figure>
       </div>
     </section>
 
@@ -147,36 +159,36 @@
       </div>
     </section>
 
-    <!-- Pictures of the real app (pretend files, made by test/bots/store-shots.js) -->
+    <!-- Pictures of the real app 1.9 with made-up files (Desktop/claude code/clean-ai-1.9-video/site_pics.py) -->
     <section class="section" id="pictures">
       <div class="container">
         <div class="section-head">
           <h2>See Clean AI at work</h2>
-          <p>Real pictures of the app, with example files. Click one to see it bigger.</p>
+          <p>Real pictures of Clean AI 1.9, coming soon, with example files. Click one to see it bigger.</p>
         </div>
         <div class="pics">
-          <figure class="pic">
-            <a href="assets/app-home.webp" target="_blank" rel="noopener"><img src="assets/app-home.webp" width="1280" height="720" alt="Clean AI Home page with disk use and a map of what takes up space" loading="lazy" /></a>
-            <figcaption><h3>See what takes up space</h3><p>One look shows how full your disk is and which files fill it.</p></figcaption>
+          <figure class="pic wide">
+            <a href="assets/app-1.9-home.webp" target="_blank" rel="noopener"><img src="assets/app-1.9-home.webp" width="1920" height="1080" alt="Clean AI 1.9 Home page: disk use and a short list of what you can free up" loading="lazy" /></a>
+            <figcaption><h3>Start at the top</h3><p>Clean AI shows what you can free up, and where to begin.</p></figcaption>
           </figure>
           <figure class="pic">
-            <a href="assets/app-organizer.webp" target="_blank" rel="noopener"><img src="assets/app-organizer.webp" width="1280" height="720" alt="Clean AI Organizer showing where each file will move before you approve" loading="lazy" /></a>
-            <figcaption><h3>Messy folder? Sorted.</h3><p>You see the plan first. Nothing moves until you approve.</p></figcaption>
+            <a href="assets/app-1.9-undo.webp" target="_blank" rel="noopener"><img src="assets/app-1.9-undo.webp" width="1920" height="1080" alt="Clean AI 1.9 list of the biggest files, with an Undo button next to a deleted video" loading="lazy" /></a>
+            <figcaption><h3>Changed your mind? Undo.</h3><p>What you delete waits in the Clean AI bin. One click brings it back.</p></figcaption>
           </figure>
           <figure class="pic">
-            <a href="assets/app-double-files.webp" target="_blank" rel="noopener"><img src="assets/app-double-files.webp" width="1280" height="720" alt="Clean AI list of double files with one copy marked to keep" loading="lazy" /></a>
-            <figcaption><h3>Find double files</h3><p>Same file, different name: Clean AI finds it.</p></figcaption>
+            <a href="assets/app-1.9-double-files.webp" target="_blank" rel="noopener"><img src="assets/app-1.9-double-files.webp" width="1920" height="1080" alt="Clean AI 1.9 list of double files with one copy marked to keep" loading="lazy" /></a>
+            <figcaption><h3>Find double files</h3><p>The same file saved twice? You see both, and one is always kept.</p></figcaption>
           </figure>
           <figure class="pic">
-            <a href="assets/app-old-files.webp" target="_blank" rel="noopener"><img src="assets/app-old-files.webp" width="1280" height="720" alt="Clean AI list of files not opened for more than six months" loading="lazy" /></a>
-            <figcaption><h3>Old files and junk</h3><p>Files you forgot about, in one list.</p></figcaption>
+            <a href="assets/app-1.9-organizer.webp" target="_blank" rel="noopener"><img src="assets/app-1.9-organizer.webp" width="1920" height="1080" alt="Clean AI 1.9 Organizer sorting loose files into videos, photos, documents and downloads" loading="lazy" /></a>
+            <figcaption><h3>Messy folder? Sorted.</h3><p>You see the plan first. Nothing moves until you say yes.</p></figcaption>
           </figure>
           <figure class="pic">
-            <a href="assets/app-undo.webp" target="_blank" rel="noopener"><img src="assets/app-undo.webp" width="1280" height="720" alt="Clean AI History page with an Undo button next to every moved file" loading="lazy" /></a>
-            <figcaption><h3>Changed your mind? Undo.</h3><p>Every move is written in History.</p></figcaption>
+            <a href="assets/app-1.9-space.webp" target="_blank" rel="noopener"><img src="assets/app-1.9-space.webp" width="1920" height="1080" alt="Clean AI 1.9 map of what takes up space on the disk" loading="lazy" /></a>
+            <figcaption><h3>See what takes up space</h3><p>Videos, installers, old archives. The biggest block is the biggest problem.</p></figcaption>
           </figure>
-          <figure class="pic">
-            <a href="assets/app-black-or-white.webp" target="_blank" rel="noopener"><img src="assets/app-black-or-white.webp" width="1280" height="720" alt="Clean AI in the black look and in the white look" loading="lazy" /></a>
+          <figure class="pic wide">
+            <a href="assets/app-1.9-black-or-white.webp" target="_blank" rel="noopener"><img src="assets/app-1.9-black-or-white.webp" width="1920" height="1080" alt="Clean AI 1.9 in the black look and in the white look" loading="lazy" /></a>
             <figcaption><h3>Black or white</h3><p>Choose the look you like.</p></figcaption>
           </figure>
         </div>
