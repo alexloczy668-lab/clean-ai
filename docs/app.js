@@ -3,11 +3,11 @@
 const CLEAN_AI = {
   // Dodo Payments LIVE checkout links (monthly EUR 10.99, yearly EUR 79.99).
   // Product ids go into the licence server secret DODO_PRODUCT_ID.
-  checkoutUrl: 'https://checkout.dodopayments.com/buy/pdt_0Ns8NCt3BR5u9Qw1LdDUq?quantity=1',
+  checkoutUrl: 'https://checkout.dodopayments.com/buy/pdt_0Ns8NCt3BR5u9Qw1LdDUq?quantity=1&redirect_url=https%3A%2F%2Fcleanaipc.com%2Fget-key.html',
   // If this is ever emptied, the Yearly button falls back to the MONTHLY checkout.
-  checkoutYearlyUrl: 'https://checkout.dodopayments.com/buy/pdt_0Ns8NXZrdEeUrJ2iucq4k?quantity=1',
+  checkoutYearlyUrl: 'https://checkout.dodopayments.com/buy/pdt_0Ns8NXZrdEeUrJ2iucq4k?quantity=1&redirect_url=https%3A%2F%2Fcleanaipc.com%2Fget-key.html',
   // Lifetime: one payment EUR 29.99, no renewal.
-  checkoutLifetimeUrl: 'https://checkout.dodopayments.com/buy/pdt_0NtQsL5vaWii6vEqz1qho?quantity=1',
+  checkoutLifetimeUrl: 'https://checkout.dodopayments.com/buy/pdt_0NtQsL5vaWii6vEqz1qho?quantity=1&redirect_url=https%3A%2F%2Fcleanaipc.com%2Fget-key.html',
   // Dodo customer portal: invoices, cancel, update card, lost keys (email sign-in link).
   ordersUrl: 'https://customer.dodopayments.com/login/bus_0Ns8INMUb8gxfpaKfghNA',
   // Every download button goes to the Microsoft Store listing. The Store delivers

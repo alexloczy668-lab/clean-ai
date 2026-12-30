@@ -123,7 +123,7 @@
     '<p>Bucko’s present for you. Get Clean AI <b>forever</b> for one payment of <b>€29.99</b>. No monthly bills, no renewal. ' +
     'On sale until 5 January.</p>' +
     '<p class="lifetime-timer" data-lifetime-timer></p>' +
-    '<div class="xg-actions"><a class="btn primary" href="trial.html?buy=lifetime">Get lifetime</a>' +
+    '<div class="xg-actions"><a class="btn primary" href="pricing.html">Get lifetime</a>' +
     '<button type="button" class="btn" id="xg-later">Maybe later</button></div></div>';
   document.body.appendChild(modal);
 

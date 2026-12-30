@@ -833,3 +833,7 @@ a.sp-item:hover strong { color: var(--accent); }
 #plan-buy .btn + .btn { margin-top: 10px; }
 .connect-code { justify-content: center; }
 .connect-code code { flex: none; font-size: 26px; font-weight: 700; letter-spacing: .12em; }
+
+/* get-key.html: room between cards and buttons */
+.auth .card + .card { margin-top: 18px; }
+.auth .btn.block + .btn.block { margin-top: 10px; }
