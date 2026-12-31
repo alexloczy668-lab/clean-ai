@@ -845,3 +845,7 @@ a.sp-item:hover strong { color: var(--accent); }
 .biz-table th, .biz-table td { text-align: left; padding: 7px 0; border-bottom: 1px solid var(--border-strong); }
 .biz-table th:last-child, .biz-table td:last-child { text-align: right; }
 .biz-table tr.on td { font-weight: 700; color: var(--accent); }
+
+/* "Only N left" under the Home price (offer.js) */
+.offer { margin: 10px 0 4px !important; font-size: 15px; line-height: 1.45; }
+.offer b { display: block; font-size: 17px; color: var(--text); }
