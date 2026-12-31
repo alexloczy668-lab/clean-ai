@@ -837,3 +837,11 @@ a.sp-item:hover strong { color: var(--accent); }
 /* get-key.html: room between cards and buttons */
 .auth .card + .card { margin-top: 18px; }
 .auth .btn.block + .btn.block { margin-top: 10px; }
+
+/* Business keys on the pricing page (business.js). */
+.biz-pick { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.biz-pick input { width: 110px; padding: 10px 12px; font: inherit; color: var(--text); background: transparent; border: 1px solid var(--border-strong); border-radius: 10px; }
+.biz-table { width: 100%; border-collapse: collapse; margin-bottom: 18px; }
+.biz-table th, .biz-table td { text-align: left; padding: 7px 0; border-bottom: 1px solid var(--border-strong); }
+.biz-table th:last-child, .biz-table td:last-child { text-align: right; }
+.biz-table tr.on td { font-weight: 700; color: var(--accent); }

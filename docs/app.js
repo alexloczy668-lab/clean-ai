@@ -1,12 +1,12 @@
 // Clean AI website — shared config (checkout, orders and download links).
 // Everything that changes when the store goes live is in this one object.
 const CLEAN_AI = {
-  // Dodo Payments LIVE checkout links (monthly EUR 10.99, yearly EUR 79.99).
+  // Dodo Payments LIVE checkout links. Monthly and yearly are no longer shown on the site (since 2026-12-31).
   // Product ids go into the licence server secret DODO_PRODUCT_ID.
   checkoutUrl: 'https://checkout.dodopayments.com/buy/pdt_0Ns8NCt3BR5u9Qw1LdDUq?quantity=1&redirect_url=https%3A%2F%2Fcleanaipc.com%2Fget-key.html',
   // If this is ever emptied, the Yearly button falls back to the MONTHLY checkout.
   checkoutYearlyUrl: 'https://checkout.dodopayments.com/buy/pdt_0Ns8NXZrdEeUrJ2iucq4k?quantity=1&redirect_url=https%3A%2F%2Fcleanaipc.com%2Fget-key.html',
-  // Lifetime: one payment EUR 29.99, no renewal.
+  // Lifetime (home): one payment EUR 10.99, 3 PCs, no renewal. Business keys: business.js.
   checkoutLifetimeUrl: 'https://checkout.dodopayments.com/buy/pdt_0NtQsL5vaWii6vEqz1qho?quantity=1&redirect_url=https%3A%2F%2Fcleanaipc.com%2Fget-key.html',
   // Dodo customer portal: invoices, cancel, update card, lost keys (email sign-in link).
   ordersUrl: 'https://customer.dodopayments.com/login/bus_0Ns8INMUb8gxfpaKfghNA',
@@ -15,30 +15,6 @@ const CLEAN_AI = {
   // website installs can still update themselves.)
   downloadUrl: 'https://apps.microsoft.com/detail/9pffcdrs64fn?hl=en-US&gl=RS',
 };
-
-// Lifetime is on sale until the end of 5 January 2027 (Belgrade time).
-// Pages show a countdown in [data-lifetime-timer]; afterwards the offer hides
-// itself and its checkout link is dropped.
-(function () {
-  const END = Date.parse('2027-01-06T00:00:00+01:00');
-  let timer = 0;
-  function tick() {
-    const left = END - Date.now();
-    if (left <= 0) {
-      document.documentElement.classList.add('lifetime-over');
-      CLEAN_AI.checkoutLifetimeUrl = '';
-      clearInterval(timer);
-      return;
-    }
-    const s = Math.floor(left / 1000);
-    const two = (n) => String(n).padStart(2, '0');
-    const text = 'Ends in ' + Math.floor(s / 86400) + 'd ' + two(Math.floor(s / 3600) % 24) + 'h ' +
-      two(Math.floor(s / 60) % 60) + 'm ' + two(s % 60) + 's';
-    document.querySelectorAll('[data-lifetime-timer]').forEach((el) => { el.textContent = text; });
-  }
-  timer = setInterval(tick, 1000);
-  tick();
-})();
 
 // Fill every <a data-link="checkout|checkoutYearly|orders|download"> from the config above.
 document.querySelectorAll('[data-link]').forEach((a) => {

@@ -1,5 +1,5 @@
 // Christmas 2026 on the website: a little tree with a present under it and
-// Bucko next to it. Clicking the present opens it: the Lifetime deal (EUR 29.99, until 5 January),
+// Bucko next to it. Clicking the present opens it: the Lifetime licence (EUR 10.99),
 // with a button to the create-account page, then payment.
 // Shows from 1 Dec to 7 Jan only. Closing it hides it for this visit.
 (function () {
@@ -120,9 +120,7 @@
     '<div class="xg-confetti" aria-hidden="true"></div>' +
     '<p class="xg-kicker">🎄 Merry Christmas!</p>' +
     '<h2 id="xg-title">Lifetime: pay once, keep it</h2>' +
-    '<p>Bucko’s present for you. Get Clean AI <b>forever</b> for one payment of <b>€29.99</b>. No monthly bills, no renewal. ' +
-    'On sale until 5 January.</p>' +
-    '<p class="lifetime-timer" data-lifetime-timer></p>' +
+    '<p>Bucko’s present for you. Get Clean AI <b>forever</b> for one payment of <b>€10.99</b> on 3 home PCs. No monthly bills, no renewal.</p>' +
     '<div class="xg-actions"><a class="btn primary" href="pricing.html">Get lifetime</a>' +
     '<button type="button" class="btn" id="xg-later">Maybe later</button></div></div>';
   document.body.appendChild(modal);
