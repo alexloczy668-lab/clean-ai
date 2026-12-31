@@ -36,4 +36,5 @@ Key facts:
 - [How to move files from the C: drive to the D: drive](https://cleanaipc.com/move-files-c-drive-to-d-drive.html)
 - [How to organize photos on a Windows PC](https://cleanaipc.com/organize-photos-pc.html)
 - [Privacy policy](https://cleanaipc.com/privacy.html)
+- [About](https://cleanaipc.com/about.html): made by Alex, one developer in Serbia
 - [Contact](https://cleanaipc.com/contact.html): cleanai547@gmail.com

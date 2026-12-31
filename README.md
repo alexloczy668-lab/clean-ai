@@ -1,101 +1,36 @@
 # Clean AI
 
-A Windows desktop app that tidies folders and shows where your disk space went.
-Everything runs on the machine it is installed on: no accounts, no cloud, no
-telemetry. The one network call is the licence key check against Lemon
-Squeezy (`checkKeyRemote` in `src/main/main.js`).
+**A private PC cleaner and file organizer for Windows 10 and 11.** See what takes up space, find double files, clear junk and sort messy folders. Your files stay on your PC, and you can undo.
 
-## Running it
+[**Get Clean AI from the Microsoft Store**](https://apps.microsoft.com/detail/9pffcdrs64fn) · [Website](https://cleanaipc.com/) · [Guides](https://cleanaipc.com/guides.html)
 
-Double-click **Clean AI** on the Desktop (or `Clean AI.lnk` in this folder).
-
-From a terminal:
-
-```bash
-npm start
-```
+![Clean AI 1.9 Home page: disk use and a short list of what you can free up](docs/assets/app-1.9-home.webp)
 
 ## What it does
 
-**File Organizer** — scans the folders you choose and groups files into
-`Photos`, `Videos`, `Music`, `Documents`, `Installers`, `Archives`, `Other`.
+- **See what takes up space.** A map of your disk, with the biggest files and folders.
+- **Find double files.** Copies are confirmed with SHA-256, and one copy is always kept.
+- **Clear old files and junk.** You choose what goes.
+- **Sort messy folders.** You see the plan first. Nothing moves until you say yes.
+- **Undo.** Removed files wait in the Clean AI bin until you empty it.
 
-- *Review mode* (default): you see the whole plan and press Apply before
-  anything moves.
-- *Auto mode*: confident matches are filed straight after a scan.
-- Anything ambiguous — unknown extension, no extension — is never guessed at.
-  It goes to a "Needs your call" list where you pick the destination.
-- Junk (temp files, crash dumps, `Thumbs.db`) is kept out of that list and gets
-  its own screen instead.
+![Clean AI 1.9 list of double files with one copy marked to keep](docs/assets/app-1.9-double-files.webp)
 
-**Duplicates** — grouped by size, then a 64 KB quick hash, then a full SHA-256.
-Only byte-identical files are ever reported, so identical copies under different
-names are caught and near-misses are not.
+## Privacy
 
-**Old & junk** — files untouched for 6+ months (configurable), plus obvious
-leftovers. Suggestions only; you select what goes.
+- Scanning, sorting and duplicate checks run on your own PC. Your files are never uploaded.
+- No ads and no usage tracking in the app.
+- Sorting uses fixed local rules, not an online AI model.
+- The plan check goes online with a licence key, if you have one, and an anonymous device ID. The [privacy policy](https://cleanaipc.com/privacy.html) lists everything that goes online.
 
-**Dashboard** — drive usage donut, a squarified treemap of what is eating space,
-largest folders and files, and headline counts.
+## Price
 
-**Activity log** — every move, rename and removal, with old path, new path and
-timestamp. Each row has an Undo button that puts the file back where it was. The
-log is stored locally and survives restarts.
+Free for 11 days, with no account and no card. After that you pay once. See the [current price](https://cleanaipc.com/pricing.html).
 
-## Safety model
+## About this repository
 
-- Nothing is deleted outright. "Remove" moves files into a quarantine folder
-  inside the app's data directory, so undo always has something to restore.
-  Emptying quarantine is a separate, explicit action in Settings.
-- Moves never overwrite. A name collision becomes `report (2).pdf`.
-- Moves across drives fall back to copy-then-delete, so `EXDEV` cannot lose a
-  file.
-- The scanner skips Windows, Program Files, AppData, `$Recycle.Bin`,
-  `node_modules`, `.git` and similar, and never follows symlinks.
-- The renderer runs with `contextIsolation` on and no Node access. Its entire
-  capability surface is the list in `src/main/preload.js`.
-- The page's CSP has `default-src 'none'` and `connect-src 'none'`. Fonts are
-  bundled locally rather than fetched from Google.
+This repository holds the Clean AI website. The app is not open source, so its source code is not here. Get the app from the Microsoft Store.
 
-## Layout
+## Help
 
-```
-src/main/
-  main.js         window, IPC handlers, app state
-  preload.js      the contextBridge API (the app's full capability list)
-  store.js        settings + activity log, atomic JSON writes
-  scanner.js      directory walk, old-file and junk detection
-  categories.js   extension to category map
-  organizer.js    plan building, moves, quarantine, undo
-  duplicates.js   size -> quick hash -> full hash
-  disk.js         drive stats, folder sizes, scan summaries
-src/renderer/
-  index.html      views
-  styles.css      dark theme
-  renderer.js     all UI logic, including the squarified treemap
-  fonts/          Inter, Space Grotesk, JetBrains Mono (latin subsets)
-assets/
-  icon.ico/.png   app icon
-  make_icon.py    regenerates the icon (needs Pillow)
-```
-
-Settings, the activity log and quarantine live in
-`%APPDATA%\clean-ai\data\`.
-
-## Development
-
-```bash
-CLEAN_AI_DEBUG=1 npm start
-```
-
-Renderer console output, preload errors and load failures are printed to the
-terminal. Add `CLEAN_AI_SHOT=<path.png>` to have the window screenshot itself
-shortly after load.
-
-## Packaging
-
-`npm run dist` expects electron-builder, which is not installed yet:
-
-```bash
-npm i -D electron-builder
-```
+Made by Alex, one developer in Serbia. Read [about Clean AI](https://cleanaipc.com/about.html), or write to cleanai547@gmail.com.
