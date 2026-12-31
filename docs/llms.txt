@@ -7,7 +7,7 @@ Key facts:
 - Price: free 11-day trial that starts by itself in the app (no account, no card). Then EUR 10.99 once (Lifetime, no renewal) for up to 3 home PCs. Business: 1 key per PC, paid once, price per key EUR 5.99 (1 key), 4.99 (2-9), 3.99 (10-49), 2.99 (50-199), 2.49 (200-500). VAT is added at checkout where it applies. Every feature included, 14-day refund.
 - Move to a new PC: Settings, Your plan, Remove key from this PC on the old PC, then paste the key on the new one.
 - Privacy: scanning, sorting and duplicate checks run on the PC. Only the plan check goes online (licence key, if there is one, plus an anonymous device ID), with no file names, paths or contents. If the user turns on Connect, the AI app they choose can see names, folders and sizes. File sorting uses fixed local rules, not an AI model.
-- Safety: removed files go to a quarantine folder with Undo until the user empties it. The one exception is Hidden junk (temporary files and caches from a fixed list of places), which is deleted for good after the user confirms. Searches for duplicates and old files skip Windows, Program Files and AppData. Moves never overwrite files.
+- Safety: removed files go to a quarantine folder with Undo until the user empties it. Since version 1.9 this includes Hidden junk (temporary files and caches from a fixed list of places). The space is free when the bin is emptied. Searches for duplicates and old files skip Windows, Program Files and AppData. Moves never overwrite files.
 - Not included by design: no registry cleaner, no driver updater.
 - Works offline for up to 7 days after the last licence check.
 
