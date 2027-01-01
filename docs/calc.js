@@ -6,7 +6,7 @@
   const count = document.getElementById('calc-count');
   if (!size || !full || !count) return;
 
-  const SHARE = 1 / 6;     // one real clean-up: 300 GB from 2 x 1 TB, counted as 90% full
+  const SHARE = 0.3;       // one real clean-up: 300 GB from a full 1 TB disk
 
   const EUR_PER_GB = 0.04; // best new hard disk price in Europe, checked 2027-01-01 (also written in pricing.html)
 
