@@ -15,7 +15,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="assets/icon.png" />
   <link rel="stylesheet" href="fonts.css" />
-  <link rel="stylesheet" href="styles.css?v=20261231o" />
+  <link rel="stylesheet" href="styles.css?v=20270101c" />
   <link rel="stylesheet" href="xmas.css?v=20261217c" />
   <script type="application/ld+json">
 {
@@ -60,7 +60,6 @@
         <div class="section-head">
           <div class="kicker">Pricing</div>
           <h1 class="section-title">Pay once. Keep it forever.</h1>
-          <p>No monthly bills. Every feature in both. Try it free for 11 days first, with no account and no card. Version 1.7 or older asks for a key? <a href="get-key.html#old">Here is the free trial key</a>.</p>
         </div>
         <div class="tiers">
           <div class="tier featured">
@@ -74,13 +73,56 @@
             <hr />
             <ul class="checks">
               <li>1 key for up to 3 PCs</li>
-              <li>Every feature</li>
-              <li>All updates included</li>
-              <li>Move your key to a new PC</li>
-              <li>Key emailed instantly</li>
-              <li>14-day refund</li>
-              <li>Home use only</li>
+              <li>PC cleanup</li>
             </ul>
+            <details class="extras">
+              <summary>Extras</summary>
+              <ul class="checks">
+                <li>Find double files</li>
+                <li>Organizer for messy folders</li>
+                <li>See what takes up space</li>
+                <li>Undo</li>
+                <li>Works offline for up to 7 days</li>
+                <li>All updates included</li>
+                <li>Move your key to a new PC</li>
+                <li>Key emailed instantly</li>
+                <li>14-day refund</li>
+                <li>Home use only</li>
+              </ul>
+            </details>
+          </div>
+          <div class="tier calc">
+            <span class="tier-badge">Calculator</span>
+            <h2>Is it worth it?</h2>
+            <p class="tier-tag">See what you could free up</p>
+            <div class="biz-pick">
+              <label for="calc-count">How many disks?</label>
+              <select id="calc-count">
+                <option>1</option>
+                <option selected>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+                <option>6</option>
+              </select>
+            </div>
+            <div class="biz-pick">
+              <label for="calc-size">Size of one disk</label>
+              <select id="calc-size">
+                <option value="0.25">256 GB</option>
+                <option value="0.5">500 GB</option>
+                <option value="1" selected>1 TB</option>
+                <option value="2">2 TB</option>
+                <option value="4">4 TB</option>
+                <option value="8">8 TB</option>
+              </select>
+            </div>
+            <label for="calc-full">How full are they? <b id="calc-pct">90%</b></label>
+            <input id="calc-full" type="range" min="10" max="100" step="5" value="90" />
+            <hr />
+            <p class="calc-label">You could free about</p>
+            <div class="tier-price" id="calc-gb">300 GB</div>
+            <p class="tier-note">A rough guess, not a promise. It is based on one real clean-up: about 300 GB freed on a PC with two 1 TB disks. Your PC can be very different. The free 11-day trial shows your real number.</p>
           </div>
           <div class="tier">
             <span class="tier-badge">1 to 500 PCs</span>
@@ -143,6 +185,7 @@
   </div>
   <script src="app.js?v=20261231a"></script>
   <script src="business.js?v=2"></script>
+  <script src="calc.js?v=3"></script>
   <script src="offer.js?v=1"></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b826fb64ef0f45b083a662ab82f3d5a7"}'></script><!-- End Cloudflare Web Analytics -->
   <script src="xmas.js?v=20261231a"></script>

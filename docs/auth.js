@@ -71,7 +71,7 @@
   }
 
   // ---------- UI ----------
-  let mode = 'signup';
+  let mode = 'login';
   const form = $('auth-form');
   const email = $('auth-email');
   const pass = $('auth-pass');
@@ -91,8 +91,8 @@
   }
 
   function setMode(m) {
-    mode = m;
-    const up = m === 'signup';
+    mode = 'login'; // no new accounts since 2027-01-01: log in only
+    const up = false;
     title.textContent = up ? 'Create your free account' : 'Log in';
     submit.textContent = up ? 'Create account' : 'Log in';
     newsRow.hidden = !up;
@@ -399,8 +399,8 @@
       try { sessionStorage.setItem(CONNECT, code); } catch { /* ignore */ }
       history.replaceState(null, '', pageUrl() + location.hash);
     }
-    if (pendingConnect()) { $('auth-sub').hidden = true; const isNew = !!query.get('new'); setMode(isNew ? 'signup' : 'login'); say(isNew ? 'Create your account to open Clean AI on your PC.' : 'Log in to open Clean AI on your PC. New here? Create an account below.', 'ok'); }
-    else if (pendingBuy()) say('To pay, first log in or create a free account. Then you go straight to payment.', 'ok');
+    if (pendingConnect()) { $('auth-sub').hidden = true; const isNew = !!query.get('new'); setMode(isNew ? 'signup' : 'login'); say(isNew ? 'We do not make new accounts any more. Update Clean AI in the Microsoft Store.' : 'Log in to open Clean AI on your PC.', 'ok'); }
+    else if (pendingBuy()) say('Log in to pay with your old account. No account? Buy on the pricing page.', 'ok');
     // Show "Continue with Google" only once Google is switched on in Supabase.
     const gBtn = $('auth-google');
     const orLine = document.querySelector('#auth-box .or');

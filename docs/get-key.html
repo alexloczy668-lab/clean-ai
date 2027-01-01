@@ -15,7 +15,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/png" href="assets/icon.png" />
   <link rel="stylesheet" href="fonts.css" />
-  <link rel="stylesheet" href="styles.css?v=20261230a" />
+  <link rel="stylesheet" href="styles.css?v=20270101c" />
   <link rel="stylesheet" href="theme.css?v=1" />
   <script src="theme.js?v=1"></script>
 </head>
@@ -37,6 +37,22 @@
       </div>
     </header>
 
+    <div id="paid" class="paid" role="dialog" aria-modal="true" aria-labelledby="paid-title" hidden>
+      <div class="paid-in">
+        <h2 id="paid-title">Thank you! This is your key</h2>
+        <code id="paid-key"></code>
+        <button type="button" class="btn primary block lg" data-copy="paid-key">Copy</button>
+        <h3>How to use it</h3>
+        <ol class="steps">
+          <li>Install Clean AI from the Microsoft Store and open it.</li>
+          <li>Go to <b>Settings</b>, then <b>Your plan</b>.</li>
+          <li>Click <b>I have a key from an email</b> and paste your key.</li>
+        </ol>
+        <p class="hint">On the first screen you can also click <b>I have a key from an email</b>. We also send the key to your email.</p>
+        <a href="https://apps.microsoft.com/detail/9pffcdrs64fn?hl=en-US&gl=RS" class="btn block lg" data-link="download" target="_blank" rel="noopener">Get it on Microsoft Store</a>
+        <button type="button" class="btn ghost block" id="paid-close">Close</button>
+      </div>
+    </div>
     <main class="auth">
       <div class="card">
         <h1>Your key</h1>
@@ -78,6 +94,7 @@
       </div>
     </footer>
   </div>
+  <script src="paid.js?v=1"></script>
   <script src="app.js?v=20261231a"></script>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b826fb64ef0f45b083a662ab82f3d5a7"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

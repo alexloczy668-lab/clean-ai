@@ -852,3 +852,19 @@ a.sp-item:hover strong { color: var(--accent); }
 
 /* See pricing button beside Get the app */
 .nav-links a.cta-key { opacity: 1; border: 1px solid currentColor; border-radius: 980px; padding: 5px 13px; font-weight: 500; white-space: nowrap; }
+
+/* Pricing calculator card */
+.biz-pick select { width: 130px; padding: 10px 12px; font: inherit; color: var(--text); background: var(--bg, transparent); border: 1px solid var(--border-strong); border-radius: 10px; }
+#calc-full { width: 100%; margin-top: 10px; accent-color: var(--accent); }
+.calc-label { color: var(--text-dim); font-size: 14px; margin: 14px 0 4px; }
+
+/* Extras dropdown on pricing, and the key screen after payment */
+.extras summary { cursor: pointer; font-weight: 600; margin: 12px 0; }
+.paid { position: fixed; inset: 0; z-index: 1000; overflow: auto; background: #0d0d0f; color: #fff; display: flex; padding: 32px 20px; }
+.paid-in { margin: auto; width: 100%; max-width: 560px; text-align: center; display: flex; flex-direction: column; gap: 14px; }
+.paid code { display: block; white-space: pre-line; word-break: break-all; font-size: clamp(18px, 4.5vw, 30px); font-weight: 700; border: 2px dashed #fff; border-radius: 14px; padding: 22px 14px; user-select: all; }
+.paid ol, .paid .hint, .paid h2, .paid h3 { color: #fff; }
+.paid ol { text-align: left; }
+.paid .btn { border-color: #fff; color: #fff; background: transparent; }
+.paid .btn.primary { background: #fff; color: #000; }
+html.paid-open { overflow: hidden; }
