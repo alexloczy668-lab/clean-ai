@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; img-src 'self' data: https://www.indieappcircle.com; style-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://cloudflareinsights.com; img-src 'self' data: https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.indieappcircle.com; style-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'none'" />
   <title>Privacy policy — Clean AI</title>
   <meta name="description" content="What Clean AI collects, what stays on your PC, and how to delete your data." />
   <link rel="canonical" href="https://cleanaipc.com/privacy.html" />
@@ -56,7 +56,7 @@
 
     <main class="container policy">
       <h1>Privacy policy</h1>
-      <p class="updated">Last updated: 30 December 2026 · applies to the Clean AI Windows app (website and Microsoft Store versions) and this website.</p>
+      <p class="updated">Last updated: 1 January 2027 · applies to the Clean AI Windows app (website and Microsoft Store versions) and this website.</p>
 
       <p>
         Clean AI is made by Alex (brand NS_website16), based in Serbia. In this policy "we" means the developer of Clean AI.
@@ -70,6 +70,7 @@
         <li><strong>If you connect an AI app</strong>, such as Claude or ChatGPT, that AI app can see names, folders and sizes of your files, and an AI on the internet sends them to its own company. This is off until you turn it on. See <a href="#ai">Connect an AI app</a>.</li>
         <li>The app has no ads and no usage analytics: it does not report what you click, scan or delete. Besides the plan check (at start-up and about every 6 hours while it runs; it keeps working offline for up to 7 days), the only other requests are one optional answer at the first start, the messages you send us yourself, the update check and, if you turn on the optional Weather or AI usage widgets of the Dock (website version only), the requests described under "Customize" below.</li>
         <li>This website uses Cloudflare Web Analytics to count page views. It sets no cookies and does not track or identify individual visitors. We also count clicks on the Microsoft Store buttons: only the time, the page and whether it looked like a bot.</li>
+        <li>If you click <strong>Yes</strong> in the cookie box, this website also uses Google Analytics. It sets cookies and sends Google which pages you open, what you click, your device and browser, and your rough location. Nothing is sent to Google if you click No or do not answer. <button type="button" id="cookie-change">Change my choice</button></li>
       </ul>
 
       <h2>What we collect and why</h2>
@@ -176,6 +177,7 @@
       <h2>Service providers</h2>
       <ul>
         <li><strong>Supabase</strong> (licence server, the counter of answers, and accounts made before). Supabase is used to check licences and to run older accounts; it is not used to store any of your files or file names.</li>
+        <li><strong>Google</strong> (Google Analytics, only if you click Yes in the cookie box).</li>
         <li><strong>Brevo</strong> (sends emails to people who made an account before, and brings us the messages from "Something broken?"). It receives only your email address and the message, or the text you send with "Something broken?".</li>
         <li><strong>The AI app you connect</strong> (for example Anthropic for Claude or OpenAI for ChatGPT). You choose it and use it under your own account there; it does not work for us.</li>
         <li><strong>IndieAppCircle</strong>: the feedback badge at the bottom of each page is loaded from their server, so they see your IP address, as with any image request.</li>
@@ -230,5 +232,6 @@
   </div>
 <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b826fb64ef0f45b083a662ab82f3d5a7"}'></script><!-- End Cloudflare Web Analytics -->
   <script src="xmas.js?v=20261231a"></script>
+<script defer src="ga.js?v=1"></script>
 </body>
 </html>
