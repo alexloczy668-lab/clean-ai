@@ -849,3 +849,6 @@ a.sp-item:hover strong { color: var(--accent); }
 /* "Only N left" under the Home price (offer.js) */
 .offer { margin: 10px 0 4px !important; font-size: 15px; line-height: 1.45; }
 .offer b { display: block; font-size: 17px; color: var(--text); }
+
+/* See pricing button beside Get the app */
+.nav-links a.cta-key { opacity: 1; border: 1px solid currentColor; border-radius: 980px; padding: 5px 13px; font-weight: 500; white-space: nowrap; }
