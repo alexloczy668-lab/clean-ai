@@ -8,7 +8,7 @@
 
   const SHARE = 1 / 6;     // one real clean-up: 300 GB from 2 x 1 TB, counted as 90% full
 
-  const EUR_PER_GB = 0.08; // rough price of new SSD space
+  const EUR_PER_GB = 0.04; // best new hard disk price in Europe, checked 2027-01-01 (also written in pricing.html)
 
   const $ = (id) => document.getElementById(id);
   const gb = (n) => Math.round(n).toLocaleString('en-US');
