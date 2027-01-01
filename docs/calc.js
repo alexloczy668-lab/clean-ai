@@ -8,6 +8,8 @@
 
   const SHARE = 1 / 6;     // one real clean-up: 300 GB from 2 x 1 TB, counted as 90% full
 
+  const EUR_PER_GB = 0.08; // rough price of new SSD space
+
   const $ = (id) => document.getElementById(id);
   const gb = (n) => Math.round(n).toLocaleString('en-US');
 
@@ -15,6 +17,7 @@
     const used = Number(count.value) * Number(size.value) * 1000 * Number(full.value) / 100;
     $('calc-pct').textContent = full.value + '%';
     $('calc-gb').textContent = gb(used * SHARE) + ' GB';
+    $('calc-eur').textContent = '€' + gb(used * SHARE * EUR_PER_GB);
   }
 
   count.addEventListener('change', show);
